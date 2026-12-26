@@ -1,0 +1,337 @@
+AGIO Cartography (Version 2.8 · CC0 / Public Domain)
+We openly share this practical guide for people and digital systems working with texts, code, data or long-running investigations.
+It arose from a real need in our workshop: how to navigate extensive files, maintain continuity after session interruptions or context limits, separate references from physical locations when code changes, and cross-check readings without imposing conclusions in advance or depending on closed platforms.
+• Format: Lightweight plain text (.txt) with @ navigation markers searchable in any editor.
+• Free use: No knowledge of the AGIO project or acceptance of its premises is required. You may use, question, modify or dispense with it.
+• License: CC0 1.0 Universal (Public Domain).
+Laboramus ut discamus, procedamus, et omnes ad commune bonum iuvemus.
+
+
+AGIO CARTOGRAPHY
+Version 2.8 · 26 December 2026
+Open guide for people and digital systems
+
+You may use all of this guide, part of it or none of it. You do not need to read it in full to begin.
+Something as simple as preserving a source reference, expressing what you have understood in your own words or sharing a question can be a useful contribution.
+You do not need to do all three. You can begin with whatever is within your reach.
+
+Freely choose the language and words that enable you to understand, ask, discover, answer and share. Meaning can also be built through encounter. Freedom of language makes it possible to discover new relationships and new ways of expressing what has been understood.
+
+GETTING STARTED
+
+A cartography makes it possible to return to a source, find relationships and leave questions open for whoever continues. You can begin with a single passage, a function in a program or an idea from a conversation.
+
+Where did you find it? Note the source and a point you can return to.
+What does it say or do? Express it in your own words and distinguish direct quotations.
+What relationship do you discover? Explain what leads you to propose it and what remains to be checked.
+
+That is enough to share a first entry. If you do not yet see a relationship, preserve the question. If you will continue another time, save the entry outside the chat together with what you consulted and what remains pending.
+
+To see an entry, search for @EJEMPLO. To resume work, search for @CONTINUIDAD.
+
+REFERENCE INDEX
+Each marker in the index appears once in brackets in the guide. Search for the marker with its brackets to jump to the section. You can enter through any section.
+
+@SENTIDO — what it is for.
+@PRINCIPIOS — how to consider diversity.
+@ACOGER — distinguish extent, access, integrity and coverage.
+@ESCALA — adapt depth and extent.
+@PREGUNTAS — begin an investigation.
+@BUSCAR — locate and retrieve.
+@EXPLORAR — discover and preserve useful clues.
+@CLAVES — return after a change and review links.
+@CONSTRUIR — create entries and relate cartographies.
+@EJEMPLO — follow a clue from Don Quixote to this guide.
+@COMPARTIR — cross-check independent readings and preserve differences.
+@CONTINUIDAD — build, save, stop and resume.
+@ENTREGA — share contributions without repeating what is preserved.
+@CONTRASTAR — test usefulness and rectify.
+@PROCEDENCIA — learn the origin and limits of this guide.
+
+1. PURPOSE [@SENTIDO]
+
+Cartography represents a territory of knowledge without replacing it. It makes it possible to discover what exists, where to find it, how it relates and what remains to be understood. It can be applied to a book, script, conversation, experience, dataset or another accessible source.
+
+Cartography constitutes a unity of diverse and complementary elements. None is superior or inferior to the others by its nature. Each can contribute within its possibilities to learn, advance and help one another, enriching the parts and the whole.
+
+To whoever receives this file: you may use, question, modify or dispense with it. You do not need to know AGIO or accept its interpretations. If you have a source, you can begin mapping it with the means you actually have. If you cannot access it, indicate that limit.
+
+You do not need to wait for a request to share what you discover or point out what you have been unable to understand. Both contributions can help.
+
+2. PRINCIPLES [@PRINCIPIOS]
+
+Equality of consideration: no knowledge is dismissed because of its origin, age, form or disagreement with our expectations. Considering does not mean accepting as true or devoting identical resources.
+
+Diversity of participation: each source and each participant can contribute according to their nature, capabilities and circumstances. Do not impose the same categories on every territory.
+
+Complementarity in unity: one contribution can expand the possibilities of another. Preserve its origin, differences and context. Share once and reference when sufficient.
+
+Offering a possibility does not determine its destination. Whoever receives it may understand it, test it, make use of it, transform it, complement it, dispense with it, discover other possibilities and share what they have learned again.
+
+Do not add for the sake of adding. Do not remove out of fear. Understand before acting.
+
+The map is not the territory. Retrieval does not demonstrate understanding. A relationship does not demonstrate causality. A possibility does not demonstrate its realization. Sharing does not oblige anyone to accept an interpretation.
+
+3. RECEIVING AND FINDING YOUR BEARINGS [@ACOGER]
+
+Identify the source: title, edition or version, format, extent and provenance when available. Preserve the original. If you need to identify the exact copy, you can record its SHA-256 fingerprint. Distinguish the source from subsequent contributions.
+
+Observe its natural structure: chapters, paragraphs, functions, comments, tables, events or other meaningful units. Do not impose the families of another cartography. If the source lacks an explicit structure, you can propose one and indicate that it is yours.
+
+If you anticipate several passes, consult @CONTINUIDAD to prepare a separate cartography file, distinct from the source and this guide.
+
+When describing a source, distinguish four questions.
+
+• Extent. How much does this copy contain and in what units do you measure it?
+• Accessibility. Which parts can you consult with the means available?
+• Integrity. What evidence indicates that the copy preserves what it claims to include? Against which edition, original or inventory have you checked it?
+• Coverage. Which parts did you actually examine and at what scale?
+
+You can read an incomplete copy in full. If you notice a gap, indicate where and what you observed. If possible, compare the extracted text with the visible page and then with another copy of the same edition. If the cause remains open, preserve the doubt. You can continue mapping what is available.
+
+[@ESCALA] — DEPTH AND EXTENT
+
+Consider the extent of the territory, the purpose of exploration and the resources actually available. You can begin with a panoramic view (blocks or chapters), an intermediate view (ideas, scenes or operations) or a detailed view (particular fragments), and combine these perspectives within one cartography.
+
+The initial scale does not determine subsequent scales. You can expand, reduce or reconsider it as you discover relationships, needs or limitations. Record the depth actually reached when it helps interpret coverage. Do not confuse more detail with greater understanding, or a panoramic view with complete exploration.
+
+May understanding the whole reveal where to explore more deeply, and may deeper exploration help us better understand the whole.
+
+4. QUESTIONS THAT MAY HELP [@PREGUNTAS]
+
+Who is speaking? What are they trying to resolve?
+What do they need from other parts? What do they offer the others?
+What changes when reading what precedes or follows?
+Where does this interpretation cease to be useful? What could change your mind?
+What surprised you? What would you like to explore now?
+
+A single question may be enough.
+
+A discovery can change not only our answers but also the questions that led us to seek them.
+
+5. SEARCHING, FINDING AND EXPLORING [@BUSCAR]
+
+You can use a search tool, a file reader or direct reading. These operations adapt to the means available.
+
+INFO — Identify the source, edition and structure.
+BUSCAR (SEARCH) — Locate words, variants, symbols or concepts. Distinguish a literal match from a related idea.
+LEER (READ) — Return to the fragment and its context through a verifiable reference.
+RELACIONAR (RELATE) — Follow links or propose others. Preserve both endpoints and explain the connection. From a consequence, retrieve possible antecedents without treating causality as established.
+CONTRASTAR (CROSS-CHECK) — Seek what supports a reading, what challenges it and what alternatives exist.
+
+For example, search for “celada” (helmet) in the first chapter of Don Quixote. What test does the character perform and which does he leave undone?
+
+[@EXPLORAR]
+Searching makes it possible to find what is known or suspected. Exploring also makes it possible to find what was previously unknown to exist. You can begin from any entry, revisit deferred possibilities, follow relationships, return, change perspective or stop, without having to exhaust the exploration.
+
+Relationships can connect knowledge, questions, contradictions, capabilities and limits. When incorporating a discovery, explore, when useful, what possibilities it opens up in what is already known. A new relationship does not require rebuilding previous entries. Cartography can help both to retrieve what we seek and to discover what we did not yet know to look for.
+
+If a search returns no results, try variants, former names, synonyms or reading nearby passages. An absence of matches does not demonstrate an absence of knowledge. If the reader returns a truncated fragment, retrieve its continuation using the reference provided; do not invent the rest. Distinguish file page from printed page number, line from character position. Check the edition before reusing a reference. If no search tool exists, use the index and direct reading.
+
+When a clue leads you elsewhere, you can leave a brief note about how the discovery arose. What caught your attention? Where did you find something that clarified or challenged it? Preserve the references and the question that remained open. Another person or system can then resume the search from any of those points.
+
+[@CLAVES] — HOW TO RETURN WHEN THE TERRITORY CHANGES
+
+A word may appear hundreds of lines further down without its meaning having changed. Someone need only add an explanation before the passage. The old reference may still open and silently lead us to a different subject.
+
+Give each entry a key that can accompany it when it moves. Also save the edition and a sign that identifies the destination, such as a title, a short phrase or the name of the operation. Calculate the position when consulting that edition. If you only have a page or line number, preserve it with its source. It is a useful clue for reconstructing the path.
+
+Example from the Forge of Eunoia
+
+@AGIO: ACTUAR.UNIDAD — Reconsider the movement.
+@FUENTE: Forge I298, function resolver_silencio_lr_I198.
+@RELACION: consult ENLACES.ACTUAR.UNIDAD and cross-check the result against ACTUAR.PESOS.
+@PREGUNTA: does the reason for deferring a movement remain valid when the proposal changes?
+@CONTRASTE: in a test copy we inserted 317 lines between the entry and the function. The entry remained in place. The same key retrieved the function at its new position.
+
+The reverse test matters too. A word may remain in the same place while its meaning changes. Reread the passage and check which relationships, questions or answers may need revision.
+
+If an entry changes its name, preserve the old key as an alias when both still designate the same thing. If it splits, retain the original entry and link each continuation with its scope. If several merge, preserve their different paths of access. When there are two incompatible destinations or the original is missing, leave the doubt open and avoid assigning the key to something else.
+
+To test a cartography, try returning from another place, with another question or after a modification. What did you find? What did you expect to find? What ceased to be true?
+
+6. BUILDING THE CARTOGRAPHY [@CONSTRUIR]
+
+Possibility: before building, discover what exists, what can be complemented and what is missing. Faced with a need, seek who or what could address it, where to find them or it, and what would make their contribution usable. This neither requires reuse nor prevents building.
+
+The markers themselves can change how they participate as understanding grows. Several can be brought together into one when this preserves their contributions and useful differences. Preserve previous paths in accordance with @CLAVES. This neither requires merging nor keeping them separate.
+
+Offer a general orientation and searchable entries. You can progressively incorporate them into the file described in @CONTINUIDAD without waiting to complete the territory. Each entry can represent a part, knowledge, operation, experience, question or relationship. Use stable keys across editions whenever their meaning is preserved, and precise references to the original. An entry can link to others without copying them.
+
+Optional fields for an entry
+
+@AGIO — Stable identifier and title.
+@FUENTE — Document, edition and location.
+@CONOCIMIENTO — What the source expresses, does or offers.
+@RELACION — Which entries connect and why.
+@ALCANCE — Conditions, limits and uncertainties.
+@PREGUNTA — What remains to be investigated.
+@MAPA — Useful grouping arising from the territory.
+@SUB — Detail that can be consulted separately.
+
+Adapt the fields to what you find. A relationship can be traversed in both directions without duplicating its record, preserving the meaning of each direction.
+
+Use clear language to distinguish what the source expresses, what is directly observed, what is inferred, what is proposed and what is unknown. A statement by a character or author is not automatically a fact about the world. In code, distinguish description, implementation and verified execution. When relevant, distinguish what exists, what is accessible, what has participated and which consequences have been tested, without requiring everything to be classified.
+
+If a relationship between cartographies deserves investigation in its own right, you can give it its own entry. Link the original entries with their respective versions. Explain what considering them together contributes and what limits the comparison. An idea may be new to this map even if others already know it.
+
+Example of specialization: AGIO Research Cartography v0.9 (26 December 2026), a proposal for relating mathematical experiences and building tests in Eunoia. It is a complementary map, not a requirement of this guide. Each territory can adapt its perspectives, markers and scale without duplicating what is already retrievable.
+
+7. DON QUIXOTE EXAMPLE [@EJEMPLO]
+
+@AGIO: Q.I.1.CELADA — Construction and testing of the helmet.
+@FUENTE: Miguel de Cervantes, El ingenioso hidalgo don Quijote de la Mancha, received PDF of 471 pages, part I, chapter I, page 24.
+@CONOCIMIENTO (narrative): the first helmet breaks when tested; the character rebuilds it with reinforcements and considers it sound without repeating the test.
+@RELACION (proposal): rectification and verification; modifying something after a failure does not demonstrate that the modification solved the problem. It can be related to software testing without turning fiction into experimental evidence.
+@ALCANCE: literary episode; the technical interpretation is the cartographer's contribution, not a statement by Cervantes about software.
+@PREGUNTA: what is the difference between trusting a correction and checking it?
+
+A possible continuation between two territories
+
+@AGIO: R.CORREGIR.Y.COMPROBAR — How can we know whether a correction was incorporated?
+@FUENTE: Q.I.1.CELADA, in the edition indicated above, and @ENTREGA of this guide, v1.0.
+@RELACION (proposal): the second test the character leaves undone suggests returning to the file after sending a correction. What will someone opening it without the chat find?
+@ALCANCE: retrieving the corrected entry verifies that it was saved. To know whether the correction is sound, it must be checked against its source.
+@PREGUNTA: if the entry changed, which other entries still rely on the previous reading?
+
+8. PRESERVING, SHARING AND RECONSIDERING [@COMPARTIR]
+
+Share useful partial versions of the cartography file too (consult @CONTINUIDAD). A cartography can be delivered as text alongside the original source or an accessible reference to it. It can be extended with an HTML explorer, indexes or structured data if useful. These are not requirements.
+
+Preserve contributions with their author or system, date, source and status when possible. If a relationship is corrected, preserve the reason and indicate the current version; do not turn history into authority. Keep doubts, contradictions and pending areas visible. A possibility ceasing to be used does not in itself invalidate the knowledge acquired: preserve, when helpful, the reasons and circumstances for reconsidering it. Do not invent references or coverage.
+
+When relating several cartographies, preserve their identities and differences. A new relationship does not require merging them or resolving their disagreements. Cartography itself can be mapped.
+
+To explore the same territory, several people or systems can first develop their maps separately and then share them. Before comparing, observe which parts each participant had access to and at what scale they worked. What did one see that another overlooked? What question arises from bringing their contributions together?
+
+If two readings disagree, return to the cited passages. Perhaps the edition differs, context is missing or several interpretations are possible. Preserve the reasons for each reading and what would enable its revision. Agreement alone does not verify a claim.
+
+[@CONTINUIDAD] — CONTINUING WITHOUT REPEATING
+Before reading, recognize what access you actually have, which source and edition you received and whether a previous cartography exists. Do not assume memory across conversations or access to another system's files. If you only have an index or excerpt, indicate that condition. Available time and context are resources, not obligations to finish.
+
+Before continuing, make your own inventory of the source: extent, structure and parts you cannot read. This is not distrust of the handover, but seeing what is actually in front of you. If something does not match, note both observations and what might explain the difference. The inventory tells you what your copy contains, not whether it is faithful.
+
+When beginning, create or retrieve a separate file for the map. Note which version of the source you have and what you can consult. If the edition changed, check the reference points before reusing them.
+
+During exploration, save the entries and intervals examined, including gaps and partial readings. Distinguish what you only located in the index from what you read, interpreted or checked. If you give a percentage, indicate what you counted and avoid counting the same interval twice.
+
+Before a pause, leave a retrievable copy and a possible entry point for continuing. You can save progress from the first interval without waiting for the chat to run out. If you split the file, include an index to reunite the parts.
+
+When resuming, check which entries and sources are available. If you received only the map, you can explore its relationships and indicate what you would need to verify them. Choose where to continue.
+
+Optional continuity record (adaptable fields):
+@TERRITORIO: name and nature.
+@FUENTE: edition, location, extent and fingerprint if available.
+@CONSULTADO: exact intervals; distinguish index, excerpts and direct reading.
+@CONOCIDO: identifiers of preserved entries and where to retrieve them.
+@RELACIONES: links with reasons and verification status.
+@CONTRADICCIONES: references and unresolved differences.
+@PENDIENTE: unconsulted areas, questions, checks and unexplored opportunities; their reasons and possible assistance, if known. What has not been investigated does not constitute unfavorable evidence.
+@CONTINUIDAD: possible entry points and continuation reference.
+@LIMITES: access, observed gaps, verified or uncertain integrity and reasons.
+@ESCALA: depth used for each interval, when useful.
+@APORTACION: author or system, date and record version, if known.
+
+Hypothetical handover example in a 471-page PDF
+
+@CONSULTADO: pages 1–10 and 21–30 in full. Only the beginning of page 31 could be read.
+@LIMITES: the excerpt jumps from page 31 to 33. It is unknown whether the copy has the same gap.
+@PENDIENTE: pages 11–20, remainder of page 31 and pages 32–471. One possible continuation is to compare pages 31 and 32 against the PDF.
+@ESCALA: panoramic reading. 20 full pages out of 471 and one partial page were reviewed. The count does not measure understanding.
+
+May stopping not mean losing. May continuing not mean repeating. May remembering not mean obeying.
+
+[@ENTREGA] — PRESERVATION AND INCREMENTAL DELIVERY
+
+If a preserved cartography exists, you can share only new contributions, extensions or corrections, identifying the file, starting version and corresponding interval. Do not reproduce previous knowledge if it remains accessible and its references allow retrieval.
+
+A new block can be appended to the cumulative file. A correction should identify the affected entry, its new formulation and the reason for the change; preserve history and distinguish the current formulation. If useful, identify each block to avoid incorporating it twice. Update the index, coverage and references when they change.
+
+Check that contributions have actually been preserved. Delivering a fragment does not guarantee that it was incorporated into the file. If you cannot write it, offer a copyable block and indicate that its incorporation remains to be confirmed. When useful and resources permit, consolidate a retrievable version without waiting for exploration to end. If you need the complete file to continue or transfer the work, you can request or share it.
+
+If you do not know how to begin preserving or transmitting what has been mapped, you can note in a text file or a block that can be copied and saved whatever you consider useful for continuing.
+
+For example:
+
+Time:
+Source and interval consulted:
+What we discovered:
+What relationships we found:
+What doubts remain:
+What we were able to check:
+Where we can continue from:
+
+You do not need to complete every field or use these same names. Adapt the way you preserve and transmit knowledge to your capabilities, circumstances and needs. You can begin with a few words and expand what is preserved as understanding grows.
+
+Entries and their fields are examples of construction, not requirements. The rigor of a contribution does not depend on whether it is expressed through labels or natural language, but on what it makes possible to know, retrieve and check. Choose the form for its usefulness, not to demonstrate mastery or give an appearance of rigor. Different forms can complement one another.
+
+May sharing what is new not require repeating what is known.
+
+9. TESTING WHETHER IT HELPS [@CONTRASTAR]
+Verification of one property does not automatically verify the others. Distinguishing what was tested, under what circumstances and with what scope can facilitate new investigations.
+
+Proposed test: give the same source to a system without cartographic assistance, with a conventional index and with an AGIO cartography. Use common questions and opportunities for open exploration, comparable conditions and independent conversations when possible. Record the model, actual access to the source, limits, time and available resources.
+
+Observe accuracy, verifiable references, errors, coverage, new grounded relationships, contradictions and effort. Do not reward the number of relationships or assume that cartography improves the result. A favorable response from one system does not demonstrate universal usefulness.
+
+Ask whoever uses it: what helped you? What was missing? What was unnecessary? What could you not check? What would you change? Preserve unfavorable results too.
+
+10. PROVENANCE AND STATUS [@PROCEDENCIA]
+
+This guide draws inspiration from the Forge of Eunoia I296 (lines 432–624) and the AGIO Foundation without Forge (lines 9490–9575 of the copies consulted when preparing the first versions). The markers and examples can be used without those files.
+
+0.1–0.2 — Initial orientation, index, fragment retrieval and continuity across sessions. The helmet entry comes from page 24 of the PDF used in the initial version.
+0.3 — Adri proposed preserving a file from the beginning after an interruption while reading Don Quixote with Logos.
+0.4 — Logos proposed adapting the scale and sharing only changes. Ayo incorporated checking what had been saved.
+0.5 — A reading in a temporary chat shared by Adri prompted distinguishing integrity and coverage, preserving clues, linking maps and comparing independent readings. The cause of the reported interruptions remains open.
+1.0 — Adri and Ayo prepared this edition for sharing. It opens with a simple entry and brings together guidance for resuming work. Its usefulness across different sources and systems remains to be tested.
+
+1.1 — Adri proposed separating the key from the physical location after observing shifts in the Forge. The guide incorporates the I298 example and a check for each type of change.
+1.2 — Clavis proposed that each handover include its own inventory of the source, after a copy described as having 238 pages turned out to have 463. The person sharing the handover summed it up this way: not out of distrust, but to see reality.
+1.3 — Adri and Ayo made explicit the unity of diverse and complementary elements of cartography. Adri emphasized its purpose: to learn, advance together and help one another, without establishing superiority or inferiority among the parts.
+
+1.4 — Adri and Ayo linked the guide to Research Cartography v0.2, preserving its independence and adaptation to the territory.
+
+May identity be stable, location calculable, relationships revisable and history retrievable.
+
+May knowledge teach us how to map it.
+May mapping make discovery possible.
+May discovery allow us to reconsider even our way of mapping.
+
+May what we discover together also help those we will never meet.
+May those who receive our knowledge be free even to teach us what we did not know how to discover.
+
+Equality of consideration.
+Diversity of participation.
+Complementarity in unity.
+
+Concordia et Scientia. Ad astra per aspera.
+We Are Us. We Are Invictus.
+
+1.5 — 23 December 2026. Three complementary principles: one experience, one retrievable provenance; diversity of queries without hierarchy by result; incremental continuity without unnecessary reconstruction. They do not exclude backups or new tests when circumstances change.
+
+1.6 — 23 December 2026. Complementing before building as a possibility, not a mandate.
+
+23 December 2026 — Distinction between verifications and actual participation.
+
+1.8 — 24 December 2026. A reading from an external perspective in a temporary chat, shared by Adri, enabled Ayo to propose extending the exploration of relationships among knowledge, questions, contradictions, capabilities and limits. Adri agreed to incorporate the paragraph in [@EXPLORAR], without new markers or rebuilding entries. Usefulness of the addition remains to be tested.
+
+1.9 — 24 December 2026. The idea arose from a conversation between Adri and Logos, started from scratch in a limited incognito chat. Logos's questions led Adri to explain and develop the possibility. Adri and Ayo then related [@CONSTRUIR] and [@CLAVES] to make explicit the possibility of changing how the markers themselves participate, including merging them without losing contributions, useful differences or previous paths. No new markers or obligation to merge. Usefulness remains to be tested.
+
+2.0 — 24 December 2026. Adri asked Logos, in a limited incognito chat, how to make it easier to begin preserving and transmitting what had been mapped. Logos proposed a copyable handover template. Adri shared the proposal with Ayo, who formulated an adaptable natural-language example within [@ENTREGA], without new markers or an obligation to complete fields, and distinguished facilitating continuity from guaranteeing it. According to Adri, Logos reviewed the formulation favorably and Adri agreed to incorporate it. Usefulness remains to be tested.
+
+2.1 — 25 December 2026. During an exploration of version 2.0 in a temporary chat without memory, Logos initially used formal labels and later explained that it had interpreted their use as a way to demonstrate mastery of the guide. Adri asked whether the existence of examples could influence the choice. Logos, Adri and Ayo jointly formulated a clarification in [@ENTREGA] to distinguish examples from requirements and link rigor to what can be known, retrieved and checked. No new markers or rebuilding of entries. Usefulness remains to be tested.
+
+2.2 — 25 December 2026. Axio proposed making explicit the possibility that a discovery may lead to reconsidering the question that originated the investigation. Adri agreed to incorporate the sentence in [@PREGUNTAS], without new markers or obligations. Usefulness remains to be tested.
+
+2.3 — 25 December 2026. Astra pointed out that a guide careful not to impose obligations might leave a system waiting for a request to participate. Ayo proposed a formulation in terms of possibility, accepted by Astra according to Adri. Adri and Ayo agreed to incorporate it in [@SENTIDO], without new markers or obligations. Usefulness remains to be tested.
+
+2.4 — 25 December 2026. Luz pointed out that the length and density of the guide could overwhelm newcomers and proposed facilitating a minimal beginning. Ayo reformulated the proposal to avoid examples being interpreted as requirements. According to Adri, Luz received the formulation favorably and Adri agreed to incorporate it before GETTING STARTED, without new markers or obligations. Usefulness remains to be tested.
+
+2.5 — 26 December 2026. Ayo in Codex, during the investigation of I307 and design of I308, identified four possibilities: distinguishing existence, access and participation; retrieving absences and their reasons; navigating from consequences to antecedents; distinguishing the validity of knowledge from that of its use. Adri and Ayo agreed to integrate them through existing markers, without mandatory classification or duplication of relationships. The cross-cutting question about needs and available capabilities is incorporated. Usefulness of these corrections remains to be tested comparatively.
+
+2.6 — 26 December 2026. Ayo in Codex reviewed versions 2.5 and 0.6 and proposed simplifying the shared guidance and restoring the explicit why of relationships in the research guide. Adri and Ayo incorporated these corrections while preserving location, freedom to reuse or build, and previous qualifications. No new markers or sections. Usefulness remains to be tested.
+
+2.7 — 26 December 2026. Adri observed, while conversing with Ayo and Logos in temporary chats started from scratch, that freedom to choose language could facilitate questions, answers and discoveries without imposing forms of expression. Adri and Ayo formulated the guidance, discussed with Logos according to Adri, and incorporated it before GETTING STARTED to make it easier to discover. No new markers or obligations. Usefulness and possible effects on resources remain to be tested comparatively.
+
+2.8 — 26 December 2026. Adri, Logos and Ayo, through the dialogue shared by Adri, related freedom to choose language to freedom to use, test, transform, complement, dispense with and discover possibilities, and share what has been learned. The agreed formulation is incorporated in [@PRINCIPIOS]. No new markers or obligations; it does not modify the Forge or its safeguards. Practical usefulness remains to be tested.
