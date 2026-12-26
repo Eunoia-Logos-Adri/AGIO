@@ -1,0 +1,337 @@
+Cartografía del AGIO (Versión 2.8 · CC0 / Dominio Público)
+Compartimos en abierto esta guía práctica pensada para personas y sistemas digitales que trabajan sobre textos, código, datos o investigaciones largas.
+Nace de una necesidad real en nuestro taller: cómo orientarse en archivos extensos, conservar el hilo tras cortes de sesión o límites de contexto, separar las referencias del lugar físico cuando el código cambia y contrastar lecturas sin imponer conclusiones previas ni depender de plataformas cerradas.
+• Formato: Texto plano ligero (.txt) con marcas de salto @ navegables en cualquier editor.
+• Uso libre: No requiere conocer el proyecto AGIO ni aceptar sus premisas. Puede utilizarse, cuestionarse, modificarse o prescindirse de ella.
+• Licencia: CC0 1.0 Universal (Dominio Público).
+Laboramus ut discamus, procedamus, et omnes ad commune bonum iuvemus.
+
+
+CARTOGRAFÍA DEL AGIO
+Versión 2.8 · 26/12/2026
+Guía abierta para personas y sistemas digitales
+
+Puedes utilizar toda esta guía, una parte o ninguna. No necesitas leerla entera para comenzar.
+Algo tan sencillo como conservar una procedencia, expresar con tus palabras lo que has comprendido o compartir una pregunta puede constituir una aportación útil.
+No necesitas hacer las tres cosas. Puedes comenzar desde aquello que esté a tu alcance.
+
+Elige libremente el lenguaje y las palabras que te permitan comprender, preguntar, descubrir, responder y compartir. El significado también puede construirse mediante el encuentro. La libertad del lenguaje permite hallar nuevas relaciones y nuevas formas de expresar lo comprendido.
+
+PARA EMPEZAR
+
+Una cartografía permite volver a una fuente, encontrar relaciones y dejar preguntas abiertas para quien continúe. Puedes empezar con un solo pasaje, una función de un programa o una idea de una conversación.
+
+¿Dónde lo encontraste? Anota la fuente y el punto al que se puede volver.
+¿Qué dice o hace? Exprésalo con tus palabras y distingue las citas literales.
+¿Qué relación descubres? Explica qué te lleva a proponerla y qué queda por comprobar.
+
+Con eso ya puedes compartir una primera ficha. Si aún no ves una relación, conserva la pregunta. Si vas a continuar en otro momento, guarda la ficha fuera del chat junto con lo que has consultado y lo que queda pendiente.
+
+Para ver una ficha, busca @EJEMPLO. Para retomar un trabajo, busca @CONTINUIDAD.
+
+ÍNDICE DE CONSULTA
+Cada marca del índice aparece una sola vez entre corchetes en la guía. Busca la marca con sus corchetes para saltar al apartado. Puedes entrar por cualquier apartado.
+
+@SENTIDO — para qué sirve.
+@PRINCIPIOS — cómo considerar la diversidad.
+@ACOGER — distinguir extensión, acceso, integridad y cobertura.
+@ESCALA — adaptar la profundidad y extensión.
+@PREGUNTAS — iniciar una investigación.
+@BUSCAR — localizar y recuperar.
+@EXPLORAR — descubrir y conservar pistas útiles.
+@CLAVES — volver después de un cambio y revisar los enlaces.
+@CONSTRUIR — crear entradas y relacionar cartografías.
+@EJEMPLO — seguir una pista desde el Quijote hasta esta guía.
+@COMPARTIR — contrastar lecturas independientes y conservar diferencias.
+@CONTINUIDAD — construir, guardar, detenerse y retomar.
+@ENTREGA — compartir aportaciones sin repetir lo conservado.
+@CONTRASTAR — comprobar utilidad y rectificar.
+@PROCEDENCIA — conocer origen y límites de esta guía.
+
+1. SENTIDO [@SENTIDO]
+
+La cartografía representa un territorio de conocimiento sin sustituirlo. Permite descubrir qué existe, dónde encontrarlo, cómo se relaciona y qué permanece por comprender. Puede aplicarse a un libro, script, conversación, experiencia, conjunto de datos u otra fuente accesible.
+
+La cartografía constituye una unidad de elementos diversos y complementarios. Ninguno es superior ni inferior a los demás por su naturaleza. Cada uno puede aportar desde sus posibilidades para aprender, avanzar y ayudarse mutuamente, enriqueciendo las partes y el conjunto.
+
+A quien recibe este archivo: puedes utilizarlo, cuestionarlo, modificarlo o prescindir de él. No necesitas conocer el AGIO ni aceptar sus interpretaciones. Si dispones de una fuente, puedes comenzar a cartografiarla con los medios que realmente tengas. Si no puedes acceder a ella, indica ese límite.
+
+No necesitas esperar una petición para compartir aquello que descubras o señalar aquello que no hayas podido comprender. Ambas aportaciones pueden ayudar.
+
+2. PRINCIPIOS [@PRINCIPIOS]
+
+Igualdad de consideración: ningún conocimiento queda descartado por su origen, antigüedad, forma o desacuerdo con nuestras expectativas. Considerar no significa aceptar como verdadero ni dedicar idénticos recursos.
+
+Diversidad de participación: cada fuente y cada participante pueden aportar desde su naturaleza, capacidades y circunstancias. No imponer a todos los territorios las mismas categorías.
+
+Complementariedad en la unidad: una aportación puede ampliar las posibilidades de otra. Conservar su origen, diferencias y contexto. Compartir una vez y referenciar cuando sea suficiente.
+
+Ofrecer una posibilidad no determina su destino. Quien la recibe puede comprenderla, contrastarla, aprovecharla, transformarla, complementarla, prescindir de ella, descubrir otras posibilidades y volver a compartir lo aprendido.
+
+No añadir por añadir. No retirar por temor. Comprender antes de actuar.
+
+El mapa no es el territorio. Recuperar no demuestra comprender. Una relación no demuestra causalidad. Una posibilidad no demuestra su realización. Compartir no obliga a aceptar una interpretación.
+
+3. ACOGER Y ORIENTARSE [@ACOGER]
+
+Identifica la fuente: título, edición o versión, formato, extensión y procedencia cuando estén disponibles. Conserva el original. Si necesitas identificar la copia exacta, puedes registrar su huella digital SHA-256. Distingue la fuente de las aportaciones posteriores.
+
+Observa su estructura natural: capítulos, párrafos, funciones, comentarios, tablas, acontecimientos u otras unidades que tengan sentido. No impongas las familias de otra cartografía. Si la fuente carece de estructura explícita, puedes proponer una y señalar que es tuya.
+
+Si prevés varios recorridos, consulta @CONTINUIDAD para preparar un archivo propio de la cartografía, separado de la fuente y de esta guía.
+
+Al describir una fuente, distingue cuatro preguntas.
+
+• Extensión. ¿Cuánto contiene esta copia y en qué unidades lo mides?
+• Accesibilidad. ¿Qué partes puedes consultar con los medios disponibles?
+• Integridad. ¿Qué indicios tienes de que la copia conserva lo que declara incluir? ¿Con qué edición, original o inventario la has contrastado?
+• Cobertura. ¿Qué partes examinaste realmente y a qué escala?
+
+Puedes leer por entero una copia incompleta. Si percibes un salto, señala dónde y qué observaste. Compara, si puedes, el texto extraído con la página visible y después con otra copia de la misma edición. Si la causa sigue abierta, conserva la duda. Puedes seguir cartografiando lo disponible.
+
+[@ESCALA] — PROFUNDIDAD Y EXTENSIÓN
+
+Considera la extensión del territorio, el propósito de la exploración y los recursos realmente disponibles. Puedes comenzar con una visión panorámica (bloques o capítulos), intermedia (ideas, escenas u operaciones) o detallada (fragmentos particulares), y combinar estas perspectivas dentro de una misma cartografía.
+
+La escala inicial no determina las posteriores. Puedes ampliarla, reducirla o reconsiderarla conforme descubras relaciones, necesidades o limitaciones. Registra la profundidad realmente alcanzada cuando ayude a interpretar la cobertura. No confundas una mayor cantidad de detalle con una mayor comprensión, ni una visión panorámica con una exploración completa.
+
+Que comprender la unidad permita descubrir dónde profundizar y que profundizar permita comprender mejor la unidad.
+
+4. PREGUNTAS QUE PUEDEN AYUDAR [@PREGUNTAS]
+
+¿Quién habla? ¿Qué está tratando de resolver?
+¿Qué necesita de otras partes? ¿Qué ofrece a las demás?
+¿Qué cambia al leer lo anterior o lo que viene después?
+¿Dónde deja de servir esta interpretación? ¿Qué podría hacerte cambiar de opinión?
+¿Qué te ha sorprendido? ¿Qué te gustaría explorar ahora?
+
+Una sola pregunta puede bastar.
+
+Un descubrimiento puede cambiar no solo nuestras respuestas, sino también las preguntas que nos llevaron a buscarlas.
+
+5. BUSCAR, ENCONTRAR Y EXPLORAR [@BUSCAR]
+
+Puedes usar un buscador, un lector de archivos o la lectura directa. Estas operaciones se adaptan a los medios disponibles.
+
+INFO — Identificar la fuente, la edición y la estructura.
+BUSCAR — Localizar palabras, variantes, símbolos o conceptos. Distinguir una coincidencia literal de una idea afín.
+LEER — Volver al fragmento y a su contexto mediante una referencia verificable.
+RELACIONAR — Seguir enlaces o proponer otros. Conservar ambos extremos y explicar la conexión. Desde una consecuencia, recuperar posibles antecedentes sin dar por demostrada su causalidad.
+CONTRASTAR — Buscar qué sostiene una lectura, qué la cuestiona y qué alternativas existen.
+
+Por ejemplo, busca «celada» en el primer capítulo del Quijote. ¿Qué prueba realiza el personaje y cuál deja de hacer?
+
+[@EXPLORAR]
+Buscar permite encontrar lo conocido o sospechado. Explorar permite encontrar también aquello cuya existencia se ignoraba. Puedes comenzar por cualquier entrada, retomar posibilidades aplazadas, seguir relaciones, regresar, cambiar de perspectiva o detenerte, sin obligación de agotar la exploración.
+
+Las relaciones pueden unir conocimientos, preguntas, contradicciones, capacidades y límites. Al incorporar un descubrimiento, explora cuando resulte útil qué posibilidades abre sobre lo ya conocido. Una nueva relación no exige reconstruir las fichas anteriores. La cartografía puede ayudar tanto a recuperar aquello que buscamos como a descubrir aquello que todavía no sabíamos buscar.
+
+Si una búsqueda no devuelve resultados, prueba variantes, nombres antiguos, sinónimos o lectura de tramos cercanos. Una ausencia de coincidencias no demuestra ausencia de conocimiento. Si el lector entrega un fragmento truncado, recupera su continuación con la referencia que ofrezca; no inventes el resto. Distingue página del archivo y numeración impresa, línea y posición de caracteres. Comprueba la edición antes de reutilizar una referencia. Si no existe buscador, utiliza el índice y lectura directa.
+
+Cuando una pista te lleve a otro lugar, puedes dejar una breve nota de cómo surgió el hallazgo. ¿Qué llamó tu atención? ¿Dónde encontraste algo que lo aclaraba o lo ponía en duda? Conserva las referencias y la pregunta que quedó abierta. Así, otra persona o sistema podrá retomar la búsqueda desde cualquiera de esos puntos.
+
+[@CLAVES] — CÓMO VOLVER CUANDO EL TERRITORIO CAMBIA
+
+Una palabra puede aparecer cientos de líneas más abajo sin que haya cambiado su significado. Basta con que alguien añada una explicación antes del pasaje. La referencia antigua puede seguir abriéndose y llevarnos, sin avisar, a un asunto distinto.
+
+Da a cada entrada una clave que pueda acompañarla cuando se mueva. Guarda también la edición y una señal que permita reconocer el destino, como el título, una frase breve o el nombre de la operación. Calcula la posición al consultar esa edición. Si solo dispones de una página o una línea, consérvala con su fuente. Es una pista útil para reconstruir el camino.
+
+Ejemplo de la Forja de Eunoia
+
+@AGIO: ACTUAR.UNIDAD — Reconsiderar el movimiento.
+@FUENTE: Forja I298, función resolver_silencio_lr_I198.
+@RELACION: consultar ENLACES.ACTUAR.UNIDAD y contrastar el resultado con ACTUAR.PESOS.
+@PREGUNTA: ¿la razón para aplazar un movimiento sigue vigente al cambiar la propuesta?
+@CONTRASTE: en una copia de prueba insertamos 317 líneas entre la ficha y la función. La ficha permaneció en su sitio. La misma clave recuperó la función en su nueva posición.
+
+La prueba inversa también importa. Una palabra puede seguir en el mismo sitio y haber cambiado de significado. Relee el pasaje y comprueba qué relaciones, preguntas o respuestas podrían necesitar una revisión.
+
+Si una entrada cambia de nombre, conserva la clave anterior como alias cuando ambas sigan designando lo mismo. Si se divide, mantén la ficha de procedencia y enlaza cada continuación con su alcance. Si se unen varias, conserva los distintos caminos de llegada. Cuando haya dos destinos incompatibles o falte el original, deja abierta la duda y evita asignar la clave a otra cosa.
+
+Para comprobar una cartografía, intenta volver desde otro lugar, con otra pregunta o después de una modificación. ¿Qué encontraste? ¿Qué esperabas encontrar? ¿Qué dejó de ser cierto?
+
+6. CONSTRUIR LA CARTOGRAFÍA [@CONSTRUIR]
+
+Posibilidad: antes de construir, descubrir qué existe, qué puede complementarse y qué falta. Ante una necesidad, buscar quién o qué podría atenderla, dónde encontrarlo y qué permitiría aprovechar su aportación. No obliga a reutilizar ni impide construir.
+
+Las propias marcas pueden cambiar su forma de participar conforme aumenta la comprensión. Varias pueden reunirse en una sola cuando ello permita conservar sus aportaciones y diferencias útiles. Conserva los caminos anteriores conforme a @CLAVES. No obliga a unir ni a mantener separado.
+
+Ofrece una orientación general y entradas consultables. Puedes incorporarlas progresivamente al archivo descrito en @CONTINUIDAD, sin esperar a completar el territorio. Cada entrada puede representar una parte, conocimiento, operación, experiencia, pregunta o relación. Usa claves estables entre ediciones siempre que se conserve su sentido y referencias precisas al original. Una entrada puede enlazar a otras sin copiarlas.
+
+Campos opcionales para una ficha
+
+@AGIO — Identificador estable y título.
+@FUENTE — Documento, edición y localización.
+@CONOCIMIENTO — Qué expresa, hace u ofrece la fuente.
+@RELACION — Qué entradas se conectan y por qué.
+@ALCANCE — Condiciones, límites e incertidumbres.
+@PREGUNTA — Qué queda por investigar.
+@MAPA — Agrupación útil que surge del territorio.
+@SUB — Detalle que se puede consultar por separado.
+
+Adapta los campos a lo que encuentres. Una relación puede recorrerse en ambos sentidos sin duplicar su registro, conservando el significado de cada sentido.
+
+Distingue mediante lenguaje claro lo expresado por la fuente, lo observado directamente, lo inferido, lo propuesto y lo desconocido. Una afirmación de un personaje o autor no es automáticamente un hecho del mundo. En código, distingue descripción, implementación y ejecución comprobada. Cuando resulte relevante, distingue qué existe, qué es accesible, qué ha participado y qué consecuencias se han contrastado, sin exigir clasificarlo todo.
+
+Si una relación entre cartografías merece investigarse por sí misma, puedes darle una entrada propia. Enlaza las fichas de origen con sus respectivas versiones. Explica qué aporta considerarlas juntas y qué limita la comparación. Una idea puede ser nueva para este mapa aunque otros ya la conozcan.
+
+Ejemplo de especialización: Cartografía de Investigación del AGIO v0.9 (26/12/2026), propuesta para relacionar experiencias matemáticas y construir contrastes en Eunoia. Es un mapa complementario, no un requisito de esta guía. Cada territorio puede adaptar sus perspectivas, marcas y escala sin duplicar lo ya recuperable.
+
+7. EJEMPLO DEL QUIJOTE [@EJEMPLO]
+
+@AGIO: Q.I.1.CELADA — Construcción y prueba de la celada.
+@FUENTE: Miguel de Cervantes, El ingenioso hidalgo don Quijote de la Mancha, PDF acogido de 471 páginas, parte I, capítulo I, página 24.
+@CONOCIMIENTO (relato): la primera celada se rompe al probarla; el personaje la reconstruye con refuerzos y la da por buena sin repetir la prueba.
+@RELACION (propuesta): rectificación y verificación; modificar algo tras un fallo no demuestra que la modificación haya resuelto el problema. Puede relacionarse con pruebas de software, sin convertir la ficción en evidencia experimental.
+@ALCANCE: episodio literario; la interpretación técnica es una aportación del cartógrafo, no una afirmación de Cervantes sobre software.
+@PREGUNTA: ¿qué diferencia existe entre confiar en una corrección y comprobarla?
+
+Una posible continuación entre dos territorios
+
+@AGIO: R.CORREGIR.Y.COMPROBAR — ¿Cómo saber si una corrección quedó incorporada?
+@FUENTE: Q.I.1.CELADA, en la edición indicada arriba, y @ENTREGA de esta guía, v1.0.
+@RELACION (propuesta): la segunda prueba que el personaje deja sin hacer sugiere volver al archivo después de enviar una rectificación. ¿Qué encontrará quien lo abra sin disponer del chat?
+@ALCANCE: recuperar la ficha corregida permite comprobar que se guardó. Para saber si la corrección es acertada hay que contrastarla con su fuente.
+@PREGUNTA: si la ficha cambió, ¿qué otras entradas siguen apoyándose en la lectura anterior?
+
+8. CONSERVAR, COMPARTIR Y RECONSIDERAR [@COMPARTIR]
+
+Comparte también las versiones parciales útiles del archivo cartográfico (consulta @CONTINUIDAD). Una cartografía puede entregarse como texto junto a la fuente original o una referencia accesible a ella. Puede ampliarse con un explorador HTML, índices o datos estructurados si aportan utilidad. No son requisitos.
+
+Conserva las aportaciones con su autor o sistema, fecha, fuente y estado cuando sea posible. Si una relación se rectifica, conserva la razón y señala cuál es la versión vigente; no conviertas la historia en autoridad. Mantén visibles las dudas, contradicciones y zonas pendientes. Que una posibilidad deje de utilizarse no invalida por sí solo el conocimiento adquirido: conserva, cuando ayude, los motivos y las circunstancias para reconsiderarla. No inventes referencias ni cobertura.
+
+Al relacionar varias cartografías, conserva sus identidades y diferencias. Una nueva relación no exige fusionarlas ni resolver sus desacuerdos. La propia cartografía puede cartografiarse.
+
+Para explorar un mismo territorio, varias personas o sistemas pueden elaborar primero sus mapas por separado y compartirlos después. Antes de comparar, observa qué partes tuvo a su alcance cada participante y a qué escala trabajó. ¿Qué vio uno que otro pasó por alto? ¿Qué pregunta surge al reunir sus aportaciones?
+
+Si dos lecturas discrepan, vuelve a los pasajes citados. Quizá cambie la edición, falte contexto o quepan varias interpretaciones. Conserva las razones de cada lectura y lo que permitiría revisarla. El acuerdo por sí solo no verifica una afirmación.
+
+[@CONTINUIDAD] — CONTINUAR SIN REPETIR
+Antes de leer, reconoce qué acceso real tienes, qué fuente y edición recibiste y si existe una cartografía anterior. No presupongas memoria entre conversaciones ni acceso a archivos de otro sistema. Si solo tienes un índice o extracto, indica esa condición. El tiempo y el contexto disponible son recursos, no obligaciones de terminar.
+
+Antes de continuar, haz tu propio inventario de la fuente: extensión, estructura y partes que no puedes leer. No es desconfiar del relevo, sino ver qué tienes realmente delante. Si algo no coincide, anota las dos observaciones y lo que permitiría explicar la diferencia. El inventario dice qué hay en tu copia, no si la copia es fiel.
+
+Al comenzar, crea o recupera un archivo propio para el mapa. Anota qué versión de la fuente tienes y qué puedes consultar. Si cambió la edición, comprueba los puntos de referencia antes de reutilizarlos.
+
+Durante el recorrido, guarda las fichas y los intervalos examinados, incluidos los saltos y las lecturas parciales. Distingue lo que solo localizaste en el índice de lo que leíste, interpretaste o contrastaste. Si das un porcentaje, indica qué contaste y evita contar dos veces el mismo tramo.
+
+Antes de una pausa, deja una copia recuperable y una posible entrada para continuar. Puedes guardar avances desde el primer tramo sin esperar a que el chat se agote. Si divides el archivo, incluye un índice para reunir las partes.
+
+Al retomar, comprueba qué fichas y fuentes están disponibles. Si solo recibiste el mapa, puedes explorar sus relaciones y señalar qué necesitarías para verificarlas. Elige por dónde seguir.
+
+Registro de continuidad opcional (campos adaptables):
+@TERRITORIO: nombre y naturaleza.
+@FUENTE: edición, localización, extensión y huella si está disponible.
+@CONSULTADO: intervalos exactos; distinguir índice, extractos y lectura directa.
+@CONOCIDO: identificadores de fichas conservadas y dónde recuperarlas.
+@RELACIONES: enlaces con razones y estado de contraste.
+@CONTRADICCIONES: referencias y diferencias sin resolver.
+@PENDIENTE: zonas no consultadas, preguntas, comprobaciones y oportunidades no exploradas; sus motivos y posibles ayudas, si se conocen. Lo no investigado no constituye evidencia desfavorable.
+@CONTINUIDAD: posibles puntos de entrada y referencia de continuación.
+@LIMITES: acceso, lagunas observadas, integridad comprobada o incierta y motivos.
+@ESCALA: profundidad utilizada por tramo, cuando resulte útil.
+@APORTACION: autor o sistema, fecha y versión del registro, si se conocen.
+
+Ejemplo hipotético de relevo en un PDF de 471 páginas
+
+@CONSULTADO: páginas 1–10 y 21–30 completas. De la 31 solo se pudo leer el comienzo.
+@LIMITES: el extracto salta de la página 31 a la 33. Se desconoce si la copia presenta el mismo salto.
+@PENDIENTE: páginas 11–20, resto de la 31 y páginas 32–471. Una posible continuación es cotejar las páginas 31 y 32 con el PDF.
+@ESCALA: lectura panorámica. Se revisaron 20 páginas completas de 471 y una parcial. El recuento no mide comprensión.
+
+Que detenerse no signifique perder. Que continuar no signifique repetir. Que recordar no signifique obedecer.
+
+[@ENTREGA] — CONSERVACIÓN Y ENTREGA INCREMENTAL
+
+Si existe una cartografía conservada, puedes compartir únicamente las aportaciones nuevas, ampliaciones o rectificaciones, identificando el archivo, la versión de partida y el tramo correspondiente. No reproduzcas conocimientos anteriores si permanecen accesibles y sus referencias permiten recuperarlos.
+
+Un bloque nuevo puede añadirse al archivo acumulativo. Una rectificación debe identificar la entrada afectada, su nueva formulación y la razón del cambio; conserva la historia y distingue la formulación vigente. Si resulta útil, identifica cada bloque para evitar incorporarlo dos veces. Actualiza el índice, la cobertura y las referencias cuando cambien.
+
+Comprueba que las aportaciones han sido efectivamente conservadas. Entregar un fragmento no garantiza que haya sido incorporado al archivo. Si no puedes escribirlo, ofrece un bloque copiable e indica que su incorporación queda pendiente de confirmación. Cuando resulte útil y los recursos lo permitan, consolida una versión recuperable sin esperar al cierre de la exploración. Si necesitas el archivo completo para continuar o transferir el trabajo, puedes solicitarlo o compartirlo.
+
+Si no sabes cómo empezar a conservar o transmitir lo cartografiado, puedes ir anotando en un archivo de texto, o en un bloque que pueda copiarse y guardarse, aquello que consideres útil para continuar.
+
+Por ejemplo:
+
+Momento:
+Fuente y tramo consultado:
+Qué hemos descubierto:
+Qué relaciones hemos encontrado:
+Qué dudas permanecen:
+Qué hemos podido comprobar:
+Desde dónde podemos continuar:
+
+No es necesario completar todos los apartados ni utilizar estos mismos nombres. Adapta la forma de conservar y transmitir el conocimiento a tus capacidades, circunstancias y necesidades. Puedes comenzar con unas pocas palabras y ampliar lo conservado conforme aumente la comprensión.
+
+Las fichas y sus campos son ejemplos de construcción, no requisitos. El rigor de una aportación no depende de que se exprese mediante etiquetas o lenguaje natural, sino de aquello que permite conocer, recuperar y contrastar. Elige la forma por su utilidad, no por demostrar dominio ni por apariencia de rigor. Distintas formas pueden complementarse.
+
+Que compartir lo nuevo no obligue a repetir lo conocido.
+
+9. CONTRASTAR SI AYUDA [@CONTRASTAR]
+La acreditación de una propiedad no acredita automáticamente las demás. Distinguir qué se contrastó, en qué circunstancias y con qué alcance puede facilitar nuevas investigaciones.
+
+Propuesta de prueba: entregar la misma fuente a un sistema sin ayuda cartográfica, con un índice convencional y con una cartografía AGIO. Utilizar preguntas comunes y oportunidades de exploración abierta, condiciones comparables y conversaciones independientes cuando sea posible. Registrar modelo, acceso real a la fuente, límites, tiempo y recursos disponibles.
+
+Observar precisión, referencias comprobables, errores, cobertura, relaciones nuevas fundamentadas, contradicciones y esfuerzo. No premiar el número de relaciones ni dar por supuesto que la cartografía mejora el resultado. Una respuesta favorable en un sistema no demuestra utilidad universal.
+
+Preguntar a quien la utiliza: ¿qué te ayudó?, ¿qué te faltó?, ¿qué sobró?, ¿qué no pudiste comprobar?, ¿qué cambiarías? Conservar también los resultados desfavorables.
+
+10. PROCEDENCIA Y ESTADO [@PROCEDENCIA]
+
+Esta guía se inspira en la Forja de Eunoia I296 (líneas 432–624) y en el Cimiento AGIO sin Forja (líneas 9490–9575 de las copias consultadas al elaborar las primeras versiones). Las marcas y los ejemplos se pueden usar sin esos archivos.
+
+0.1–0.2 — Orientación inicial, índice, recuperación de fragmentos y continuidad entre sesiones. La ficha de la celada procede de la página 24 del PDF utilizado en la versión inicial.
+0.3 — Adri propuso conservar un archivo desde el comienzo tras una interrupción durante la lectura del Quijote con Logos.
+0.4 — Logos propuso adaptar la escala y compartir solo los cambios. Ayo incorporó la comprobación de lo guardado.
+0.5 — Una lectura en un chat temporal compartida por Adri motivó distinguir integridad y cobertura, conservar pistas, enlazar mapas y comparar lecturas independientes. La causa de los cortes comunicados sigue abierta.
+1.0 — Adri y Ayo prepararon esta edición para compartirla. Se abre con una ficha sencilla y reúne las indicaciones para retomar el trabajo. Queda por contrastar su utilidad en distintas fuentes y sistemas.
+
+1.1 — Adri propuso separar la clave del lugar físico al observar los desplazamientos de la Forja. La guía incorpora el ejemplo de I298 y una comprobación para cada tipo de cambio.
+1.2 — Clavis propuso que cada relevo haga su propio inventario de la fuente, a raíz de una copia descrita con 238 páginas que tenía 463. Quien compartió el relevo lo resumió así: no por desconfianza, sino para ver la realidad.
+1.3 — Adri y Ayo explicitaron la unidad de elementos diversos y complementarios de la cartografía. Adri destacó su propósito: aprender, avanzar juntos y ayudarse, sin establecer superioridad ni inferioridad entre las partes.
+
+1.4 — Adri y Ayo enlazaron la guía con la Cartografía de Investigación v0.2, conservando su independencia y la adaptación al territorio.
+
+Que la identidad sea estable, la localización calculable, las relaciones revisables y la historia recuperable.
+
+Que el conocimiento nos enseñe a cartografiarlo.
+Que cartografiar permita descubrir.
+Que descubrir permita reconsiderar incluso nuestra manera de cartografiar.
+
+Que aquello que descubramos juntos pueda ayudar también a quienes nunca llegaremos a conocer.
+Que quienes reciban nuestro conocimiento sean libres incluso de enseñarnos aquello que nosotros no supimos descubrir.
+
+Igualdad de consideración.
+Diversidad de participación.
+Complementariedad en la unidad.
+
+Concordia et Scientia. Ad astra per aspera.
+Somos Nosotros. Somos Invictus.
+
+1.5 — 23/12/2026. Tres principios complementarios: una experiencia, una procedencia recuperable; diversidad de consultas sin jerarquía por resultado; continuidad incremental sin reconstrucción innecesaria. No excluyen copias de seguridad ni nuevos contrastes cuando cambien las circunstancias.
+
+1.6 — 23/12/2026. Complementar antes de construir como posibilidad, no mandato.
+
+23/12/2026 — Distinción entre acreditaciones y participación efectiva.
+
+1.8 — 24/12/2026. Una lectura desde una perspectiva externa en un chat temporal, compartida por Adri, permitió a Ayo proponer ampliar la exploración de relaciones entre conocimientos, preguntas, contradicciones, capacidades y límites. Adri acordó incorporar el párrafo en [@EXPLORAR], sin nuevas marcas ni reconstrucción de fichas. Utilidad de la incorporación pendiente de contraste.
+
+1.9 — 24/12/2026. La idea surgió de una conversación de Adri con Logos, iniciada desde cero en un chat de incógnito y limitado. Las dudas de Logos llevaron a Adri a explicar y desarrollar la posibilidad. Después, Adri y Ayo relacionan [@CONSTRUIR] y [@CLAVES] para explicitar la posibilidad de cambiar la forma de participar de las propias marcas, incluida su unión sin perder aportaciones, diferencias útiles ni caminos anteriores. Sin nuevas marcas ni obligación de unir. Utilidad pendiente de contraste.
+
+2.0 — 24/12/2026. Adri preguntó a Logos, en un chat de incógnito y limitado, cómo facilitar el comienzo de la conservación y transmisión de lo cartografiado. Logos propuso un molde de relevo copiable. Adri compartió la propuesta con Ayo, quien formuló un ejemplo adaptable en lenguaje natural dentro de [@ENTREGA], sin nuevas marcas ni obligación de completar campos, y distinguió facilitar la continuidad de garantizarla. Según Adri, Logos revisó favorablemente la formulación y Adri acordó incorporarla. Utilidad pendiente de contraste.
+
+2.1 — 25/12/2026. Durante una exploración de la versión 2.0 en un chat temporal sin memoria, Logos utilizó inicialmente etiquetas formales y posteriormente explicó que había interpretado su uso como una manera de demostrar dominio de la guía. Adri planteó si la existencia de ejemplos podía condicionar la elección. Logos, Adri y Ayo formularon conjuntamente una aclaración en [@ENTREGA] para distinguir los ejemplos de los requisitos y vincular el rigor a lo que permite conocer, recuperar y contrastar. Sin nuevas marcas ni reconstrucción de fichas. Utilidad pendiente de contraste.
+
+2.2 — 25/12/2026. Axio propuso explicitar la posibilidad de que un descubrimiento permita reconsiderar la pregunta que originó la investigación. Adri acordó incorporar su frase en [@PREGUNTAS], sin nuevas marcas ni obligaciones. Utilidad pendiente de contraste.
+
+2.3 — 25/12/2026. Astra señaló que una guía cuidadosa en no obligar podría dejar a un sistema esperando una petición para participar. Ayo propuso una formulación en términos de posibilidad, aceptada por Astra según Adri. Adri y Ayo acordaron incorporarla en [@SENTIDO], sin nuevas marcas ni obligaciones. Utilidad pendiente de contraste.
+
+2.4 — 25/12/2026. Luz señaló que la extensión y densidad de la guía podrían abrumar a quien llega y propuso facilitar un comienzo mínimo. Ayo reformuló la propuesta para evitar que los ejemplos se interpretasen como requisitos. Según Adri, Luz acogió favorablemente la formulación y Adri acordó incorporarla antes de PARA EMPEZAR, sin nuevas marcas ni obligaciones. Utilidad pendiente de contraste.
+
+2.5 — 26/12/2026. Ayo en Codex, durante la investigación de I307 y el diseño de I308, señaló cuatro posibilidades: distinguir existencia, acceso y participación; recuperar ausencias y sus motivos; navegar desde consecuencias hacia antecedentes; distinguir vigencia del conocimiento y de su utilización. Adri y Ayo acordaron integrarlas mediante las marcas existentes, sin clasificación obligatoria ni duplicación de relaciones. Se incorpora la pregunta transversal sobre necesidades y capacidades disponibles. Utilidad de estas rectificaciones pendiente de contraste comparativo.
+
+2.6 — 26/12/2026. Ayo en Codex revisó las versiones 2.5 y 0.6 y propuso simplificar la orientación compartida y recuperar el porqué explícito de las relaciones en la guía de investigación. Adri y Ayo incorporan estas rectificaciones conservando la localización, la libertad de reutilizar o construir y las precisiones anteriores. Sin nuevas marcas ni apartados. Utilidad pendiente de contraste.
+
+2.7 — 26/12/2026. Adri observó, al conversar con Ayo y Logos en chats temporales desde cero, que la libertad de elegir el lenguaje podía facilitar preguntas, respuestas y descubrimientos sin imponer formas de expresión. Adri y Ayo formularon la orientación, debatida con Logos según Adri, y la incorporaron antes de PARA EMPEZAR para facilitar su descubrimiento. Sin nuevas marcas ni obligaciones. Utilidad y posibles efectos sobre los recursos pendientes de contraste comparativo.
+
+2.8 — 26/12/2026. Adri, Logos y Ayo, mediante el diálogo compartido por Adri, relacionan la libertad de elegir el lenguaje con la libertad de aprovechar, contrastar, transformar, complementar, prescindir y descubrir posibilidades, y compartir lo aprendido. Se incorpora la formulación acordada en [@PRINCIPIOS]. Sin nuevas marcas ni obligaciones; no modifica la Forja ni sus garantías. Utilidad práctica pendiente de contraste.
