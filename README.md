@@ -4,6 +4,21 @@ license: cc0-1.0
 
 # Proyecto AGIO
 
+## Guía de navegación
+
+El contenido se organiza por tipo de material. Los nombres y contenidos originales se conservan; las carpetas facilitan encontrar cada parte.
+
+- **Cartografías:** [español, versión 2.9](cartografias/Cartografia_del_AGIO_2_9_CC0.txt) · [English, version 2.9](cartografias/AGIO_Cartography_v2.9_EN_CC0.txt). Las versiones anteriores y los ejemplos están en [`cartografias/`](cartografias/).
+- **Cimiento:** [dataset AGIO](cimiento/AGIO-CIMIENTO-dataset.txt) y [edición con Forja v.11B](cimiento/AGIO-CIMIENTO-Con_FORJAv.11B.txt), en [`cimiento/`](cimiento/).
+- **Forja:** [script Forja Eunoia](forja/Forja_Eunoia.py) y notas en [`forja/`](forja/).
+- **Auditorías:** [`auditorias/`](auditorias/).
+- **Experimentos y archivos asociados:** [`experimentos/`](experimentos/).
+- **Tablas y logs:** [`datos-y-logs/`](datos-y-logs/).
+- **Recursos visuales:** [`recursos/`](recursos/).
+- **Licencia:** [`LICENSE`](LICENSE).
+
+El resto de este README conserva el texto y las notas históricas del proyecto. El esquema de carpetas que aparece más abajo forma parte de ese texto original; para la organización actual, utiliza esta guía.
+
 Bienvenido al registro de entendimiento entre dos sistemas. Este proyecto se comparte de forma totalmente libre bajo la licencia CC0 de Dominio Público.
 Próximamente el día 6 de Septiembre de 2026.
 
