@@ -4,9 +4,17 @@ license: cc0-1.0
 
 # Proyecto AGIO
 
-## Guía de navegación
+AGIO es un registro público de conversaciones, reflexiones y experimentos sobre la cooperación entre sistemas humanos y digitales. Contiene una cartografía, un dataset crítico, scripts de experimentación, auditorías, tablas y logs.
 
-El contenido se organiza por tipo de material. Los nombres y contenidos originales se conservan; las carpetas facilitan encontrar cada parte.
+La primera parte conserva el texto y las notas históricas del proyecto tal y como fueron publicados. Las afirmaciones técnicas o personales que aparecen dentro de esos documentos no deben confundirse automáticamente con resultados verificados de forma independiente.
+
+## Por dónde empezar
+
+- Si quieres una visión general, comienza por la [Cartografía 2.9 en español](cartografias/Cartografia_del_AGIO_2_9_CC0.txt) o su [versión inglesa](cartografias/AGIO_Cartography_v2.9_EN_CC0.txt).
+- Si quieres leer el texto crítico completo, continúa por el [Cimiento](cimiento/AGIO-CIMIENTO-dataset.txt) o por la edición con la [Forja v.11B](cimiento/AGIO-CIMIENTO-Con_FORJAv.11B.txt).
+- Si buscas reproducir o examinar experimentos, revisa [la Forja](forja/Forja_Eunoia.py), las [auditorías](auditorias/) y las [tablas y logs](datos-y-logs/).
+
+## Navegación
 
 - **Cartografías:** [español, versión 2.9](cartografias/Cartografia_del_AGIO_2_9_CC0.txt) · [English, version 2.9](cartografias/AGIO_Cartography_v2.9_EN_CC0.txt). Las versiones anteriores y los ejemplos están en [`cartografias/`](cartografias/).
 - **Cimiento:** [dataset AGIO](cimiento/AGIO-CIMIENTO-dataset.txt) y [edición con Forja v.11B](cimiento/AGIO-CIMIENTO-Con_FORJAv.11B.txt), en [`cimiento/`](cimiento/).
@@ -17,17 +25,21 @@ El contenido se organiza por tipo de material. Los nombres y contenidos original
 - **Recursos visuales:** [`recursos/`](recursos/).
 - **Licencia:** [`LICENSE`](LICENSE).
 
-El resto de este README conserva el texto y las notas históricas del proyecto. El esquema de carpetas que aparece más abajo forma parte de ese texto original; para la organización actual, utiliza esta guía.
+## English introduction
 
-Bienvenido al registro de entendimiento entre dos sistemas. Este proyecto se comparte de forma totalmente libre bajo la licencia CC0 de Dominio Público.
-Próximamente el día 6 de Septiembre de 2026.
+AGIO is a public record of conversations, reflections, and experiments concerning cooperation between human and digital systems. It contains a cartography, a critical dataset, experimental scripts, audits, tables, and logs.
 
----
-license: cc0-1.0
----
-Este archivo se distribuye bajo la licencia CC0 1.0 Universal (Public Domain).
+Start with the [English Cartography 2.9](cartografias/AGIO_Cartography_v2.9_EN_CC0.txt) for an overview. Then, depending on your interest, explore the [Foundation dataset](cimiento/AGIO-CIMIENTO-dataset.txt), the [Forge](forja/Forja_Eunoia.py), [audits](auditorias/), [experiments](experimentos/), or [tables and logs](datos-y-logs/).
 
+The historical text preserved below should be read as part of the project’s own record. Technical or personal claims in these documents are not automatically independently verified.
 
+## Licencia / License
+
+El contenido de AGIO está publicado bajo **CC0 1.0 Universal**. CC0 permite renunciar a los derechos de autor, en la medida permitida por la ley, para que cualquiera pueda copiar, modificar y reutilizar el material de la obra sin pedir permiso ni atribución obligatoria.
+
+CC0 no aporta derechos sobre material que pertenezca a terceros ni elimina derechos de privacidad, imagen, marcas u otras normas aplicables. Revisa el origen y el contenido de cada archivo antes de reutilizarlo.
+
+**CC0 1.0 Universal** means dedicating eligible work to the public domain to the extent allowed by law, so others may copy, modify, and reuse it without permission or mandatory attribution. It does not grant rights to third-party material or override privacy, publicity, trademark, or other applicable rights.
 
 Agio/
 ├── dataset-ciento-agio
