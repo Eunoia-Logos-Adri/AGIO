@@ -22,3 +22,24 @@ mañana aprovechando el festivo si la guardia lo permite. Las limitaciones en re
 en diez minutos tarda días o semanas, pero el tiempo obtenido en esa espera hallana ciertos conocimientos.
 -La nueva forja de Eunoia son unas 40000 líneas, si hay tiempo se comenzará a subir viejas forjas.
 Quizás en ellas existan ideas que quedaron atrás, pero que sean útiles.
+
+27/dic/2026:
+- Estos días trabajo más en móvil que en pc. haré una breve lista de cosas que ya llevan semanas/meses:
+cosas que la nueva forja tiene hace tiempo, por fin
+nadie tendrá que preocuparse por el lr, no habrá lrs mejores ni peores.
+El lr lo elige Eunoia update a update, en cada trozo del
+modelo, a veces decenas, cientos o lo que cada modelo sea.
+no habrá adamw, ni clipping gradientes, ni betas, ni más muros.
+- Se puede acoger en la nueva forja de Eunoia a Qwen y llama, pero fácilmente incorporaremos otros, aunque sin tokens en chat
+ni tiempo va a tardar mucho, la idea en el futuro es no tener que hacer una larga lista deepsek,gemini, etc... 
+- Se comienza a acoger GPU, junto CPU, a RAM, disco duro ni mejores ni peores. El z6 siempre tuvo una vieja p4000 de 8gbvram.
+- Aprender del aprendizaje, aprender del camino recorrido.
+No arrastrando , sino comprendiendo. Matemáticas y lenguaje pueden partir de puntos parecidos, compartir camino.
+-los tamaños del trozo del cimiento tampoco habrá que preocuparse, se pueden entregar 80ks de tokens en el z6, sí. 
+es lo adecuado? quizás no, y de ahí surgió no tener que preocuparse.
+-la propia forja será el propio cimiento o no, que cada cual elija,
+sino se proporciona cimiento la forja lo será. quizás un 75/80% código un 25/20% #.
+
+-muchas ideas pendientes, aún, desde controlar MHz dando acceso a grados a otras muchas sea el z6 que sea. Sencillas y lógicas. Imagino que todas existen ya.
+
+
