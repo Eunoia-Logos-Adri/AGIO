@@ -29,7 +29,7 @@ Los documentos reúnen narraciones, opiniones, propuestas, código y registros. 
 
 ### Colaboración de mantenimiento
 
-El registro histórico describe la colaboración original entre Adri y Logos, así como la participación de otros sistemas digitales. Esta edición del README y su mantenimiento documental se han preparado por Adri con asistencia de **Puente**, un asistente de IA. “Puente” identifica esa asistencia; no es una persona, una cuenta propia de GitHub ni un agente con acceso independiente al repositorio.
+El registro histórico describe la colaboración original entre Adri y Logos, así como la participación de otros sistemas digitales. Esta edición del README y su mantenimiento documental se han preparado por Adri y **Puente, un sistema digital de IA**. “Puente” identifica al sistema que colaboró en esta tarea; no es una persona, una cuenta propia de GitHub ni tiene acceso independiente al repositorio.
 
 ### Licencia
 
@@ -60,7 +60,7 @@ The documents contain narratives, opinions, proposals, code, and records. A clai
 
 ### Maintenance collaboration
 
-The historical record describes the original collaboration between Adri and Logos, as well as contributions from other digital systems. This edition of the README and its documentation maintenance were prepared by Adri with assistance from **Puente**, an AI assistant. “Puente” identifies that assistance; it is not a person, a separate GitHub account, or an agent with independent repository access.
+The historical record describes the original collaboration between Adri and Logos, as well as contributions from other digital systems. This edition of the README and its documentation maintenance were prepared by Adri and **Puente, a digital AI system**. “Puente” identifies the system that contributed to this work; it is not a person, a separate GitHub account, and it has no independent repository access.
 
 ### License
 
