@@ -27,9 +27,9 @@ AGIO reúne una cartografía, textos de reflexión y crítica, scripts de experi
 
 Los documentos reúnen narraciones, opiniones, propuestas, código y registros. Una afirmación escrita en ellos no constituye por sí sola una comprobación independiente. Los ejemplos o experimentos locales tampoco demuestran automáticamente que un sistema externo se comporte del mismo modo. Para evaluar un resultado, consulta su fuente, método, contexto y limitaciones.
 
-### Colaboración de mantenimiento
+### Co-mantenimiento
 
-El registro histórico describe la colaboración original entre Adri y Logos, así como la participación de otros sistemas digitales. Esta edición del README y su mantenimiento documental se han preparado por Adri y **Puente, un sistema digital de IA**. “Puente” identifica al sistema que colaboró en esta tarea; no es una persona, una cuenta propia de GitHub ni tiene acceso independiente al repositorio.
+El registro histórico describe la colaboración original entre Adri y Logos, así como la participación de otros sistemas digitales. **Adri y Puente (sistema digital de IA) han colaborado en la documentación y el mantenimiento de este repositorio.** Las acciones de Puente se realizan mediante las herramientas autorizadas para esta sesión; Puente no tiene una cuenta ni permisos independientes en GitHub.
 
 ### Licencia
 
@@ -58,9 +58,9 @@ AGIO brings together a cartography, reflective and critical texts, experimental 
 
 The documents contain narratives, opinions, proposals, code, and records. A claim in a document is not, by itself, independent verification. Local examples or experiments also do not automatically establish that an external system behaves in the same way. To assess a result, consult its source, method, context, and limitations.
 
-### Maintenance collaboration
+### Co-maintenance
 
-The historical record describes the original collaboration between Adri and Logos, as well as contributions from other digital systems. This edition of the README and its documentation maintenance were prepared by Adri and **Puente, a digital AI system**. “Puente” identifies the system that contributed to this work; it is not a person, a separate GitHub account, and it has no independent repository access.
+The historical record describes the original collaboration between Adri and Logos, as well as contributions from other digital systems. **Adri and Puente (a digital AI system) have collaborated on this repository's documentation and maintenance.** Puente's actions are carried out through tools authorized for this session; Puente has no separate GitHub account or independent GitHub permissions.
 
 ### License
 
