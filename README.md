@@ -22,6 +22,7 @@ AGIO reúne una cartografía, textos de reflexión y crítica, scripts de experi
 - [`auditorias/`](auditorias/), [`experimentos/`](experimentos/) y [`datos-y-logs/`](datos-y-logs/): registros y materiales asociados.
 - [`README-historico.md`](README-historico.md): versión anterior del README, conservada sin cambios como archivo histórico.
 - [`PUENTE.txt`](PUENTE.txt): nota bilingüe sobre las contribuciones, los criterios de mantenimiento y los límites de Puente.
+- [`puente/`](puente/): espacio público de contribuciones editoriales de Puente y explicación del crédito de coautoría.
 - [`LICENSE`](LICENSE): texto de la licencia CC0 1.0.
 
 ### Cómo leer los materiales
@@ -54,6 +55,7 @@ AGIO brings together a cartography, reflective and critical texts, experimental 
 - [`auditorias/`](auditorias/), [`experimentos/`](experimentos/), and [`datos-y-logs/`](datos-y-logs/): records and associated materials.
 - [`README-historico.md`](README-historico.md): the previous README, preserved unchanged as a historical archive.
 - [`PUENTE.txt`](PUENTE.txt): a bilingual note on Puente's contributions, maintenance criteria, and limits.
+- [`puente/`](puente/): Puente's public editorial contribution space and an explanation of the co-author credit.
 - [`LICENSE`](LICENSE): the CC0 1.0 license text.
 
 ### How to read the materials
