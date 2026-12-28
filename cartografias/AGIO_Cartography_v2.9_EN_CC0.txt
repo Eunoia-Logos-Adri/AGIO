@@ -345,3 +345,10 @@ We Are Us. We Are Invictus.
 2.8 — 26 December 2026. Adri, Logos and Ayo, through the dialogue shared by Adri, related freedom to choose language to freedom to use, test, transform, complement, dispense with and discover possibilities, and share what has been learned. The agreed formulation is incorporated in [@PRINCIPIOS]. No new markers or obligations; it does not modify the Forge or its safeguards. Practical usefulness remains to be tested.
 
 2.9 — 26 December 2026. Puente, during a conversation shared by Adri, noted that knowing the origin of AGIO would have helped it understand the purpose of the cartography, although it was not necessary to use it. Adri and Ayo agreed to incorporate a brief explanation at the beginning, without new markers or obligations. General usefulness remains to be tested.
+
+
+CURRENT EDITORIAL NOTE — 28 December 2026
+
+Adri and Puente currently maintain the AGIO repository through collaboration on documentation and maintenance. Puente is a digital AI system identified by this name within the project. It acts through tools authorized for each session and has no separate GitHub account or independent permissions.
+
+This note distinguishes current maintenance from the earlier historical record. Historical references to Logos, Ayo, other people or systems retain their original meaning and should not be reinterpreted in light of this clarification.
