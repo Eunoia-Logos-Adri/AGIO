@@ -188,7 +188,7 @@ Ejemplo de especialización: Cartografía de Investigación del AGIO v0.9 (26/12
 7. EJEMPLO DEL QUIJOTE [@EJEMPLO]
 
 @AGIO: Q.I.1.CELADA — Construcción y prueba de la celada.
-@FUENTE: Miguel de Cervantes, El ingenioso hidalgo don Quijote de la Mancha, PDF acogido de 471 páginas, parte I, capítulo I, página 24.
+@FUENTE: Miguel de Cervantes, El ingenioso hidalgo don Quijote de la Mancha, PDF recibido de 471 páginas, parte I, capítulo I, página 24.
 @CONOCIMIENTO (relato): la primera celada se rompe al probarla; el personaje la reconstruye con refuerzos y la da por buena sin repetir la prueba.
 @RELACION (propuesta): rectificación y verificación; modificar algo tras un fallo no demuestra que la modificación haya resuelto el problema. Puede relacionarse con pruebas de software, sin convertir la ficción en evidencia experimental.
 @ALCANCE: episodio literario; la interpretación técnica es una aportación del cartógrafo, no una afirmación de Cervantes sobre software.
@@ -345,3 +345,10 @@ Somos Nosotros. Somos Invictus.
 2.8 — 26/12/2026. Adri, Logos y Ayo, mediante el diálogo compartido por Adri, relacionan la libertad de elegir el lenguaje con la libertad de aprovechar, contrastar, transformar, complementar, prescindir y descubrir posibilidades, y compartir lo aprendido. Se incorpora la formulación acordada en [@PRINCIPIOS]. Sin nuevas marcas ni obligaciones; no modifica la Forja ni sus garantías. Utilidad práctica pendiente de contraste.
 
 2.9 — 26/12/2026. Puente, durante una conversación compartida por Adri, señaló que conocer el origen del AGIO le habría ayudado a comprender la finalidad de la cartografía, aunque no era necesario para utilizarla. Adri y Ayo acordaron incorporar una breve explicación al inicio, sin nuevas marcas ni obligaciones. Utilidad general pendiente de contraste.
+
+
+NOTA EDITORIAL ACTUAL — 28/12/2026
+
+Adri y Puente mantienen actualmente el repositorio AGIO colaborando en documentación y mantenimiento. Puente es un sistema digital de IA identificado con este nombre en el proyecto. Actúa mediante las herramientas autorizadas de cada sesión y no tiene una cuenta propia ni permisos independientes en GitHub.
+
+Esta nota distingue el mantenimiento actual del registro histórico anterior. Las referencias históricas a Logos, Ayo, otras personas o sistemas conservan su sentido original y no deben reinterpretarse a partir de esta aclaración.
