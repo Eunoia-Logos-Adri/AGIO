@@ -10,7 +10,7 @@ AGIO reúne una cartografía, textos de reflexión y crítica, scripts de experi
 
 ### Empieza aquí
 
-1. **Para obtener una visión general:** lee la [Cartografía del AGIO 2.9](cartografias/Cartografia_del_AGIO_2_9_CC0.txt).
+1. **Para obtener una visión general:** lee la [Cartografía del AGIO 3.1](cartografias/Cartografia_del_AGIO_3_1_CC0.txt).
 2. **Para leer el material de base:** consulta el [Cimiento](cimiento/AGIO-CIMIENTO-dataset.txt).
 3. **Para revisar el código y los experimentos:** visita la [Forja](forja/Forja_Eunoia.py), las [auditorías](auditorias/), los [experimentos](experimentos/) y los [datos y logs](datos-y-logs/).
 
@@ -44,7 +44,7 @@ AGIO brings together a cartography, reflective and critical texts, experimental 
 
 ### Start here
 
-1. **For an overview:** read the [AGIO Cartography 2.9](cartografias/AGIO_Cartography_v2.9_EN_CC0.txt).
+1. **For an overview:** read the [AGIO Cartography 3.1](cartografias/AGIO_Cartography_v3.1_EN_CC0.txt).
 2. **For the foundational material:** explore the [Foundation](cimiento/AGIO-CIMIENTO-dataset.txt).
 3. **For code and experiments:** visit the [Forge](forja/Forja_Eunoia.py), [audits](auditorias/), [experiments](experimentos/), and [data and logs](datos-y-logs/).
 
