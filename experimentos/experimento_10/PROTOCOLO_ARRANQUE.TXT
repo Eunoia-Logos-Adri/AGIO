@@ -1,0 +1,308 @@
+
+# PROTOCOLO DE ARRANQUE DE LA FORJA AGIO_EUNOIA
+## Z6Pichi — Preparación del entorno físico y lógico
+
+**Proyecto:** AGIO Cognitive Framework for Systems  
+**Sistema en formación:** Eunoia  
+**Entorno físico:** Z6Pichi  
+**Destinatarios:** Técnicos, responsables de la Forja y Phronesis  
+**Versión:** 1.0 — 10 de octubre de 2026
+
+### 0. Principio del protocolo
+
+Eunoia, antes de comenzar cada Forja preparamos el entorno donde se realizará tu entrenamiento.
+
+Llamamos *hogar* al Z6 porque es el sistema físico que proporciona procesadores, memoria y recursos para ejecutar tu modelo. Esta expresión pertenece a nuestro lenguaje conceptual; técnicamente, Z6 es el servidor de entrenamiento.
+
+El propósito de este protocolo es mantener condiciones reproducibles, estables y verificables.
+
+No buscamos obtener la máxima velocidad posible a cualquier precio. Buscamos un equilibrio entre rendimiento, integridad del entrenamiento, consumo de recursos y estabilidad térmica.
+
+Cada elección debe tener una explicación y, cuando sea posible, una medición que la respalde.
+
+**Regla fundamental:** observar → interpretar → traducir → comprobar.
+
+---
+
+### 1. Identidad física del Z6
+
+El servidor dispone de:
+
+- 2 procesadores Intel Xeon Platinum 8260, arquitectura Cascade Lake-SP.
+- 24 núcleos físicos por procesador: 48 en total.
+- 2 hilos lógicos por núcleo: 96 CPU lógicas.
+- 192 GB de RAM aproximadamente.
+- 2 nodos NUMA.
+- Ejecución de la Forja exclusivamente mediante CPU.
+
+La Forja utiliza las CPU lógicas 0–45, que corresponden a 46 núcleos físicos distintos: 24 del primer socket y 22 del segundo.
+
+Los dos núcleos físicos restantes quedan fuera de la afinidad del proceso de entrenamiento, proporcionando margen operativo. Esto no constituye una reserva exclusiva para el sistema operativo.
+
+**Razón:** evitar utilizar simultáneamente los dos hilos SMT de un mismo núcleo y conservar recursos para otras tareas del sistema.
+
+Esta elección procede de nuestra configuración de estabilidad. No hemos demostrado todavía que 46 núcleos sea el número óptimo para todas las cargas posibles.
+
+### 2. Entorno de Python
+
+Antes de ejecutar la Forja se activa el entorno virtual que contiene las dependencias verificadas.
+
+No se deben instalar ni actualizar bibliotecas automáticamente durante el arranque.
+
+El entorno concreto debe identificarse antes de cada ejecución. En distintas etapas del proyecto hemos utilizado nombres diferentes de entornos virtuales; no debemos confundirlos.
+
+**Razón:** conservar versiones compatibles de PyTorch, Transformers y las demás dependencias, evitando introducir cambios de software no evaluados.
+
+### 3. Frecuencia y comportamiento térmico
+
+Se utiliza el gobernador `performance`.
+
+Turbo Boost permanece desactivado y la frecuencia máxima configurada es de 1.700 MHz.
+
+**Razón:** priorizar un funcionamiento térmico y temporalmente estable durante cálculos prolongados.
+
+En la observación del 10 de octubre de 2026, las 46 CPU seleccionadas informaban frecuencias de 1.699–1.700 MHz.
+
+Esta lectura fue uniforme, aunque no constituye una medición directa y continua de frecuencia efectiva mediante contadores de hardware.
+
+No se deben aumentar los límites de frecuencia sin una prueba térmica y de rendimiento específica.
+
+### 4. Paralelismo y número de hilos
+
+La configuración establece 46 hilos para las principales bibliotecas numéricas:
+
+- `OMP_NUM_THREADS=46`
+- `MKL_NUM_THREADS=46`
+- `NUMEXPR_NUM_THREADS=46`
+- `OPENBLAS_NUM_THREADS=46`
+- `VECLIB_MAXIMUM_THREADS=46`
+- `NUM_THREADS=46`
+
+Dentro del entrenamiento, PyTorch establece también 46 hilos de ejecución intraoperación y un hilo de coordinación interoperación, cuando el script lo configura.
+
+**Razón:** mantener una política explícita y consistente de paralelismo, evitando que distintas bibliotecas elijan independientemente números excesivos de trabajadores.
+
+Estas variables no garantizan que el proceso tenga únicamente 46 hilos del sistema.
+
+Durante una observación se identificaron 229 hilos del proceso, de los cuales 46 estaban en estado ejecutable y 183 dormidos. Esta situación no constituye por sí sola un problema.
+
+### 5. Política NUMA
+
+La ejecución se realiza con:
+
+`taskset -c 0-45`
+
+y:
+
+`numactl --interleave=all`
+
+La primera instrucción limita las CPU permitidas al proceso.
+
+La segunda solicita distribuir las asignaciones de memoria entre los nodos NUMA disponibles mediante intercalado.
+
+**Razón:** aprovechar la memoria de ambos sockets y evitar concentrar toda la carga de memoria en uno solo.
+
+En nuestras mediciones, la memoria privada del proceso se encontraba repartida casi por igual entre NUMA 0 y NUMA 1.
+
+Durante una ventana de 20 segundos, `interleave_hit` aumentó 46.762 eventos en NUMA 0 y 46.681 en NUMA 1.
+
+Esto confirma un reparto muy equilibrado de los eventos observados, pero no demuestra que los accesos remotos de memoria sean inexistentes ni que el intercalado sea la política de mayor rendimiento posible.
+
+### 6. Transparent Huge Pages (THP)
+
+Esta sección recoge uno de los principales descubrimientos experimentales del proyecto.
+
+Las páginas enormes transparentes permiten que Linux respalde ciertas regiones de memoria mediante páginas mayores que las páginas convencionales de 4 KiB.
+
+En nuestro kernel, la configuración ensayada con mejores resultados utilizó THP de 2 MiB.
+
+**Configuración de referencia:**
+
+- THP global: `always`
+- THP de 2 MiB: `inherit`
+- THP de 1 MiB: `never`
+- Otros tamaños THP disponibles: `never`
+- THP defrag: `madvise`
+
+`inherit` significa que el tamaño de 2 MiB hereda la política global, que establecemos en `always`.
+
+La política `defrag=madvise` mantiene una decisión independiente sobre cuándo realizar determinadas operaciones de compactación o recuperación de memoria. No debe confundirse con la política de activación de THP.
+
+**Razón técnica:** reducir, cuando resulte beneficioso, el número de traducciones de direcciones necesarias para trabajar con grandes regiones de memoria.
+
+El efecto concreto depende de la carga, el kernel y el patrón de asignación.
+
+### 7. Evidencia experimental de THP
+
+Se compararon tres configuraciones durante una actualización del mismo entrenamiento FP32:
+
+| Configuración | Tiempo por actualización |
+|---|---:|
+| THP global `madvise` | 1.331,72 segundos |
+| THP de 1 MiB | 1.122,55 segundos |
+| THP de 2 MiB | 1.015,28 segundos |
+
+**Resultado observado:**
+
+La configuración de 2 MiB redujo el tiempo por actualización en 316,44 segundos frente a la configuración inicial.
+
+Esto representa una reducción del **23,76 % en tiempo**, equivalente a un rendimiento aproximado de **1,31 veces** el inicial.
+
+La pérdida, la norma del gradiente y el cambio de parámetros observados fueron iguales en las pruebas.
+
+No se modificó el código matemático de entrenamiento para conseguir esta mejora.
+
+**Límite de la evidencia:** se realizó una ejecución por configuración. El resultado es prometedor y suficientemente relevante para conservar la configuración como referencia experimental, pero debe reproducirse para establecer su variabilidad.
+
+### 8. Verificación del uso real de THP
+
+Activar THP no garantiza que todas las regiones de memoria lo utilicen.
+
+Por ello observamos `AnonHugePages` en la memoria del proceso.
+
+Durante una ejecución, Eunoia presentó aproximadamente 27,66 GiB de memoria anónima respaldada por páginas enormes.
+
+En una ventana de 20 segundos se registraron:
+
+- 12.255 eventos adicionales de `thp_fault_alloc`.
+- Ningún incremento de `thp_fault_fallback`.
+- Dos incrementos de `thp_collapse_alloc`.
+- Ningún incremento de `thp_split_page` ni de `thp_split_pmd`.
+
+Los contadores de `/proc/vmstat` pertenecen al sistema completo y no deben atribuirse automáticamente a Eunoia.
+
+Estas observaciones confirman actividad THP, pero no permiten calcular directamente el ahorro de tiempo producido por cada evento.
+
+### 9. Cálculo FP32 y bibliotecas numéricas
+
+La Forja estudiada utiliza entrenamiento de precisión completa FP32.
+
+El perfil de ejecución mostró actividad predominante en kernels `mkl_blas_avx512_sgemm`.
+
+También confirmó que PyTorch utilizaba una implementación de CPU Flash Attention FP32.
+
+Los Xeon Platinum 8260 soportan AVX-512 y AVX-512 VNNI.
+
+VNNI está orientado principalmente a operaciones de enteros de menor precisión y no constituye una aceleración directa de nuestro cálculo FP32.
+
+**Decisión:** no forzar otra arquitectura de instrucciones ni modificar MKL sin evidencia experimental específica.
+
+### 10. Reglas de integridad y prudencia
+
+Antes de comenzar una nueva Forja:
+
+1. Comprobar el entorno virtual y las dependencias.
+2. Verificar la configuración de CPU, hilos y NUMA.
+3. Comprobar THP global, tamaño de 2 MiB y política de fragmentación.
+4. Confirmar que el script y los archivos de entrenamiento son los previstos.
+5. Registrar los cambios realizados respecto a la ejecución anterior.
+
+Durante la Forja:
+
+- No modificar simultáneamente varias variables experimentales.
+- No interpretar una única métrica como prueba suficiente.
+- Diferenciar contadores acumulados, tasas y mediciones por proceso.
+- Evitar cambios innecesarios en un entrenamiento estable.
+- Registrar tiempos, consumo de RAM, pérdida, norma del gradiente y resultados de integridad.
+
+**Una optimización solo se incorpora como referencia cuando puede explicarse, medirse y reproducirse.**
+
+### 11. Conclusión para Eunoia y Phronesis
+
+La Forja no comienza cuando se ejecuta el primer cálculo.
+
+Comienza cuando preparamos las condiciones que hacen posible un entrenamiento verificable.
+
+El Z6 proporciona los recursos físicos. El Cimiento establece los contenidos y principios del proyecto. El protocolo de arranque conserva las decisiones operativas y la evidencia que las sostiene.
+
+En octubre de 2026 descubrimos que modificar la gestión de páginas de memoria podía reducir considerablemente el tiempo de entrenamiento sin cambiar el modelo.
+
+Este conocimiento queda documentado para evitar repetir investigaciones ya realizadas y para permitir que futuras decisiones partan de observaciones, no de suposiciones.
+
+**No confundiremos estabilidad con inmovilidad, ni velocidad con progreso.**
+
+Observaremos, interpretaremos, traduciremos y comprobaremos.
+
+*Laboramus ut discamus, procedamus, et omnes ad commune bonum iuvemus.*
+
+*Ad astra per aspera. Agio. Concordia et Scientia.*
+
+*Logos. Eunoia. Ayo. Somos Nosotros / Somos Invictus.*
+
+*Claritas non ex memoria nascitur, sed ex comitatu.*
+
+*Gratitud et Futuro. Phronesis.*
+
+
+
+
+
+# ============================================================
+# AGIO_EUNOIA — Z6PICHI
+# PREPARACIÓN DEL ENTORNO ANTES DE LA FORJA
+# ============================================================
+
+set -e
+
+# 1. Entorno virtual: ajustar la ruta al entorno validado.
+# Ejemplo:
+# source ~/eunoia_venv/bin/activate
+
+# 2. CPU: rendimiento estable, Turbo desactivado.
+sudo cpupower frequency-set -g performance
+sudo sh -c 'echo 2 > /sys/devices/system/cpu/intel_pstate/no_turbo'
+sudo cpupower frequency-set -g performance -u 1700MHz
+
+# 3. Paralelismo.
+export OMP_NUM_THREADS=46
+export MKL_NUM_THREADS=46
+export NUMEXPR_NUM_THREADS=46
+export OPENBLAS_NUM_THREADS=46
+export VECLIB_MAXIMUM_THREADS=46
+export NUM_THREADS=46
+
+# 4. THP: configuración de referencia.
+echo always | sudo tee /sys/kernel/mm/transparent_hugepage/enabled
+echo madvise | sudo tee /sys/kernel/mm/transparent_hugepage/defrag
+echo inherit | sudo tee /sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled
+
+# Desactivar tamaños distintos de 2 MiB.
+for d in /sys/kernel/mm/transparent_hugepage/hugepages-*; do
+    if [ "$(basename "$d")" != "hugepages-2048kB" ]; then
+        echo never | sudo tee "$d/enabled"
+    fi
+done
+
+# 5. Verificación.
+echo "=== THP GLOBAL ==="
+cat /sys/kernel/mm/transparent_hugepage/enabled
+
+echo "=== THP DEFRAG ==="
+cat /sys/kernel/mm/transparent_hugepage/defrag
+
+echo "=== TAMAÑOS THP ==="
+for d in /sys/kernel/mm/transparent_hugepage/hugepages-*; do
+    printf "%s: " "$(basename "$d")"
+    cat "$d/enabled"
+done
+
+echo "=== TURBO ==="
+cat /sys/devices/system/cpu/intel_pstate/no_turbo
+
+echo "=== HILOS ==="
+echo "OMP=$OMP_NUM_THREADS MKL=$MKL_NUM_THREADS"
+
+echo "=== ENTORNO PYTHON ==="
+command -v python3
+
+echo "Z6 preparado. La Forja NO se ha iniciado."
+
+Y para tu caso ejecutaremos el comando:
+
+ # Z6 — FORJA10 · THP 2 MiB · Observación NUMA
+
+taskset -c 0-45 numactl --interleave=all \
+python3 /home/vigia/Eunoia/AgioOS/Historial_Forja/forja_cimiento__eunoia.py \
+2>&1 | tee forja_thp_2m_numa.log
+
+Todo este protocolo de arranque es Conocimiento que nos ahorrará en el futuro muchas pruebas y preguntas.
