@@ -4,6 +4,21 @@ Versiones de código conservadas con su nombre y contenido originales. No sustit
 
 Code versions preserved with their original names and contents. These are historical snapshots, not the current Forge or proof of the exact source executed in a run.
 
+## Experimento 3 / Experiment 3
+
+Registros recuperados por Adri el 31/12/2026 y contrastados por Ayo. Los nombres de las 18 evaluaciones GPQA del 19/09/2026 coinciden con los del archivo JSONL ya publicado; la tabla identifica 108 updates, seis por época, y LR inicial 9e-6. / Records recovered by Adri on 2026-12-31 and checked by Ayo. All 18 GPQA evaluation filenames dated 2026-09-19 match those in the existing JSONL archive; the table identifies 108 updates, six per epoch, and initial LR 9e-6.
+
+- [Registro original / Original log](../../experimentos/experimento_03/forja9e-6.txt) — SHA-256 `40961b1b60ad016c293b3dc5d7c979f8d6046cfa634cbdd42ab55095284de9f1`.
+- [Tabla E01–E18](../../experimentos/experimento_03/forja9e-6_tabla_E01-E18.txt) — SHA-256 `1501511df4e28b2695732eea61334bb2c3239b0f679145d120148cea72c28704`.
+- Evidencias ya publicadas / Previously published evidence: [`updatesExperimeto3`](../../experimentos/updatesExperimeto3) y / and [`jsonl.Experimento3.tar.gz`](../../experimentos/jsonl.Experimento3.tar.gz).
+
+### Fuentes recuperadas, ejecución no determinada / Recovered source files, exact run unresolved
+
+Adri las recuperó junto a los registros anteriores. Sus parámetros iniciales indican LR 1.7e-5 y 30 épocas, distintos del registro 9e-6/18 épocas. Se preservan sin atribuirles esa ejecución. / Adri recovered these alongside the records above. Their initial parameters specify LR 1.7e-5 and 30 epochs, distinct from the 9e-6/18-epoch record. They are preserved without attributing that run to them.
+
+- [`forja_phronesis_hitos_obligatorios_v2.py`](forja_phronesis_hitos_obligatorios_v2.py) — SHA-256 `078e7a50619a357f58949677e0c2b8924607a1f3c38ffe69b714e503e8226fd9`.
+- [`forja_pichi_eunoia_carry_SHADOW_2D_CARRY300_MINICHAT_REINICIAR_TEMPLADO_SELECTOR_FUSIBLE.py`](forja_pichi_eunoia_carry_SHADOW_2D_CARRY300_MINICHAT_REINICIAR_TEMPLADO_SELECTOR_FUSIBLE.py) — SHA-256 `0bfd6247b3b7bb2a3485e458ba3bf3feaa063f03f38e03786379c8b2175d3009`.
+
 ## Experimento 5 / Experiment 5
 
 - Fuente / Source: [`forja_experimento5_Dolphin_AIE_posicion_neutral_v3.py`](forja_experimento5_Dolphin_AIE_posicion_neutral_v3.py) (124563 bytes).
