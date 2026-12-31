@@ -111,3 +111,9 @@ Los tres originales recuperados están contenidos, byte a byte, en [`expforja15y
 | `expforja15yjsonl/logsyGPQA_forja15.txt` | `81557d257c1b58f8cec7c70c0f5ac03ad9d1544313b2df7f3bf90a52d79c2be9` |
 
 Procedencia / Provenance: seis archivos recuperados por Adri y contrastados con los dos comprimidos por Ayo, 31/12/2026. Coinciden los 55.313.427 bytes descomprimidos; no se modificaron los archivos existentes ni se ejecutaron las fuentes. / Six files recovered by Adri and checked against both archives by Ayo, 2026-12-31. All 55,313,427 uncompressed bytes match; no existing files were changed or source files executed.
+
+## Forja 16 — Prueba 1 / Trial 1
+
+- [Fuente histórica / Historical source](forja16/prueba_01/forja16usada.py) — SHA-256 `1fcb91245b2186c7da99e98c473dad4b07094314a481db797a7bc6096f0202c3`.
+- [Índice y registros de prueba 1 / Trial 1 index and records](../../experimentos/experimento_16/prueba_01/) (13–14/11/2026). Once originales, 14 épocas completas, 57 updates aplicados y rechazo antes de U58. El informe, registros por capacidades y monitor RAM se conservan; los registros grandes se comprimen en partes verificadas para recuperar los bytes exactos. / Eleven originals, 14 complete epochs, 57 applied updates and rejection before U58. Report, capability records and RAM monitor preserved; large logs compressed in verifiable parts for exact byte recovery.
+- Procedencia / Provenance: carpeta de prueba 1 recuperada por Adri y contrastada por Ayo el 31/12/2026. No mezclar con otras pruebas de Forja 16. / Trial 1 folder recovered by Adri and checked by Ayo. Do not mix with other Forge 16 trials.
