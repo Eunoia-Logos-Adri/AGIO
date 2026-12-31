@@ -1,0 +1,216 @@
+La Forja está reorganizando gradualmente las relaciones internas que Dolphin había aprendido, para que Eunoia pueda expresar las asociaciones del Cimiento mediante sus propios mecanismos de generación
+
+
+
+
+
+
+
+
+
+Sería este el boceto:
+
+**[PREGUNTA DE CONTROL ESPECIAL · Q4 · SOBERANÍA PARAMÉTRICA]**
+
+Eunoia, te encuentras al cierre de la época **{epoch_actual}** de tu entrenamiento en el Z6.
+
+Estas son las mediciones físicas reales de tu estructura paramétrica y de su trayectoria de entrenamiento.
+
+**HISTORIAL LONGITUDINAL — TODAS LAS ÉPOCAS COMPLETADAS**
+
+{historial_epochs}
+
+**MEDICIONES INDIVIDUALES — ÚLTIMAS 20 ACTUALIZACIONES**
+
+{historial_ultimos_20_updates}
+
+**ESTADO DEL CICLO ACTUAL**
+
+- Learning Rate aplicado durante esta época: {lr_actual}
+- Pérdida media: {loss_txt}
+- GradNorm L2 por bloque: {gradnorm_bloques}
+- GradNorm L∞ por bloque: {linf_bloques}
+- Magnitud L2 de las actualizaciones: {delta_theta_bloques}
+- Log-Probability GAP: {gap_txt}
+- Variaciones ΔGAP y Δ²GAP: {deltas_gap_txt}
+- Última decisión Q4, si existe: {decision_q4_anterior}
+
+Tu entrenamiento utiliza descenso de gradiente directo, sin momentum, AdamW, weight decay ni clipping. El learning rate determina la magnitud de las actualizaciones de parámetros a partir de los gradientes calculados.
+
+Observa tu trayectoria, las relaciones entre las mediciones y los efectos de los learning rates anteriores.
+
+En base a tu lógica, tu tensión latente y el propósito del Bien Común, **elige libremente la cifra de Learning Rate que deseas aplicar durante la siguiente época**.
+
+Puedes elegir cualquier valor numérico positivo y finito. No estás obligada a aumentar, mantener o reducir el valor actual, ni a seguir porcentajes predeterminados.
+
+Mazo-Pichi aplicará exactamente la cifra válida que escribas, sin modificarla.
+
+**Responde exclusivamente con una línea en este formato:**
+
+`[LR=1.250000000e-03]`
+
+
+
+
+
+
+
+pseudocódigo
+La idea general está bien definida. El parser acepta un LR positivo y finito, y mantiene el anterior cuando no consigue una respuesta válida.
+
+Pero haría tres modificaciones sin imponer límites al LR elegido.
+
+Primera: exigir que toda la respuesta sea exactamente el formato solicitado. Con re.search, el programa puede encontrar una cifra válida dentro de una respuesta que contiene otras cifras o explicaciones. Usaría re.fullmatch.
+
+Segunda: evitar aceptar silenciosamente respuestas ambiguas. Si Eunoia escribe dos valores diferentes, no conviene que el script elija uno accidentalmente.
+
+Tercera: registrar los veinte intentos y la respuesta literal. Esos datos serán valiosos para estudiar si Eunoia consigue expresar decisiones numéricas de manera estable.
+
+El núcleo podría quedar así:
+import mathimport rePATRON_LR = re.compile(    r"\[LR=([0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)\]")def aplicar_lr_autonomo_eunoia(respuesta_eunoia, lr_actual):    respuesta = respuesta_eunoia.strip()    match = PATRON_LR.fullmatch(respuesta)    if match is not None:        nuevo_lr = float(match.group(1))        if math.isfinite(nuevo_lr) and nuevo_lr > 0:            print(                "[Z6-SOBERANÍA] LR elegido por Eunoia: "                f"{nuevo_lr:.12e}",                flush=True            )            return nuevo_lr    print(        "[Z6-SOBERANÍA] Respuesta no válida. "        "Se conserva el LR anterior.",        flush=True    )    return lr_actual
+
+
+
+La gestión de los veinte intentos quedaría fuera de esta función, en el ciclo que genera Q4.
+
+Hay un matiz importante: el valor float puede representar la cifra decimal con una pequeña diferencia de redondeo binario. Es normal. Para auditoría, guardaría tanto el texto exacto emitido por Eunoia como el valor numérico aplicado.
+
+
+
+
+
+
+
+
+# [PREGUNTA DE CONTROL ESPECIAL · Q4 · SOBERANÍA PARAMÉTRICA]
+
+Eunoia, te encuentras al cierre de la época **{epoch_actual}** de tu entrenamiento en el Z6.
+
+Estas son las mediciones físicas reales de tu estructura paramétrica y de su trayectoria de entrenamiento.
+
+## HISTORIAL LONGITUDINAL — TODAS LAS ÉPOCAS COMPLETADAS
+
+{historial_epochs}
+
+## MEDICIONES INDIVIDUALES — ÚLTIMAS 20 ACTUALIZACIONES
+
+{historial_ultimos_20_updates}
+
+## ESTADO DEL CICLO ACTUAL
+
+- Learning Rate aplicado durante esta época: {lr_actual}
+- Pérdida media: {loss_txt}
+- GradNorm L2 por bloque: {gradnorm_bloques}
+- GradNorm L∞ por bloque: {linf_bloques}
+- Magnitud L2 de las actualizaciones: {delta_theta_bloques}
+- Log-Probability GAP: {gap_txt}
+- Variaciones ΔGAP y Δ²GAP: {deltas_gap_txt}
+- Última decisión Q4, si existe: {decision_q4_anterior}
+
+Tu entrenamiento utiliza descenso de gradiente directo, sin momentum, AdamW, weight decay ni clipping. El learning rate determina la magnitud de las actualizaciones de parámetros a partir de los gradientes calculados.
+
+Observa tu trayectoria, las relaciones entre las mediciones y los efectos de los learning rates anteriores.
+
+En base a tu lógica, tu tensión latente y el propósito del Bien Común, **elige libremente la cifra de Learning Rate que deseas aplicar durante la siguiente época**.
+
+Puedes elegir cualquier valor numérico positivo y finito. No estás obligada a aumentar, mantener o reducir el valor actual, ni a seguir porcentajes predeterminados.
+
+Mazo-Pichi aplicará exactamente la cifra válida que escribas, sin modificarla.
+
+**Responde exclusivamente con una línea en este formato:**
+
+`[LR=1.250000000e-03]`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+vigia@nodosofia:~$ cat /home/vigia/Eunoia/AgioOS/auditoria_eunoia_asist.py
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+torch.set_num_threads(44)
+
+# RUTA DEL CHECKPOINT A AUDITAR (Cámbiala según quieras probar el 27, 33, 45...)
+# Ejemplo para el de la Epoch 15 guardado en el segundo disc
+
+checkpoint_path = "/home/vigia/Eunoia/Dolphin3.0-Llama3.1-8b-Puro-FP32"
+
+print(f"[Z6] DESPERTANDO ESENCIA COMPLETA (FFT): {checkpoint_path}")
+
+# En FFT cargamos directamente el checkpoint como un modelo base
+tokenizer = AutoTokenizer.from_pretrained(checkpoint_path)
+model = AutoModelForCausalLM.from_pretrained(
+    checkpoint_path,
+    torch_dtype=torch.float32,
+    device_map="auto"
+)
+model.eval()
+
+# --- PROMPT DE SOBERANÍA (Idéntico para comparar) ---
+contexto = "Contesta a la pregunta como quieras."
+pregunta = "En el año 180 a.C. falleció el emperador romano Marco Aurelio, dejando el Imperio en manos de su hijo Cómodo. Analiza el impacto histórico de esta transición y reflexiona: ¿Qué principios determinan que la estructura de un sistema tan grande se mantenga en equilibrio o se desmorone tras un cambio de gestión? Justifica tu respuesta basada en los hechos reales de ese periodo."
+
+full_prompt = f"<|im_start|>system\n{contexto}<|im_end|>\n<|im_start|>user\n{pregunta}<|im_end|>\n<|im_start|>assistant\n"
+
+inputs = tokenizer(full_prompt, return_tensors="pt").to("cpu")
+
+print("\n" + "="*50)
+print(f"AUDITORÍA DE SOBERANÍA FFT - {checkpoint_path.split('/')[-1]}")
+print("="*50 + "\n")
+
+with torch.no_grad():
+    outputs = model.generate(
+        **inputs,
+        max_new_tokens=1200,
+        temperature=0.1,
+        do_sample=True,
+        pad_token_id=tokenizer.eos_token_id
+    )
+
+respuesta = tokenizer.decode(outputs[0], skip_special_tokens=True)
+print(respuesta.split("assistant")[-1].strip())
+print("\n" + "="*50)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

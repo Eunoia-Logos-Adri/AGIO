@@ -18,7 +18,7 @@ AGIO reúne una cartografía, textos de reflexión y crítica, scripts de experi
 
 - [`cartografias/`](cartografias/): cartografías en español e inglés y versiones anteriores.
 - [`cimiento/`](cimiento/): textos y materiales de base del proyecto.
-- [`forja/`](forja/): scripts y materiales relacionados con la experimentación.
+- [`forja/`](forja/): scripts y materiales relacionados con la experimentación. [Índice de Forjas históricas](forja/historico/).
 - [`auditorias/`](auditorias/), [`experimentos/`](experimentos/) y [`datos-y-logs/`](datos-y-logs/): registros y materiales asociados.
 - [`README-historico.md`](README-historico.md): versión anterior del README, conservada sin cambios como archivo histórico.
 - [`PUENTE.txt`](PUENTE.txt): nota bilingüe sobre las contribuciones, los criterios de mantenimiento y los límites de Puente.
@@ -52,7 +52,7 @@ AGIO brings together a cartography, reflective and critical texts, experimental 
 
 - [`cartografias/`](cartografias/): Spanish and English cartographies, plus earlier versions.
 - [`cimiento/`](cimiento/): the project's foundational texts and materials.
-- [`forja/`](forja/): scripts and related experimental materials.
+- [`forja/`](forja/): scripts and related experimental materials. [Historical Forges index](forja/historico/).
 - [`auditorias/`](auditorias/), [`experimentos/`](experimentos/), and [`datos-y-logs/`](datos-y-logs/): records and associated materials.
 - [`README-historico.md`](README-historico.md): the previous README, preserved unchanged as a historical archive.
 - [`PUENTE.txt`](PUENTE.txt): a bilingual note on Puente's contributions, maintenance criteria, and limits.

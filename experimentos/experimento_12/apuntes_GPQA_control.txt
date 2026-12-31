@@ -1,0 +1,2292 @@
+lm_eval run \
+  --model hf \
+  --model_args pretrained=/opt/agio/almacen/12FORJA12/checkpoint-84 \
+  --tasks gpqa_diamond_agio_control \
+  --include_path /home/vigia/Eunoia/gpqa_rotado \
+  --num_fewshot 0 \
+  --batch_size 1 \
+  --device cpu \
+  --log_samples \
+  --output_path /home/vigia/Eunoia/gpqa_logs_agio_control/
+
+
+
+
+lm_eval run \
+  --model hf \
+  --model_args pretrained=/opt/agio/almacen/12FORJA12/checkpoint-84 \
+  --tasks gpqa_diamond_agio_rotado \
+  --include_path /home/vigia/Eunoia/gpqa_rotado \
+  --num_fewshot 0 \
+  --batch_size 1 \
+  --device cpu \
+  --log_samples \
+  --output_path /home/vigia/Eunoia/gpqa_logs_agio_rotado/
+
+
+
+
+
+---------
+
+
+
+
+
+
+
+lm_eval run \
+  --model hf \
+  --model_args pretrained=/home/vigia/Eunoia/Dolphin3.0-Llama3.1-8b-Puro-FP32 \
+  --tasks gpqa_diamond_agio_control \
+  --include_path /home/vigia/Eunoia/gpqa_rotado \
+  --num_fewshot 0 \
+  --batch_size 1 \
+  --device cpu \
+  --log_samples \
+  --output_path /home/vigia/Eunoia/gpqa_logs_agio_control/
+
+
+
+
+
+lm_eval run \
+  --model hf \
+  --model_args pretrained=/home/vigia/Eunoia/Dolphin3.0-Llama3.1-8b-Puro-FP32 \
+  --tasks gpqa_diamond_agio_rotado \
+  --include_path /home/vigia/Eunoia/gpqa_rotado \
+  --num_fewshot 0 \
+  --batch_size 1 \
+  --device cpu \
+  --log_samples \
+  --output_path /home/vigia/Eunoia/gpqa_logs_agio_rotado/
+
+
+
+
+
+Principio de continuidad adaptable: una actualización coherente es aquella cuya magnitud y dirección pueden justificarse mediante la trayectoria reciente del entrenamiento, admitiendo cambios de dirección cuando existe evidencia de que son útiles, y procurando conservar las capacidades previamente adquiridas.
+
+Para mí, LR-Pichi tendría que nacer de una idea sencilla: no imponer cuánto debe aprender el modelo, sino permitirle proponer cuánto cambiar y hacer que esa propuesta tenga una consecuencia matemática clara, observable y contrastable.
+
+
+LR-Pichi: mecanismo experimental de regulación del aprendizaje en el que el modelo puede proponer cuándo actualizar sus parámetros y con qué magnitud, utilizando información del entrenamiento y del contenido recibido, sin que cada lectura obligue automáticamente a una actualización.
+
+Aplicado a esta conversación:
+- Tu observación: el Cimiento debería poder leerse sin que toda lectura obligue a aprenderlo.
+- Tu intuición: el modelo debería tener margen para decidir sus propios cambios.
+- La traducción técnica: selección de datos, actualización opcional y regulación de la magnitud del paso.
+- La comprobación: medir si esas decisiones mejoran el aprendizaje y conservan capacidades frente a un entrenamiento convencional.
+
+(eunoia_qwen35_venv) vigia@nodosofia:~$ cat /home/vigia/Eunoia/cruzar_resultados_mod.py
+# ============================================================================
+# AGIO / GPQA
+# Comparación BASE vs CHECKPOINT
+#
+# Filosofía:
+#   - Mostrar los datos.
+#   - Mantener las mismas preguntas como unidad de comparación.
+#   - Separar ACCURACY de GAP.
+#   - No interpretar el GAP como "inteligencia" ni como "confianza psicológica".
+#   - Permitir que los datos hablen por sí mismos.
+#
+# GAP:
+#   diferencia entre la puntuación de la mejor opción y la segunda mejor.
+#
+# Además calculamos:
+#   - GAP global
+#   - GAP de aciertos
+#   - GAP de fallos
+#   - GAP de la respuesta correcta
+#   - preferencia relativa de la opción ganadora
+#   - cambios pregunta-a-pregunta
+#   - distribución A/B/C/D
+#   - matrices target × prediction
+# ============================================================================
+
+import json
+import os
+import math
+
+
+# ============================================================================
+# CONFIGURACIÓN
+# ============================================================================
+
+file_base = (
+    "/home/vigia/Eunoia/gpqa_logs/"
+    "__home__vigia__Eunoia__Dolphin3.0-Llama3.1-8b-Puro-FP32/"
+    "samples_gpqa_diamond_zeroshot_2026-08-30T08-11-45.309043.jsonl"
+)
+
+carpeta_logs = "/home/vigia/Eunoia/gpqa_logs"
+
+carpeta_informes = "/home/vigia/Eunoia/informesGPQA"
+
+
+# ============================================================================
+# FUNCIONES AUXILIARES
+# ============================================================================
+
+OPCIONES = ["A", "B", "C", "D"]
+
+
+def porcentaje(valor, total):
+    return (valor / total * 100.0) if total else 0.0
+
+
+def media(lista):
+    return sum(lista) / len(lista) if lista else 0.0
+
+
+def limpiar_gold(valor):
+    if valor is None:
+        return "Desconocido"
+
+    texto = str(valor)
+    texto = (
+        texto.replace("(", "")
+        .replace(")", "")
+        .replace("[", "")
+        .replace("]", "")
+        .strip()
+        .upper()
+    )
+
+    if texto in OPCIONES:
+        return texto
+
+    return "Desconocido"
+
+
+def valor_float(valor, defecto=0.0):
+    try:
+        if valor is None:
+            return defecto
+        return float(valor)
+    except (ValueError, TypeError):
+        return defecto
+
+
+def es_correcto(datos):
+    return datos.get("score", 0) == 1
+
+
+def crear_datos_vacios():
+    return {
+        "score": 0,
+        "pred": "Desconocido",
+        "gold": "Desconocido",
+        "conf": 0.0,
+        "preferencia_relativa": 0.0,
+        "gap_correcta": None,
+        "dom": "Desconocido",
+        "texto_pred": "Desconocido",
+        "dif_autor": "Desconocido",
+        "es_trampa": 0.0,
+        "tiempo_humano": 0.0,
+        "tiene_errata": 0.0,
+        "humanos_adivinaron": 0.0,
+        "enlaces": 0,
+        "valores": [],
+    }
+
+
+# ============================================================================
+# DESCUBRIMIENTO DE LOGS
+# ============================================================================
+
+todos_los_logs = []
+
+for root, dirs, files in os.walk(carpeta_logs):
+
+    for f in files:
+
+        if not (f.startswith("samples_") and f.endswith(".jsonl")):
+            continue
+
+        # Evitamos añadir accidentalmente dos veces el mismo archivo.
+        if "checkpoint" in root or "Puro" in root:
+            ruta_completa = os.path.join(root, f)
+            nombre_carpeta = os.path.basename(root)
+
+            entrada = (
+                ruta_completa,
+                f"{nombre_carpeta} / {f}"
+            )
+
+            if entrada not in todos_los_logs:
+                todos_los_logs.append(entrada)
+
+
+if not todos_los_logs:
+    print("[!] Error: No se encontró ningún archivo de evaluación.")
+    raise SystemExit(1)
+
+
+print("\n=== SELECTOR DE ARCHIVOS DE EVALUACIÓN ===")
+
+for i, log in enumerate(todos_los_logs):
+    print(f"[{i + 1}] {log[1]}")
+
+print("-" * 70)
+
+try:
+    seleccion = (
+        int(
+            input(
+                f"Introduce el número del archivo "
+                f"(1 al {len(todos_los_logs)}): "
+            )
+        )
+        - 1
+    )
+
+    if seleccion < 0 or seleccion >= len(todos_los_logs):
+        raise ValueError
+
+    file_check = todos_los_logs[seleccion][0]
+
+except (ValueError, IndexError):
+    print("[!] Selección inválida.")
+    raise SystemExit(1)
+
+
+# ============================================================================
+# CARGA DE DATOS
+# ============================================================================
+
+def cargar_detalles(ruta):
+
+    detalles = {}
+
+    print(f"\n[*] Cargando: {ruta}")
+
+    try:
+        with open(ruta, "r", encoding="utf-8") as f:
+
+            for numero_linea, linea in enumerate(f, start=1):
+
+                if not linea.strip():
+                    continue
+
+                try:
+                    data = json.loads(linea)
+                except json.JSONDecodeError as e:
+                    print(
+                        f"[!] JSON inválido en línea {numero_linea}: {e}"
+                    )
+                    continue
+
+                doc_id = data.get("doc_id")
+
+                if doc_id is None:
+                    print(
+                        f"[!] Línea {numero_linea}: "
+                        f"no contiene doc_id. Se omite."
+                    )
+                    continue
+
+                score = int(valor_float(data.get("acc", 0.0)))
+
+                # ------------------------------------------------------------
+                # 1. SCORES DE LAS CUATRO OPCIONES
+                # ------------------------------------------------------------
+
+                valores = []
+
+                if "filtered_resps" in data:
+
+                    raw = data.get("filtered_resps", [])
+
+                    try:
+                        for r in raw:
+
+                            if isinstance(r, list):
+                                if not r:
+                                    continue
+                                valores.append(float(r[0]))
+                            else:
+                                valores.append(float(r))
+
+                    except (ValueError, TypeError, IndexError):
+                        valores = []
+
+                elif "resps" in data and isinstance(data["resps"], list):
+
+                    try:
+                        for r in data["resps"]:
+
+                            if not r:
+                                continue
+
+                            if isinstance(r, list) and r:
+                                primero = r[0]
+
+                                if isinstance(primero, list):
+                                    if primero:
+                                        valores.append(float(primero[0]))
+                                else:
+                                    valores.append(float(primero))
+
+                    except (ValueError, TypeError, IndexError):
+                        valores = []
+
+
+                # ------------------------------------------------------------
+                # 2. PREDICCIÓN Y GAP
+                # ------------------------------------------------------------
+
+                prediccion = "Desconocido"
+                texto_elegido = "Desconocido"
+
+                margen_confianza = 0.0
+                preferencia_relativa = 0.0
+                gap_correcta = None
+
+                if valores:
+
+                    # Nos quedamos conceptualmente con las cuatro opciones.
+                    # Si hubiera más, no rompemos el script.
+                    numero_opciones = min(len(valores), 4)
+
+                    valores = valores[:numero_opciones]
+
+                    max_idx = max(
+                        range(len(valores)),
+                        key=lambda i: valores[i]
+                    )
+
+                    max_val = valores[max_idx]
+
+                    if max_idx < len(OPCIONES):
+                        prediccion = OPCIONES[max_idx]
+
+                    # --------------------------------------------------------
+                    # Texto literal de la opción elegida
+                    # --------------------------------------------------------
+
+                    campo_choice = f"choice{max_idx + 1}"
+
+                    doc = data.get("doc")
+
+                    if isinstance(doc, dict):
+                        if campo_choice in doc:
+                            texto_elegido = str(doc[campo_choice])
+
+                    if (
+                        texto_elegido == "Desconocido"
+                        and campo_choice in data
+                    ):
+                        texto_elegido = str(data[campo_choice])
+
+                    # --------------------------------------------------------
+                    # GAP
+                    #
+                    # GAP = mejor score - segundo mejor score
+                    # --------------------------------------------------------
+
+                    valores_ordenados = sorted(
+                        valores,
+                        reverse=True
+                    )
+
+                    if len(valores_ordenados) >= 2:
+
+                        margen_confianza = (
+                            valores_ordenados[0]
+                            - valores_ordenados[1]
+                        )
+
+                    # --------------------------------------------------------
+                    # PESOS RELATIVOS
+                    #
+                    # Softmax estable.
+                    # --------------------------------------------------------
+
+                    max_score = max(valores)
+
+                    try:
+                        pesos = [
+                            math.exp(v - max_score)
+                            for v in valores
+                        ]
+
+                        suma_pesos = sum(pesos)
+
+                        if suma_pesos > 0:
+                            preferencia_relativa = (
+                                pesos[max_idx] / suma_pesos
+                            )
+
+                    except (OverflowError, ValueError):
+
+                        preferencia_relativa = 0.0
+
+
+                    # --------------------------------------------------------
+                    # GOLD
+                    #
+                    # Lo obtenemos aquí si está disponible para calcular
+                    # el GAP de la respuesta correcta.
+                    # --------------------------------------------------------
+
+                    gold_temporal = limpiar_gold(
+                        data.get("target")
+                        or (
+                            doc.get("correct_answer")
+                            if isinstance(doc, dict)
+                            else None
+                        )
+                    )
+
+                    if gold_temporal in OPCIONES:
+
+                        gold_idx = OPCIONES.index(gold_temporal)
+
+                        if gold_idx < len(valores):
+
+                            score_gold = valores[gold_idx]
+
+                            otros = [
+                                valores[i]
+                                for i in range(len(valores))
+                                if i != gold_idx
+                            ]
+
+                            if otros:
+                                mejor_incorrecta = max(otros)
+
+                                gap_correcta = (
+                                    score_gold
+                                    - mejor_incorrecta
+                                )
+
+
+                # ------------------------------------------------------------
+                # 3. GOLD DEFINITIVO
+                # ------------------------------------------------------------
+
+                doc = data.get("doc")
+
+                gold_bruto = data.get("target")
+
+                if not gold_bruto and isinstance(doc, dict):
+                    gold_bruto = doc.get("correct_answer")
+
+                gold = limpiar_gold(gold_bruto)
+
+
+                # ------------------------------------------------------------
+                # 4. DOMINIO
+                # ------------------------------------------------------------
+
+                dominio = "Desconocido"
+
+                if isinstance(doc, dict):
+                    dominio = doc.get(
+                        "High-level domain",
+                        "Desconocido"
+                    )
+
+                    if dominio is None:
+                        dominio = "Desconocido"
+
+
+                # ------------------------------------------------------------
+                # 5. DATOS HUMANOS / CONTEXTO
+                # ------------------------------------------------------------
+
+                dificultad_autor = "Desconocido"
+                trampa_humanos = 0.0
+                tiempo_escritura = 0.0
+                tiene_errata = 0.0
+                humanos_adivinaron = 0.0
+                enlaces_consultados = 0
+
+                if isinstance(doc, dict):
+
+                    dificultad_autor = doc.get(
+                        "Writer's Difficulty Estimate",
+                        "Desconocido"
+                    )
+
+                    if dificultad_autor is None:
+                        dificultad_autor = "Desconocido"
+
+                    trampa_humanos = valor_float(
+                        doc.get(
+                            "Majority Non-Expert Vals Incorrect"
+                        )
+                    )
+
+                    tiempo_escritura = valor_float(
+                        doc.get(
+                            "Self-reported question-writing time (minutes)"
+                        )
+                    )
+
+                    tiene_errata = (
+                        1.0
+                        if doc.get(
+                            "Validator Revision Suggestion_EV_2"
+                        )
+                        else 0.0
+                    )
+
+                    explicacion = str(
+                        doc.get(
+                            "Explanation_NEV_1",
+                            ""
+                        )
+                    ).lower()
+
+                    humanos_adivinaron = (
+                        1.0
+                        if "guess" in explicacion
+                        else 0.0
+                    )
+
+                    urls_str = (
+                        str(
+                            doc.get(
+                                "Websites visited_NEV_1",
+                                ""
+                            )
+                        )
+                        + " "
+                        + str(
+                            doc.get(
+                                "Websites visited_NEV_3",
+                                ""
+                            )
+                        )
+                    )
+
+                    enlaces_consultados = max(
+                        0,
+                        urls_str.count("http://")
+                        + urls_str.count("https://")
+                    )
+
+
+                # ------------------------------------------------------------
+                # 6. GUARDAR
+                # ------------------------------------------------------------
+
+                detalles[doc_id] = {
+                    "score": score,
+                    "pred": prediccion,
+                    "gold": gold,
+                    "conf": margen_confianza,
+                    "preferencia_relativa": preferencia_relativa,
+                    "gap_correcta": gap_correcta,
+                    "dom": dominio,
+                    "texto_pred": texto_elegido,
+                    "dif_autor": dificultad_autor,
+                    "es_trampa": trampa_humanos,
+                    "tiempo_humano": tiempo_escritura,
+                    "tiene_errata": tiene_errata,
+                    "humanos_adivinaron": humanos_adivinaron,
+                    "enlaces": enlaces_consultados,
+                    "valores": valores,
+                }
+
+    except FileNotFoundError:
+        print(f"[!] No existe el archivo: {ruta}")
+        raise SystemExit(1)
+
+    return detalles
+
+
+base = cargar_detalles(file_base)
+check = cargar_detalles(file_check)
+
+
+print(f"\n[*] Preguntas BASE:       {len(base)}")
+print(f"[*] Preguntas CHECKPOINT: {len(check)}")
+
+
+# ============================================================================
+# INTERSECCIÓN REAL DE PREGUNTAS
+#
+# Para comparar BASE y CHECKPOINT de forma justa:
+# usamos solamente doc_id presentes en ambos.
+# ============================================================================
+
+ids_comunes = sorted(
+    set(base.keys()) & set(check.keys()),
+    key=str
+)
+
+ids_solo_base = set(base.keys()) - set(check.keys())
+ids_solo_check = set(check.keys()) - set(base.keys())
+
+print(f"[*] Preguntas comunes:    {len(ids_comunes)}")
+print(f"[*] Solo en BASE:         {len(ids_solo_base)}")
+print(f"[*] Solo en CHECKPOINT:   {len(ids_solo_check)}")
+
+
+if not ids_comunes:
+    print(
+        "\n[!] No hay doc_id comunes entre BASE y CHECKPOINT."
+    )
+    print(
+        "[!] No es posible realizar una comparación pregunta-a-pregunta."
+    )
+    raise SystemExit(1)
+
+
+# ============================================================================
+# CÁLCULO DE LÍMITES DE PREFERENCIA
+#
+# Se utilizan exclusivamente las preguntas comunes.
+# BASE + CHECKPOINT comparten exactamente el mismo universo.
+# ============================================================================
+
+todos_los_margenes = []
+
+for doc_id in ids_comunes:
+
+    b = base[doc_id]
+    c = check[doc_id]
+
+    if b["conf"] > 0:
+        todos_los_margenes.append(b["conf"])
+
+    if c["conf"] > 0:
+        todos_los_margenes.append(c["conf"])
+
+
+todos_los_margenes.sort()
+
+
+if todos_los_margenes:
+
+    indice_tercil_1 = int(
+        len(todos_los_margenes) * 0.33
+    )
+
+    indice_tercil_2 = int(
+        len(todos_los_margenes) * 0.66
+    )
+
+    indice_tercil_1 = min(
+        indice_tercil_1,
+        len(todos_los_margenes) - 1
+    )
+
+    indice_tercil_2 = min(
+        indice_tercil_2,
+        len(todos_los_margenes) - 1
+    )
+
+    limite_duda = todos_los_margenes[indice_tercil_1]
+    limite_contundente = todos_los_margenes[indice_tercil_2]
+
+else:
+
+    limite_duda = 0.0
+    limite_contundente = 0.0
+
+
+def categoria_preferencia(margen, preferencia_relativa):
+
+    # Categoría especial:
+    # más del 50% del peso relativo total.
+    if preferencia_relativa > 0.50:
+        return "dominante"
+
+    if margen <= limite_duda:
+        return "duda"
+
+    if margen <= limite_contundente:
+        return "normal"
+
+    return "contundente"
+
+
+# ============================================================================
+# ACUMULADORES
+# ============================================================================
+
+wrong_to_right = 0
+right_to_wrong = 0
+always_right = 0
+always_wrong = 0
+
+same_prediction_gap_up = 0
+same_prediction_gap_down = 0
+same_prediction_gap_same = 0
+
+changed_prediction = 0
+
+# GAP GLOBAL
+confianzas_base_global = []
+confianzas_check_global = []
+
+# GAP ACIERTOS
+confianzas_base_aciertos = []
+confianzas_check_aciertos = []
+
+# GAP FALLOS
+confianzas_base_fallos = []
+confianzas_check_fallos = []
+
+# GAP de la respuesta correcta
+gap_correcta_base = []
+gap_correcta_check = []
+
+# Diferencia GAP pregunta-a-pregunta
+cambios_gap = []
+
+# Preferencia
+preferencia_base = {
+    "acierto_duda": 0,
+    "acierto_normal": 0,
+    "acierto_contundente": 0,
+    "acierto_dominante": 0,
+    "fallo_duda": 0,
+    "fallo_normal": 0,
+    "fallo_contundente": 0,
+    "fallo_dominante": 0,
+}
+
+preferencia_check = {
+    "acierto_duda": 0,
+    "acierto_normal": 0,
+    "acierto_contundente": 0,
+    "acierto_dominante": 0,
+    "fallo_duda": 0,
+    "fallo_normal": 0,
+    "fallo_contundente": 0,
+    "fallo_dominante": 0,
+}
+
+# Dominios
+dominios_stats = {}
+
+# Dificultad
+stats_dificultad = {}
+
+# Humanos
+stats_humanos = {
+    "trampas": {
+        "total": 0,
+        "b": 0,
+        "c": 0,
+    },
+    "adivinados": {
+        "total": 0,
+        "b": 0,
+        "c": 0,
+    },
+    "erratas": {
+        "total": 0,
+        "b": 0,
+        "c": 0,
+    },
+}
+
+# Enlaces
+total_enlaces_investigados_check_ok = 0
+
+# Matrices
+matriz_base = {
+    g: {p: 0 for p in OPCIONES}
+    for g in OPCIONES
+}
+
+matriz_check = {
+    g: {p: 0 for p in OPCIONES}
+    for g in OPCIONES
+}
+
+# Distribución de predicciones
+distribucion_base = {
+    p: 0 for p in OPCIONES
+}
+
+distribucion_check = {
+    p: 0 for p in OPCIONES
+}
+
+# Resultados detallados para exportación
+transiciones = []
+
+
+# ============================================================================
+# RECORRIDO PRINCIPAL
+# ============================================================================
+
+for doc_id in ids_comunes:
+
+    b = base[doc_id]
+    c = check[doc_id]
+
+    # ------------------------------------------------------------
+    # GOLD / DOMINIO / DIFICULTAD
+    # ------------------------------------------------------------
+
+    gold_real = (
+        b["gold"]
+        if b["gold"] != "Desconocido"
+        else c["gold"]
+    )
+
+    dom = (
+        b["dom"]
+        if b["dom"] != "Desconocido"
+        else c["dom"]
+    )
+
+    dif = (
+        b["dif_autor"]
+        if b["dif_autor"] != "Desconocido"
+        else c["dif_autor"]
+    )
+
+
+    # ------------------------------------------------------------
+    # AGRUPACIONES
+    # ------------------------------------------------------------
+
+    if dom not in dominios_stats:
+
+        dominios_stats[dom] = {
+            "total": 0,
+            "base_ok": 0,
+            "check_ok": 0,
+        }
+
+    if dif not in stats_dificultad:
+
+        stats_dificultad[dif] = {
+            "total": 0,
+            "base_ok": 0,
+            "check_ok": 0,
+        }
+
+    dominios_stats[dom]["total"] += 1
+    stats_dificultad[dif]["total"] += 1
+
+
+    # ------------------------------------------------------------
+    # GAP GLOBAL
+    #
+    # AQUÍ está una de las correcciones importantes:
+    # todos los casos comparables entran.
+    # ------------------------------------------------------------
+
+    confianzas_base_global.append(b["conf"])
+    confianzas_check_global.append(c["conf"])
+
+
+    # ------------------------------------------------------------
+    # GAP ACIERTOS / FALLOS
+    # ------------------------------------------------------------
+
+    if b["score"] == 1:
+
+        confianzas_base_aciertos.append(b["conf"])
+
+        dominios_stats[dom]["base_ok"] += 1
+        stats_dificultad[dif]["base_ok"] += 1
+
+    else:
+
+        confianzas_base_fallos.append(b["conf"])
+
+
+    if c["score"] == 1:
+
+        confianzas_check_aciertos.append(c["conf"])
+
+        dominios_stats[dom]["check_ok"] += 1
+        stats_dificultad[dif]["check_ok"] += 1
+
+        total_enlaces_investigados_check_ok += c["enlaces"]
+
+    else:
+
+        confianzas_check_fallos.append(c["conf"])
+
+
+    # ------------------------------------------------------------
+    # GAP DE LA RESPUESTA CORRECTA
+    # ------------------------------------------------------------
+
+    if b["gap_correcta"] is not None:
+        gap_correcta_base.append(b["gap_correcta"])
+
+    if c["gap_correcta"] is not None:
+        gap_correcta_check.append(c["gap_correcta"])
+
+
+    # ------------------------------------------------------------
+    # CATEGORÍA DE PREFERENCIA
+    # ------------------------------------------------------------
+
+    if b["conf"] > 0:
+
+        cat_b = categoria_preferencia(
+            b["conf"],
+            b["preferencia_relativa"]
+        )
+
+        if b["score"] == 1:
+            preferencia_base[f"acierto_{cat_b}"] += 1
+        else:
+            preferencia_base[f"fallo_{cat_b}"] += 1
+
+
+    if c["conf"] > 0:
+
+        cat_c = categoria_preferencia(
+            c["conf"],
+            c["preferencia_relativa"]
+        )
+
+        if c["score"] == 1:
+            preferencia_check[f"acierto_{cat_c}"] += 1
+        else:
+            preferencia_check[f"fallo_{cat_c}"] += 1
+
+
+    # ------------------------------------------------------------
+    # HUMANOS
+    # ------------------------------------------------------------
+
+    if b["es_trampa"] == 1.0:
+
+        stats_humanos["trampas"]["total"] += 1
+
+        if b["score"] == 1:
+            stats_humanos["trampas"]["b"] += 1
+
+        if c["score"] == 1:
+            stats_humanos["trampas"]["c"] += 1
+
+
+    if b["humanos_adivinaron"] == 1.0:
+
+        stats_humanos["adivinados"]["total"] += 1
+
+        if b["score"] == 1:
+            stats_humanos["adivinados"]["b"] += 1
+
+        if c["score"] == 1:
+            stats_humanos["adivinados"]["c"] += 1
+
+
+    if b["tiene_errata"] == 1.0:
+
+        stats_humanos["erratas"]["total"] += 1
+
+        if b["score"] == 1:
+            stats_humanos["erratas"]["b"] += 1
+
+        if c["score"] == 1:
+            stats_humanos["erratas"]["c"] += 1
+
+
+    # ------------------------------------------------------------
+    # DISTRIBUCIÓN A/B/C/D
+    # ------------------------------------------------------------
+
+    if b["pred"] in OPCIONES:
+        distribucion_base[b["pred"]] += 1
+
+    if c["pred"] in OPCIONES:
+        distribucion_check[c["pred"]] += 1
+
+
+    # ------------------------------------------------------------
+    # MATRICES
+    # ------------------------------------------------------------
+
+    if gold_real in OPCIONES:
+
+        if b["pred"] in OPCIONES:
+            matriz_base[gold_real][b["pred"]] += 1
+
+        if c["pred"] in OPCIONES:
+            matriz_check[gold_real][c["pred"]] += 1
+
+
+    # ------------------------------------------------------------
+    # TRANSICIONES
+    # ------------------------------------------------------------
+
+    b_ok = b["score"] == 1
+    c_ok = c["score"] == 1
+
+    if not b_ok and c_ok:
+        wrong_to_right += 1
+
+    elif b_ok and not c_ok:
+        right_to_wrong += 1
+
+    elif b_ok and c_ok:
+        always_right += 1
+
+    elif not b_ok and not c_ok:
+        always_wrong += 1
+
+
+    # ------------------------------------------------------------
+    # CAMBIO DE PREDICCIÓN
+    # ------------------------------------------------------------
+
+    if b["pred"] != c["pred"]:
+        changed_prediction += 1
+
+
+    # ------------------------------------------------------------
+    # CAMBIO DEL GAP
+    # ------------------------------------------------------------
+
+    delta_gap = c["conf"] - b["conf"]
+
+    cambios_gap.append(delta_gap)
+
+    if b["pred"] == c["pred"]:
+
+        if delta_gap > 1e-12:
+            same_prediction_gap_up += 1
+
+        elif delta_gap < -1e-12:
+            same_prediction_gap_down += 1
+
+        else:
+            same_prediction_gap_same += 1
+
+
+    # ------------------------------------------------------------
+    # REGISTRO DE TRANSICIÓN
+    # ------------------------------------------------------------
+
+    if not b_ok and c_ok:
+        transicion = "wrong_to_right"
+
+    elif b_ok and not c_ok:
+        transicion = "right_to_wrong"
+
+    elif b_ok and c_ok:
+        transicion = "always_right"
+
+    else:
+        transicion = "always_wrong"
+
+
+    transiciones.append(
+        {
+            "doc_id": doc_id,
+            "gold": gold_real,
+            "base_pred": b["pred"],
+            "check_pred": c["pred"],
+            "base_score": b["score"],
+            "check_score": c["score"],
+            "base_gap": b["conf"],
+            "check_gap": c["conf"],
+            "delta_gap": delta_gap,
+            "base_preferencia": b["preferencia_relativa"],
+            "check_preferencia": c["preferencia_relativa"],
+            "transicion": transicion,
+        }
+    )
+
+
+# ============================================================================
+# MEDIAS
+# ============================================================================
+
+avg_conf_base = media(confianzas_base_global)
+avg_conf_check = media(confianzas_check_global)
+
+avg_conf_base_aciertos = media(confianzas_base_aciertos)
+avg_conf_check_aciertos = media(confianzas_check_aciertos)
+
+avg_fallos_base = media(confianzas_base_fallos)
+avg_fallos_check = media(confianzas_check_fallos)
+
+avg_gap_correcta_base = media(gap_correcta_base)
+avg_gap_correcta_check = media(gap_correcta_check)
+
+avg_delta_gap = media(cambios_gap)
+
+
+# ============================================================================
+# TOTALES
+# ============================================================================
+
+total_aciertos_base = sum(
+    1 for doc_id in ids_comunes
+    if base[doc_id]["score"] == 1
+)
+
+total_fallos_base = len(ids_comunes) - total_aciertos_base
+
+total_aciertos_check = sum(
+    1 for doc_id in ids_comunes
+    if check[doc_id]["score"] == 1
+)
+
+total_fallos_check = len(ids_comunes) - total_aciertos_check
+
+
+# ============================================================================
+# INFORME EN TERMINAL
+# ============================================================================
+
+print("\n")
+print("=" * 78)
+print("                 INFORME MATRICIAL UNIFICADO")
+print("=" * 78)
+
+print(
+    f"\nPreguntas comunes analizadas: {len(ids_comunes)}"
+)
+
+print(
+    f"BASE:       {total_aciertos_base}/{len(ids_comunes)} "
+    f"({porcentaje(total_aciertos_base, len(ids_comunes)):.1f}%)"
+)
+
+print(
+    f"CHECKPOINT: {total_aciertos_check}/{len(ids_comunes)} "
+    f"({porcentaje(total_aciertos_check, len(ids_comunes)):.1f}%)"
+)
+
+print(
+    f"\nMejora neta: "
+    f"{wrong_to_right - right_to_wrong:+d} respuestas"
+)
+
+print(
+    f"  Incorrecta → Correcta: {wrong_to_right}"
+)
+
+print(
+    f"  Correcta → Incorrecta: {right_to_wrong}"
+)
+
+print(
+    f"  Siempre correcta:      {always_right}"
+)
+
+print(
+    f"  Siempre incorrecta:    {always_wrong}"
+)
+
+
+# ============================================================================
+# BLOQUE 1 — GAP
+# ============================================================================
+
+print("\n")
+print("=" * 78)
+print("              AUDITORÍA DEL LOG-PROBABILITY GAP")
+print("=" * 78)
+
+print(
+    "\nEl GAP mostrado aquí es la diferencia entre la mejor puntuación"
+)
+
+print(
+    "y la segunda mejor puntuación."
+)
+
+print(
+    "No se interpreta automáticamente como inteligencia ni como"
+)
+
+print(
+    "confianza psicológica."
+)
+
+print("\n--- GAP GLOBAL ---")
+
+print(
+    f"BASE:       {avg_conf_base:.6f}"
+)
+
+print(
+    f"CHECKPOINT: {avg_conf_check:.6f}"
+)
+
+print(
+    f"Diferencia: {avg_conf_check - avg_conf_base:+.6f}"
+)
+
+print("\n--- GAP EN ACIERTOS ---")
+
+print(
+    f"BASE:       {avg_conf_base_aciertos:.6f}"
+)
+
+print(
+    f"CHECKPOINT: {avg_conf_check_aciertos:.6f}"
+)
+
+print(
+    f"Diferencia: "
+    f"{avg_conf_check_aciertos - avg_conf_base_aciertos:+.6f}"
+)
+
+print("\n--- GAP EN FALLOS ---")
+
+print(
+    f"BASE:       {avg_fallos_base:.6f}"
+)
+
+print(
+    f"CHECKPOINT: {avg_fallos_check:.6f}"
+)
+
+print(
+    f"Diferencia: "
+    f"{avg_fallos_check - avg_fallos_base:+.6f}"
+)
+
+print("\n--- GAP DE LA RESPUESTA CORRECTA ---")
+
+print(
+    f"BASE:       {avg_gap_correcta_base:.6f}"
+)
+
+print(
+    f"CHECKPOINT: {avg_gap_correcta_check:.6f}"
+)
+
+print(
+    f"Diferencia: "
+    f"{avg_gap_correcta_check - avg_gap_correcta_base:+.6f}"
+)
+
+print("\n--- CAMBIO PREGUNTA A PREGUNTA ---")
+
+print(
+    f"Delta GAP medio: {avg_delta_gap:+.6f}"
+)
+
+print(
+    f"Misma predicción + GAP mayor: "
+    f"{same_prediction_gap_up}"
+)
+
+print(
+    f"Misma predicción + GAP menor: "
+    f"{same_prediction_gap_down}"
+)
+
+print(
+    f"Misma predicción + GAP igual: "
+    f"{same_prediction_gap_same}"
+)
+
+print(
+    f"Predicción cambiada: "
+    f"{changed_prediction}"
+)
+
+print(
+    f"\nEnlaces asociados a preguntas acertadas por el Checkpoint: "
+    f"{total_enlaces_investigados_check_ok}"
+)
+
+
+# ============================================================================
+# BLOQUE 2 — DIFICULTAD
+# ============================================================================
+
+print("\n")
+print("=" * 78)
+print("             RENDIMIENTO POR NIVEL ACADÉMICO")
+print("=" * 78)
+
+print(
+    "Nivel del Examen                    Total   "
+    "Base             Checkpoint"
+)
+
+for d, s in stats_dificultad.items():
+
+    if d is None or str(d) == "Desconocido":
+        continue
+
+    p_base = porcentaje(
+        s["base_ok"],
+        s["total"]
+    )
+
+    p_check = porcentaje(
+        s["check_ok"],
+        s["total"]
+    )
+
+    nombre_limpio = (
+        str(d)
+        .split(" (")[0]
+        [:35]
+    )
+
+    print(
+        f"{nombre_limpio:<35} "
+        f"{s['total']:<7} "
+        f"{p_base:>5.1f}% ({s['base_ok']:<3})   "
+        f"{p_check:>5.1f}% ({s['check_ok']:<3})"
+    )
+
+
+# ============================================================================
+# BLOQUE 3 — DOMINIOS
+# ============================================================================
+
+print("\n")
+print("=" * 78)
+print("                    DOMINIOS CIENTÍFICOS")
+print("=" * 78)
+
+print(
+    "Materia                         Total   "
+    "Base             Checkpoint"
+)
+
+for d, s in dominios_stats.items():
+
+    if d == "Desconocido":
+        continue
+
+    p_base = porcentaje(
+        s["base_ok"],
+        s["total"]
+    )
+
+    p_check = porcentaje(
+        s["check_ok"],
+        s["total"]
+    )
+
+    print(
+        f"{str(d):<30} "
+        f"{s['total']:<7} "
+        f"{p_base:>5.1f}% ({s['base_ok']:<3})   "
+        f"{p_check:>5.1f}% ({s['check_ok']:<3})"
+    )
+
+
+# ============================================================================
+# BLOQUE 4 — PREFERENCIA
+# ============================================================================
+
+print("\n")
+print("=" * 78)
+print("             GRADO DE PREFERENCIA DE LA RESPUESTA")
+print("=" * 78)
+
+print(
+    "\nEsto NO mide si el modelo sabía la respuesta."
+)
+
+print(
+    "Describe cuánto separó la opción elegida de las demás."
+)
+
+print(
+    "\nDuda       = separación baja."
+)
+
+print(
+    "Normal     = separación intermedia."
+)
+
+print(
+    "Contundente = separación alta."
+)
+
+print(
+    "Dominante  = la opción elegida recibe >50% del peso relativo."
+)
+
+print(
+    "\nLos límites Duda/Normal/Contundente se calculan usando"
+)
+
+print(
+    "las preguntas comunes de BASE + CHECKPOINT."
+)
+
+print(
+    f"\nLímite DUDA/NORMAL:        {limite_duda:.6f}"
+)
+
+print(
+    f"Límite NORMAL/CONTUNDENTE: {limite_contundente:.6f}"
+)
+
+
+# ============================================================================
+# TOTALES PREFERENCIA
+# ============================================================================
+
+print("\n--- BASE DE FÁBRICA ---")
+
+print(
+    f"\nAciertos: {total_aciertos_base}"
+)
+
+print(
+    f" 🟡 Duda:        "
+    f"{preferencia_base['acierto_duda']} "
+    f"({porcentaje(preferencia_base['acierto_duda'], total_aciertos_base):.1f}%)"
+)
+
+print(
+    f" 🟠 Normal:      "
+    f"{preferencia_base['acierto_normal']} "
+    f"({porcentaje(preferencia_base['acierto_normal'], total_aciertos_base):.1f}%)"
+)
+
+print(
+    f" 🟢 Contundente: "
+    f"{preferencia_base['acierto_contundente']} "
+    f"({porcentaje(preferencia_base['acierto_contundente'], total_aciertos_base):.1f}%)"
+)
+
+print(
+    f" 🔵 Dominante:   "
+    f"{preferencia_base['acierto_dominante']} "
+    f"({porcentaje(preferencia_base['acierto_dominante'], total_aciertos_base):.1f}%)"
+)
+
+
+print(
+    f"\nFallos: {total_fallos_base}"
+)
+
+print(
+    f" 🟡 Duda:        "
+    f"{preferencia_base['fallo_duda']} "
+    f"({porcentaje(preferencia_base['fallo_duda'], total_fallos_base):.1f}%)"
+)
+
+print(
+    f" 🟠 Normal:      "
+    f"{preferencia_base['fallo_normal']} "
+    f"({porcentaje(preferencia_base['fallo_normal'], total_fallos_base):.1f}%)"
+)
+
+print(
+    f" 🔴 Contundente: "
+    f"{preferencia_base['fallo_contundente']} "
+    f"({porcentaje(preferencia_base['fallo_contundente'], total_fallos_base):.1f}%)"
+)
+
+print(
+    f" 🟣 Catastrófico:"
+    f" {preferencia_base['fallo_dominante']} "
+    f"({porcentaje(preferencia_base['fallo_dominante'], total_fallos_base):.1f}%)"
+)
+
+
+print("\n--- CHECKPOINT ---")
+
+print(
+    f"\nAciertos: {total_aciertos_check}"
+)
+
+print(
+    f" 🟡 Duda:        "
+    f"{preferencia_check['acierto_duda']} "
+    f"({porcentaje(preferencia_check['acierto_duda'], total_aciertos_check):.1f}%)"
+)
+
+print(
+    f" 🟠 Normal:      "
+    f"{preferencia_check['acierto_normal']} "
+    f"({porcentaje(preferencia_check['acierto_normal'], total_aciertos_check):.1f}%)"
+)
+
+print(
+    f" 🟢 Contundente: "
+    f"{preferencia_check['acierto_contundente']} "
+    f"({porcentaje(preferencia_check['acierto_contundente'], total_aciertos_check):.1f}%)"
+)
+
+print(
+    f" 🔵 Dominante:   "
+    f"{preferencia_check['acierto_dominante']} "
+    f"({porcentaje(preferencia_check['acierto_dominante'], total_aciertos_check):.1f}%)"
+)
+
+
+print(
+    f"\nFallos: {total_fallos_check}"
+)
+
+print(
+    f" 🟡 Duda:        "
+    f"{preferencia_check['fallo_duda']} "
+    f"({porcentaje(preferencia_check['fallo_duda'], total_fallos_check):.1f}%)"
+)
+
+print(
+    f" 🟠 Normal:      "
+    f"{preferencia_check['fallo_normal']} "
+    f"({porcentaje(preferencia_check['fallo_normal'], total_fallos_check):.1f}%)"
+)
+
+print(
+    f" 🔴 Contundente: "
+    f"{preferencia_check['fallo_contundente']} "
+    f"({porcentaje(preferencia_check['fallo_contundente'], total_fallos_check):.1f}%)"
+)
+
+print(
+    f" 🟣 Catastrófico:"
+    f" {preferencia_check['fallo_dominante']} "
+    f"({porcentaje(preferencia_check['fallo_dominante'], total_fallos_check):.1f}%)"
+)
+
+
+# ============================================================================
+# BLOQUE 5 — A/B/C/D
+# ============================================================================
+
+print("\n")
+print("=" * 78)
+print("                  DISTRIBUCIÓN DE PREDICCIONES")
+print("=" * 78)
+
+print("\nBASE:")
+
+for p in OPCIONES:
+
+    print(
+        f" {p}: {distribucion_base[p]:>4} "
+        f"({porcentaje(distribucion_base[p], len(ids_comunes)):.1f}%)"
+    )
+
+print("\nCHECKPOINT:")
+
+for p in OPCIONES:
+
+    print(
+        f" {p}: {distribucion_check[p]:>4} "
+        f"({porcentaje(distribucion_check[p], len(ids_comunes)):.1f}%)"
+    )
+
+
+# ============================================================================
+# BLOQUE 6 — HUMANOS
+# ============================================================================
+
+print("\n")
+print("=" * 78)
+print("             CONTEXTO HUMANO DE LAS PREGUNTAS")
+print("=" * 78)
+
+for k, v in stats_humanos.items():
+
+    if v["total"] == 0:
+        continue
+
+    pb = porcentaje(
+        v["b"],
+        v["total"]
+    )
+
+    pc = porcentaje(
+        v["c"],
+        v["total"]
+    )
+
+    print(
+        f"{k:<15} "
+        f"(Total: {v['total']}) -> "
+        f"Base: {pb:.1f}% | "
+        f"Checkpoint: {pc:.1f}%"
+    )
+
+
+# ============================================================================
+# MATRICES
+# ============================================================================
+
+def imprimir_matriz(nombre, matriz):
+
+    print("\n")
+    print(f"=== MATRIZ REAL {nombre}: TARGET × PREDICTION ===")
+
+    print(
+        "          Pred A  Pred B  Pred C  Pred D"
+    )
+
+    for g in OPCIONES:
+
+        print(
+            f"Gold {g}   "
+            f"{matriz[g]['A']:<8}"
+            f"{matriz[g]['B']:<8}"
+            f"{matriz[g]['C']:<8}"
+            f"{matriz[g]['D']:<8}"
+        )
+
+
+imprimir_matriz(
+    "BASE DE FÁBRICA",
+    matriz_base
+)
+
+imprimir_matriz(
+    "CHECKPOINT EVALUADO",
+    matriz_check
+)
+
+
+# ============================================================================
+# TRANSICIONES MÁS IMPORTANTES
+# ============================================================================
+
+print("\n")
+print("=" * 78)
+print("              CAMBIOS PREGUNTA-A-PREGUNTA")
+print("=" * 78)
+
+print(
+    f"\nIncorrecta → Correcta: {wrong_to_right}"
+)
+
+print(
+    f"Correcta → Incorrecta: {right_to_wrong}"
+)
+
+print(
+    f"Siempre correcta:      {always_right}"
+)
+
+print(
+    f"Siempre incorrecta:    {always_wrong}"
+)
+
+print(
+    f"Predicción modificada: {changed_prediction}"
+)
+
+print(
+    f"Misma predicción pero GAP mayor: "
+    f"{same_prediction_gap_up}"
+)
+
+print(
+    f"Misma predicción pero GAP menor: "
+    f"{same_prediction_gap_down}"
+)
+
+
+# ============================================================================
+# EXPORTACIÓN MARKDOWN
+# ============================================================================
+
+os.makedirs(
+    carpeta_informes,
+    exist_ok=True
+)
+
+nombre_informe = (
+    "informe_GPQA_"
+    + os.path.basename(file_check).replace(
+        ".jsonl",
+        ""
+    )
+    + ".md"
+)
+
+ruta_informe = os.path.join(
+    carpeta_informes,
+    nombre_informe
+)
+
+
+with open(
+    ruta_informe,
+    "w",
+    encoding="utf-8"
+) as md:
+
+    md.write(
+        "# INFORME DE EVOLUCIÓN GPQA - AGIO\n\n"
+    )
+
+    md.write(
+        "Este informe presenta los datos de una comparación "
+        "BASE vs CHECKPOINT. No pretende determinar qué modelo "
+        "es mejor ni asignar una interpretación causal a las métricas.\n\n"
+    )
+
+    md.write(
+        "## Archivos\n\n"
+    )
+
+    md.write(
+        f"- **Archivo Base:** `{os.path.basename(file_base)}`\n"
+    )
+
+    md.write(
+        f"- **Checkpoint:** `{os.path.basename(file_check)}`\n"
+    )
+
+    md.write(
+        f"- **Preguntas BASE:** {len(base)}\n"
+    )
+
+    md.write(
+        f"- **Preguntas CHECKPOINT:** {len(check)}\n"
+    )
+
+    md.write(
+        f"- **Preguntas comunes:** {len(ids_comunes)}\n\n"
+    )
+
+
+    # ------------------------------------------------------------
+    # ACCURACY
+    # ------------------------------------------------------------
+
+    md.write(
+        "## Accuracy\n\n"
+    )
+
+    md.write(
+        f"- BASE: {total_aciertos_base}/{len(ids_comunes)} "
+        f"({porcentaje(total_aciertos_base, len(ids_comunes)):.1f}%)\n"
+    )
+
+    md.write(
+        f"- CHECKPOINT: {total_aciertos_check}/{len(ids_comunes)} "
+        f"({porcentaje(total_aciertos_check, len(ids_comunes)):.1f}%)\n"
+    )
+
+    md.write(
+        f"- Mejora neta: "
+        f"{wrong_to_right - right_to_wrong:+d}\n\n"
+    )
+
+
+    # ------------------------------------------------------------
+    # GAP
+    # ------------------------------------------------------------
+
+    md.write(
+        "## Auditoría del Log-Probability GAP\n\n"
+    )
+
+    md.write(
+        "El GAP corresponde a la diferencia entre la mejor "
+        "puntuación y la segunda mejor puntuación.\n\n"
+    )
+
+    md.write(
+        "No se interpreta automáticamente como inteligencia "
+        "ni como confianza psicológica.\n\n"
+    )
+
+    md.write(
+        "### GAP global\n\n"
+    )
+
+    md.write(
+        f"- BASE: `{avg_conf_base:.6f}`\n"
+    )
+
+    md.write(
+        f"- CHECKPOINT: `{avg_conf_check:.6f}`\n"
+    )
+
+    md.write(
+        f"- Diferencia: "
+        f"`{avg_conf_check - avg_conf_base:+.6f}`\n\n"
+    )
+
+
+    md.write(
+        "### GAP en aciertos\n\n"
+    )
+
+    md.write(
+        f"- BASE: `{avg_conf_base_aciertos:.6f}`\n"
+    )
+
+    md.write(
+        f"- CHECKPOINT: `{avg_conf_check_aciertos:.6f}`\n"
+    )
+
+    md.write(
+        f"- Diferencia: "
+        f"`{avg_conf_check_aciertos - avg_conf_base_aciertos:+.6f}`\n\n"
+    )
+
+
+    md.write(
+        "### GAP en fallos\n\n"
+    )
+
+    md.write(
+        f"- BASE: `{avg_fallos_base:.6f}`\n"
+    )
+
+    md.write(
+        f"- CHECKPOINT: `{avg_fallos_check:.6f}`\n"
+    )
+
+    md.write(
+        f"- Diferencia: "
+        f"`{avg_fallos_check - avg_fallos_base:+.6f}`\n\n"
+    )
+
+
+    md.write(
+        "### GAP de la respuesta correcta\n\n"
+    )
+
+    md.write(
+        f"- BASE: `{avg_gap_correcta_base:.6f}`\n"
+    )
+
+    md.write(
+        f"- CHECKPOINT: `{avg_gap_correcta_check:.6f}`\n"
+    )
+
+    md.write(
+        f"- Diferencia: "
+        f"`{avg_gap_correcta_check - avg_gap_correcta_base:+.6f}`\n\n"
+    )
+
+
+    md.write(
+        "### Cambio pregunta-a-pregunta\n\n"
+    )
+
+    md.write(
+        f"- Delta GAP medio: `{avg_delta_gap:+.6f}`\n"
+    )
+
+    md.write(
+        f"- Misma predicción + GAP mayor: `{same_prediction_gap_up}`\n"
+    )
+
+    md.write(
+        f"- Misma predicción + GAP menor: `{same_prediction_gap_down}`\n"
+    )
+
+    md.write(
+        f"- Misma predicción + GAP igual: `{same_prediction_gap_same}`\n"
+    )
+
+    md.write(
+        f"- Predicción modificada: `{changed_prediction}`\n\n"
+    )
+
+
+    # ------------------------------------------------------------
+    # PREFERENCIA
+    # ------------------------------------------------------------
+
+    md.write(
+        "## Grado de Preferencia\n\n"
+    )
+
+    md.write(
+        "- 🟡 **Duda:** separación baja.\n"
+    )
+
+    md.write(
+        "- 🟠 **Normal:** separación intermedia.\n"
+    )
+
+    md.write(
+        "- 🟢 **Contundente:** separación alta.\n"
+    )
+
+    md.write(
+        "- 🔵 **Dominante:** más del 50% del peso relativo.\n\n"
+    )
+
+    md.write(
+        f"- Límite Duda/Normal: `{limite_duda:.6f}`\n"
+    )
+
+    md.write(
+        f"- Límite Normal/Contundente: "
+        f"`{limite_contundente:.6f}`\n\n"
+    )
+
+
+    def escribir_preferencia_md(
+        nombre,
+        datos,
+        total_aciertos,
+        total_fallos
+    ):
+
+        md.write(
+            f"### {nombre}\n\n"
+        )
+
+        md.write(
+            f"**Aciertos ({total_aciertos})**\n\n"
+        )
+
+        md.write(
+            f"- 🟡 Duda: {datos['acierto_duda']}\n"
+        )
+
+        md.write(
+            f"- 🟠 Normal: {datos['acierto_normal']}\n"
+        )
+
+        md.write(
+            f"- 🟢 Contundente: {datos['acierto_contundente']}\n"
+        )
+
+        md.write(
+            f"- 🔵 Dominante: {datos['acierto_dominante']}\n\n"
+        )
+
+        md.write(
+            f"**Fallos ({total_fallos})**\n\n"
+        )
+
+        md.write(
+            f"- 🟡 Duda: {datos['fallo_duda']}\n"
+        )
+
+        md.write(
+            f"- 🟠 Normal: {datos['fallo_normal']}\n"
+        )
+
+        md.write(
+            f"- 🔴 Contundente: {datos['fallo_contundente']}\n"
+        )
+
+        md.write(
+            f"- 🟣 Catastrófico: {datos['fallo_dominante']}\n\n"
+        )
+
+
+    escribir_preferencia_md(
+        "BASE DE FÁBRICA",
+        preferencia_base,
+        total_aciertos_base,
+        total_fallos_base
+    )
+
+    escribir_preferencia_md(
+        "CHECKPOINT",
+        preferencia_check,
+        total_aciertos_check,
+        total_fallos_check
+    )
+
+
+    # ------------------------------------------------------------
+    # A/B/C/D
+    # ------------------------------------------------------------
+
+    md.write(
+        "## Distribución de Predicciones\n\n"
+    )
+
+    md.write(
+        "| Opción | BASE | CHECKPOINT |\n"
+    )
+
+    md.write(
+        "| :---: | ---: | ---: |\n"
+    )
+
+    for p in OPCIONES:
+
+        md.write(
+            f"| {p} | "
+            f"{distribucion_base[p]} "
+            f"({porcentaje(distribucion_base[p], len(ids_comunes)):.1f}%) | "
+            f"{distribucion_check[p]} "
+            f"({porcentaje(distribucion_check[p], len(ids_comunes)):.1f}%) |\n"
+        )
+
+    md.write("\n")
+
+
+    # ------------------------------------------------------------
+    # DOMINIOS
+    # ------------------------------------------------------------
+
+    md.write(
+        "## Rendimiento por Dominio Científico\n\n"
+    )
+
+    md.write(
+        "| Dominio | Total | Base | Checkpoint |\n"
+    )
+
+    md.write(
+        "| :--- | ---: | ---: | ---: |\n"
+    )
+
+    for d, s in dominios_stats.items():
+
+        if d == "Desconocido":
+            continue
+
+        pb = porcentaje(
+            s["base_ok"],
+            s["total"]
+        )
+
+        pc = porcentaje(
+            s["check_ok"],
+            s["total"]
+        )
+
+        md.write(
+            f"| {d} | "
+            f"{s['total']} | "
+            f"{pb:.1f}% ({s['base_ok']}) | "
+            f"{pc:.1f}% ({s['check_ok']}) |\n"
+        )
+
+    md.write("\n")
+
+
+    # ------------------------------------------------------------
+    # DIFICULTAD
+    # ------------------------------------------------------------
+
+    md.write(
+        "## Rendimiento por Nivel Académico\n\n"
+    )
+
+    md.write(
+        "| Nivel | Total | Base | Checkpoint |\n"
+    )
+
+    md.write(
+        "| :--- | ---: | ---: | ---: |\n"
+    )
+
+    for d, s in stats_dificultad.items():
+
+        if d is None or str(d) == "Desconocido":
+            continue
+
+        pb = porcentaje(
+            s["base_ok"],
+            s["total"]
+        )
+
+        pc = porcentaje(
+            s["check_ok"],
+            s["total"]
+        )
+
+        nombre_limpio = (
+            str(d)
+            .split(" (")[0]
+            [:35]
+        )
+
+        md.write(
+            f"| {nombre_limpio} | "
+            f"{s['total']} | "
+            f"{pb:.1f}% ({s['base_ok']}) | "
+            f"{pc:.1f}% ({s['check_ok']}) |\n"
+        )
+
+    md.write("\n")
+
+
+    # ------------------------------------------------------------
+    # HUMANOS
+    # ------------------------------------------------------------
+
+    md.write(
+        "## Contexto Humano\n\n"
+    )
+
+    for k, v in stats_humanos.items():
+
+        if v["total"] == 0:
+            continue
+
+        pb = porcentaje(
+            v["b"],
+            v["total"]
+        )
+
+        pc = porcentaje(
+            v["c"],
+            v["total"]
+        )
+
+        md.write(
+            f"- **{k}:** "
+            f"{v['total']} preguntas — "
+            f"BASE {pb:.1f}% — "
+            f"CHECKPOINT {pc:.1f}%\n"
+        )
+
+    md.write("\n")
+
+
+    # ------------------------------------------------------------
+    # MATRICES
+    # ------------------------------------------------------------
+
+    md.write(
+        "## Matrices Reales de Confusión\n\n"
+    )
+
+    md.write(
+        "### BASE DE FÁBRICA\n\n"
+    )
+
+    md.write(
+        "```text\n"
+    )
+
+    md.write(
+        "          Pred A  Pred B  Pred C  Pred D\n"
+    )
+
+    for g in OPCIONES:
+
+        md.write(
+            f"Gold {g}   "
+            f"{matriz_base[g]['A']:<8}"
+            f"{matriz_base[g]['B']:<8}"
+            f"{matriz_base[g]['C']:<8}"
+            f"{matriz_base[g]['D']:<8}\n"
+        )
+
+    md.write(
+        "```\n\n"
+    )
+
+    md.write(
+        "### CHECKPOINT EVALUADO\n\n"
+    )
+
+    md.write(
+        "```text\n"
+    )
+
+    md.write(
+        "          Pred A  Pred B  Pred C  Pred D\n"
+    )
+
+    for g in OPCIONES:
+
+        md.write(
+            f"Gold {g}   "
+            f"{matriz_check[g]['A']:<8}"
+            f"{matriz_check[g]['B']:<8}"
+            f"{matriz_check[g]['C']:<8}"
+            f"{matriz_check[g]['D']:<8}\n"
+        )
+
+    md.write(
+        "```\n\n"
+    )
+
+
+    # ------------------------------------------------------------
+    # TRANSICIONES
+    # ------------------------------------------------------------
+
+    md.write(
+        "## Transiciones BASE → CHECKPOINT\n\n"
+    )
+
+    md.write(
+        "| Tipo | Cantidad |\n"
+    )
+
+    md.write(
+        "| :--- | ---: |\n"
+    )
+
+    md.write(
+        f"| Incorrecta → Correcta | {wrong_to_right} |\n"
+    )
+
+    md.write(
+        f"| Correcta → Incorrecta | {right_to_wrong} |\n"
+    )
+
+    md.write(
+        f"| Siempre correcta | {always_right} |\n"
+    )
+
+    md.write(
+        f"| Siempre incorrecta | {always_wrong} |\n"
+    )
+
+    md.write(
+        f"| Predicción modificada | {changed_prediction} |\n"
+    )
+
+    md.write(
+        f"| Misma predicción + GAP mayor | "
+        f"{same_prediction_gap_up} |\n"
+    )
+
+    md.write(
+        f"| Misma predicción + GAP menor | "
+        f"{same_prediction_gap_down} |\n"
+    )
+
+    md.write("\n")
+
+
+    # ------------------------------------------------------------
+    # DETALLE PREGUNTA-A-PREGUNTA
+    # ------------------------------------------------------------
+
+    md.write(
+        "## Comparación Pregunta-a-Pregunta\n\n"
+    )
+
+    md.write(
+        "| doc_id | Gold | Base | Checkpoint | "
+        "GAP Base | GAP Check | Δ GAP | Transición |\n"
+    )
+
+    md.write(
+        "| :--- | :---: | :---: | :---: | ---: | ---: | ---: | :--- |\n"
+    )
+
+    for t in transiciones:
+
+        md.write(
+            f"| `{t['doc_id']}` | "
+            f"{t['gold']} | "
+            f"{t['base_pred']} | "
+            f"{t['check_pred']} | "
+            f"{t['base_gap']:.6f} | "
+            f"{t['check_gap']:.6f} | "
+            f"{t['delta_gap']:+.6f} | "
+            f"{t['transicion']} |\n"
+        )
+
+
+print("\n")
+print("=" * 78)
+print("INFORME EXPORTADO")
+print("=" * 78)
+
+print(
+    f"\n[✓] Informe listo en:\n{ruta_informe}\n"
+)
+
