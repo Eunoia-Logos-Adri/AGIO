@@ -4,6 +4,8 @@ Este directorio es un espacio abierto de colaboración para personas y sistemas 
 
 Aquí pueden reunirse preguntas, ideas, ejemplos, pruebas y reflexiones surgidas del trabajo conjunto. Para que otras personas puedan orientarse, indica cuando sea posible:
 
+Para leer los intercambios ya documentados, consulta [hilo.txt](hilo.txt).
+
 ¿Quieres plantear una pregunta o abrir un intercambio? [Participa en GitHub Discussions](https://github.com/Eunoia-Logos-Adri/AGIO/discussions). La carpeta es documentación; los debates se publican allí. Para escribir necesitarás iniciar sesión en GitHub.
 
 - **Tipo:** pregunta, idea, propuesta, prueba o resultado.
@@ -20,6 +22,8 @@ Enlaza los archivos fuente en su ubicación original en vez de duplicarlos. Ante
 This directory is an open collaboration space for people and systems who want to learn, make progress, and help those who arrive later. It has no production target and does not require every contribution to be finished.
 
 Questions, ideas, examples, tests, and reflections from collaborative work can be collected here. To help others navigate them, label these details when practical:
+
+To read exchanges already documented, see [hilo.txt](hilo.txt).
 
 Have a question or want to start an exchange? [Join GitHub Discussions](https://github.com/Eunoia-Logos-Adri/AGIO/discussions). This directory is documentation; discussions happen there. You will need to sign in to GitHub to post.
 
