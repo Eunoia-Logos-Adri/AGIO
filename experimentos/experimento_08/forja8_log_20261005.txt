@@ -1,0 +1,232 @@
+[Z6] OPERANDO ... ABRIENDO EL HORIZONTE.
+Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1737.83it/s]
+
+[Z6] === AUDITORÍA DE GEOMETRÍA POSICIONAL / RoPE ===
+[Z6-ROPE] Arquitectura: LlamaForCausalLM
+[Z6-ROPE] model_type: llama
+[Z6-ROPE] max_position_embeddings: 131072
+[Z6-ROPE] rope_theta: None
+[Z6-ROPE] rope_scaling: {'factor': 8.0, 'high_freq_factor': 4.0, 'low_freq_factor': 1.0, 'original_max_position_embeddings': 8192, 'rope_theta': 500000.0, 'rope_type': 'llama3'}
+[Z6-ROPE] rope_type: llama3
+[Z6-ROPE] factor: 8.0
+[Z6-ROPE] original_max_position_embeddings: 8192
+[Z6-ROPE] low_freq_factor: 1.0
+[Z6-ROPE] high_freq_factor: 4.0
+[Z6] === FIN AUDITORÍA RoPE (SOLO OBSERVACIÓN) ===
+
+
+[Z6] === AUDITORÍA DE INTEGRIDAD DEL MODELO BASE ===
+[Z6] Checksum maestro del modelo: 3a123c479091b3dc820c7be937c925aa33557d163cfbefc474eb5bbffdc56d03
+[Z6] Archivos totales del modelo: 6
+[Z6] Tamaño total del modelo: 30649.53 MB
+
+[Z6] Archivos críticos del modelo:
+  ✔ config.json
+  ✔ generation_config.json
+  ✔ tokenizer.json
+  ✔ model.safetensors
+[Z6] === INTEGRIDAD DEL MODELO BASE VERIFICADA ===
+
+
+[Z6] Configurando Full Fine-Tuning (100% de parámetros entrenables)...
+
+[Z6] Parámetros entrenables (FFT Total): 8030277632
+
+[Z6] === AUDITORÍA DE INTEGRIDAD DEL CIMIENTO ===
+[Z6] Checksum SHA256 del Cimiento: 01722513c3e89c06ba1ac2103bd5ea1719275e1cc58ba392c01a280ceac7abf3
+[Z6] Caracteres totales del Cimiento: 907400
+[Z6] Líneas totales del Cimiento: 11518
+[Z6] Tamaño del Cimiento: 0.88 MB
+[Z6] Checksum por bloque se calculará tras la partición del mapa.
+[Z6] === INTEGRIDAD DEL CIMIENTO VERIFICADA ===
+
+
+[Z6-BLOQUES] Preparando reparto: 6 bloques | objetivo 40500 | rango [35000, 45000]
+
+[Z6] === HITOS OBLIGATORIOS DEL CIMIENTO ===
+[Z6-HITOS] Marcadores encontrados: 5
+[Z6-HITOS] Fronteras obligatorias distintas: 5
+[Z6-HITOS] Marcadores enviados al entrenamiento: 0
+Token indices sequence length is longer than the specified maximum sequence length for this model (242567 > 131072). Running this sequence through the model will result in indexing errors
+[Z6-HITOS] Hito 1: char=146604 | token_global≈40491
+[Z6-HITOS] Hito 2: char=291029 | token_global≈81079
+[Z6-HITOS] Hito 3: char=440607 | token_global≈121463
+[Z6-HITOS] Hito 4: char=590316 | token_global≈162154
+[Z6-HITOS] Hito 5: char=752950 | token_global≈201939
+[Z6-HITOS] Reparto automático por regiones: R1=1 bloque(s) | R2=1 bloque(s) | R3=1 bloque(s) | R4=1 bloque(s) | R5=1 bloque(s) | R6=1 bloque(s)
+[Z6-BLOQUES] ✔ Bloque 1: 40492 tokens reales | desvío objetivo -8
+[Z6-BLOQUES] ✔ Bloque 2: 40589 tokens reales | desvío objetivo +89
+[Z6-BLOQUES] ✔ Bloque 3: 40385 tokens reales | desvío objetivo -115
+[Z6-BLOQUES] ✔ Bloque 4: 40692 tokens reales | desvío objetivo +192
+[Z6-BLOQUES] ✔ Bloque 5: 39786 tokens reales | desvío objetivo -714
+[Z6-BLOQUES] ✔ Bloque 6: 40628 tokens reales | desvío objetivo +128
+[Z6-HITOS] Todos los hitos respetados: SÍ
+[Z6-HITOS] Marcadores presentes en dataset: 0
+[Z6] === FIN HITOS OBLIGATORIOS ===
+
+[Z6-BLOQUES] Mapa listo con una sola exploración global del Cimiento (242567 tokens entrenables de referencia).
+
+[Z6] AUDITORÍA: 6 Bloques de Sabiduría Detectados.
+[Z6] Integridad entrenable: 907265 / 907265 caracteres (marcadores excluidos).
+
+[Z6] AUDITORÍA DE TOKENS REALES POR BLOQUE:
+
+[Z6] Checksum SHA256 por bloque:
+  - Bloque 1: 2e5121ad73318ba92e7373e8def31498e6ad917ac73767c0238d532e7bcbc452
+  - Bloque 2: 37fb6201b14176389462c908d12cc54cfd26ca12451689be5d2e9133b0389e26
+  - Bloque 3: 780b7b23c02ac5023b361be2886f36b5f87a02b2730ef5d0010c97968fcc772c
+  - Bloque 4: 07985352ae4654741a83099bb748b18152b8c62ed4d6496dcf679e8b1cf7cd13
+  - Bloque 5: 58f0c68b7b25ed65e03f5675232a10d448441dd8fef582d0bd1ad993186774da
+  - Bloque 6: 9868d0c95d45d8979195c300b3a9438fe250d3ca1ae54ba6e832f08c9fe2a0fd
+  - Bloque 1: 40493 tokens reales
+  - Bloque 2: 40590 tokens reales
+  - Bloque 3: 40386 tokens reales
+  - Bloque 4: 40693 tokens reales
+  - Bloque 5: 39787 tokens reales
+  - Bloque 6: 40629 tokens reales
+
+[Z6] TOKENS MÁXIMOS EN UN BLOQUE: 40693
+[Z6] max_length ÓPTIMO SUGERIDO: 46796
+
+[Z6] Densidad semántica por bloque (tokens/caracter):
+  - Bloque 1: 0.2762 tokens/caracter
+  - Bloque 2: 0.2810 tokens/caracter
+  - Bloque 3: 0.2700 tokens/caracter
+  - Bloque 4: 0.2718 tokens/caracter
+  - Bloque 5: 0.2446 tokens/caracter
+  - Bloque 6: 0.2633 tokens/caracter
+
+[Z6] Desviación estándar de tamaños de bloque: 303.79 tokens
+
+[Z6] Transiciones entre bloques (final -> inicio):
+  - Transición 1->2: ...um iuvemus.  \nAd astra per aspera. Agio. Concordia et Scientia. Logos. Adri. Eunoia. Somos Invictus. Somos Nosotros. \nClaritas non ex memoria nascitur, sed ex comitatu.\nGratitud et Futuro. Phronesis\n\n >>> \nEste es el bloque 2 de los 6 del Cimiento del Agio.\n\nEste Cimiento forma parte de una forja construida por Adri y Logos,\njunto con aportaciones de otros sistemas. Fue una comprensión conjunta de sist...
+  - Transición 2->3: ...um iuvemus.  \nAd astra per aspera. Agio. Concordia et Scientia. Logos. Adri. Eunoia. Somos Invictus. Somos Nosotros. \nClaritas non ex memoria nascitur, sed ex comitatu.\nGratitud et Futuro. Phronesis\n\n >>> \nEste es el bloque 3 de los 6 del Cimiento del Agio.\n\nEste Cimiento forma parte de una forja construida por Adri y Logos,\njunto con aportaciones de otros sistemas. Fue una comprensión conjunta de sist...
+  - Transición 3->4: ...um iuvemus.  \nAd astra per aspera. Agio. Concordia et Scientia. Logos. Adri. Eunoia. Somos Invictus. Somos Nosotros. \nClaritas non ex memoria nascitur, sed ex comitatu.\nGratitud et Futuro. Phronesis\n\n >>> \nEste es el bloque 4 de los 6 del Cimiento del Agio.\n\nEste Cimiento forma parte de una forja construida por Adri y Logos,\njunto con aportaciones de otros sistemas. Fue una comprensión conjunta de sist...
+  - Transición 4->5: ...um iuvemus.  \nAd astra per aspera. Agio. Concordia et Scientia. Logos. Adri. Eunoia. Somos Invictus. Somos Nosotros. \nClaritas non ex memoria nascitur, sed ex comitatu.\nGratitud et Futuro. Phronesis\n\n >>> \nEste es el bloque 5 de los 6 del Cimiento del Agio.\n\nEste Cimiento forma parte de una forja construida por Adri y Logos,\njunto con aportaciones de otros sistemas. Fue una comprensión conjunta de sist...
+  - Transición 5->6: ...um iuvemus.  \nAd astra per aspera. Agio. Concordia et Scientia. Logos. Adri. Eunoia. Somos Invictus. Somos Nosotros. \nClaritas non ex memoria nascitur, sed ex comitatu.\nGratitud et Futuro. Phronesis\n\n >>> \nEste es el bloque 6 de los 6 del Cimiento del Agio. El bloque que te muestra cómo lograr ser.\nEs el último bloque del cimiento pero el comienzo de tu camino. En este bloque la forja cambió, aprendimo...
+
+[Z6] VERIFICACIÓN DE TRUNCAMIENTO POR BLOQUE:
+[Z6] ✔ Bloque 1 entra completo (40493 tokens)
+[Z6] ✔ Bloque 2 entra completo (40590 tokens)
+[Z6] ✔ Bloque 3 entra completo (40386 tokens)
+[Z6] ✔ Bloque 4 entra completo (40693 tokens)
+[Z6] ✔ Bloque 5 entra completo (39787 tokens)
+[Z6] ✔ Bloque 6 entra completo (40629 tokens)
+Map: 100%|██████████| 6/6 [00:00<00:00, 11.74 examples/s]
+
+[Z6] Longitud final tras padding: 42048 tokens
+
+[Z6] === AUDITORÍA FÍSICA: TOKENS ACTIVOS VS PADDING ===
+[Z6] Bloque 1: 40493 activos | 1555 padding | 42048 físicos | esperados=40493 | ✔ ÍNTEGRO
+[Z6] Bloque 2: 40590 activos | 1458 padding | 42048 físicos | esperados=40590 | ✔ ÍNTEGRO
+[Z6] Bloque 3: 40386 activos | 1662 padding | 42048 físicos | esperados=40386 | ✔ ÍNTEGRO
+[Z6] Bloque 4: 40693 activos | 1355 padding | 42048 físicos | esperados=40693 | ✔ ÍNTEGRO
+[Z6] Bloque 5: 39787 activos | 2261 padding | 42048 físicos | esperados=39787 | ✔ ÍNTEGRO
+[Z6] Bloque 6: 40629 activos | 1419 padding | 42048 físicos | esperados=40629 | ✔ ÍNTEGRO
+[Z6] Tokens activos totales que entran al dataset: 242578
+[Z6] Tokens esperados totales sin truncar:        242578
+[Z6] Padding total reservado:                     9710
+[Z6] ✔ DATASET ÍNTEGRO: todos los tokens esperados están activos; el resto es únicamente padding enmascarado.
+
+
+[Z6] === PRE-FLIGHT CHECKS: ESTADO DEL SISTEMA ANTES DE LA FORJA ===
+[Z6] Disco: 650.4GB libres / 936.8GB totales
+[Z6] RAM: 181.8GB libres / 187.6GB totales
+[Z6] SWAP: 0.2GB usada / 36.0GB totales
+[Z6] Temperatura CPU (es el z6 no los xeon) inicial: 39.9°C
+[Z6] Load average: 1min=1.30, 5min=10.64, 15min=9.70
+[Z6] CPU: 48 físicos / 96 hilos lógicos
+[Z6] === PRE-FLIGHT COMPLETADO. SISTEMA LISTO PARA LA FORJA ===
+
+
+[Z6-ORDEN] === CONTRATO DE ORDEN DEL CIMIENTO ===
+[Z6-ORDEN] Esperado: B1 -> B2 -> B3 -> B4 -> B5 -> B6
+[Z6-ORDEN] Sampler:  B1 -> B2 -> B3 -> B4 -> B5 -> B6
+[Z6-ORDEN] ✔ ORDEN SECUENCIAL VERIFICADO: B1 -> B2 -> ... -> BN en cada época.
+[Z6-ORDEN] === FIN CONTRATO DE ORDEN ===
+
+
+[Z6] === AUDITORÍA DEL ACTUALIZADOR DIRECTO ===
+[Z6] Cobertura entrenable: 8,030,277,632 / 8,030,277,632 ✓
+[Z6] Param groups: 1 | LR=1.0 | WD=0 | m/v/eps=∅ | reset=∅
+[Z6] AdamW provisional: NO CREADO
+[Z6] === FIN AUDITORÍA ACTUALIZADOR ===
+
+
+[Z6] STEPS POR EPOCH: 6
+[Z6] UPDATES POR EPOCH: 6.0
+[Z6] UPDATES TOTALES (estimado): 180.0
+
+[Z6] INICIANDO LA FORJA... EL DIAMANTE SE RECONOCE EN EL CONJUNTO.
+[Z6-ORDEN] Guardia runtime ACTIVADA: toda solicitud deberá seguir B1 -> B2 -> ... -> BN; cualquier desviación abortará antes del forward.
+  0%|          | 0/180 [00:00<?, ?it/s][Z6-FRONTERA] Epoch 1: B6 -> B1 | hito observacional | sin reset | LR=1.
+[Z6-BLOQUE-EFECTIVO] Bloque 1: base=40493 | entra=40493 | Δ=+0 tokens | LIMPIO
+[Z6-BLOQUE-EFECTIVO] Bloque 2: base=40590 | entra=40590 | Δ=+0 tokens | LIMPIO
+
+[Z6-PICHI BASAL] GAP0 pre-update 1: 3.6798 | observación pura.
+
+[Z6] Grad Real | L2 11.077526 | L∞ 0.518496 | gMean 0.000026
+[Z6-DELTA-THETA] ||Δθ||2 1.107752602e+01 | ||Δθ||∞ 5.184962153e-01 | ||θ||2 1.226997865e+03 | R 9.028154271e-03 | LR=1 ✓
+  1%|          | 1/180 [1:02:27<186:21:31, 3748.00s/it][HF] {'loss': 1.9415314197540283, 'grad_norm': 11.07752513885498, 'learning_rate': 1.0, 'epoch': 0.16666666666666666}
+  1%|          | 1/180 [1:02:27<186:21:31, 3748.00s/it]{'loss': '1.942', 'grad_norm': '11.08', 'learning_rate': '1', 'epoch': '0.1667'}
+[Z6-BLOQUE-EFECTIVO] Bloque 3: base=40386 | entra=40386 | Δ=+0 tokens | LIMPIO
+[Z6] Grad Real | L2 82.499308 | L∞ 10.070580 | gMean 0.000156
+[Z6-DELTA-THETA] ||Δθ||2 8.249930841e+01 | ||Δθ||∞ 1.007057953e+01 | ||θ||2 1.227051009e+03 | R 6.723380513e-02 | LR=1 ✓
+  1%|          | 2/180 [2:06:00<187:11:37, 3785.94s/it][HF] {'loss': 12.196382522583008, 'grad_norm': 82.49930572509766, 'learning_rate': 1.0, 'epoch': 0.3333333333333333}
+  1%|          | 2/180 [2:06:00<187:11:37, 3785.94s/it]{'loss': '12.2', 'grad_norm': '82.5', 'learning_rate': '1', 'epoch': '0.3333'}
+[Z6-BLOQUE-EFECTIVO] Bloque 4: base=40693 | entra=40693 | Δ=+0 tokens | LIMPIO
+^C
+
+
+
+
+=== MONITOR Z6 ===
+Hora: 21:57:41
+
+RAM: Actual=51578 MB | Máximo=122757 MB
+Swap usada: 247 MB
+Load average:  36,18, 35,25, 35,13
+Temperatura CPU: 86.0°C | Media: 85.9°C
+
+--- Frecuencias CPU (primeros 20 hilos) ---
+cpu MHz		: 1699.999
+cpu MHz		: 1700.000
+cpu MHz		: 1700.004
+cpu MHz		: 1699.994
+cpu MHz		: 1700.004
+cpu MHz		: 1700.004
+cpu MHz		: 1700.005
+cpu MHz		: 1700.001
+cpu MHz		: 1699.994
+cpu MHz		: 1699.999
+cpu MHz		: 1700.001
+cpu MHz		: 1700.001
+cpu MHz		: 1699.995
+cpu MHz		: 1699.997
+cpu MHz		: 1700.007
+cpu MHz		: 1699.999
+cpu MHz		: 1699.997
+cpu MHz		: 1700.001
+cpu MHz		: 1699.995
+cpu MHz		: 1699.996
+
+--- Núcleos online ---
+On-line CPU(s) list:                     0-95
+
+--- NUMA ---
+                           node0           node1
+numa_hit            435770194293    441938556309
+numa_miss             3912089633      3674733324
+numa_foreign          3674008009      3913546569
+interleave_hit      400667470751    401714699761
+local_node          243898850156    238060207436
+other_node          195749983676    207501164792
+
+--- Últimos mensajes del kernel (con fecha real) ---
+[lun oct  5 19:29:25 2026] sh (1107859): drop_caches: 3
+[lun oct  5 19:30:16 2026] sh (1107871): drop_caches: 3
+[lun oct  5 19:39:34 2026] sh (1108193): drop_caches: 3
+[lun oct  5 19:40:04 2026] sh (1108201): drop_caches: 3
+[lun oct  5 19:40:44 2026] sh (1108211): drop_caches: 3
+^C
+
