@@ -89,3 +89,25 @@ Dos fuentes distintas, ambas LR fijo 1e-3 y tres bloques deseados. / Two distinc
 - [Panel retrospectivo de época 7 de Forja 12](../../experimentos/experimento_13/PULSO_PANEL_MUESTRA_EPOCA7_DATOS_FORJA12.json) — SHA-256 `e4c80972d63a47f500a1a3a61677e2f368d5619da2a47f827ea261ac7f0f1de1`. Ejemplo observacional derivado de datos históricos, no ejecución de Forja 13 ni decisión Q4. / Retrospective observational example, not a Forge 13 run or Q4 decision.
 - [Notas y validación Pulso](../../experimentos/experimento_13/PULSO_SUPERINTELIGENTE_FORJA13_NOTAS_Y_VALIDACION.md) — SHA-256 `b840dd2748f11c763d4d7a75ad3c799aca19e4102f6648db1adb03c40e12228e`. El informe describe la opción B (SHA `17b90b9469b13ac409a5f67bf28b4e50d995c44c375edecdee6d00824a55e7f8`); **no coincide** con la huella de la fuente «Superinteligente» recuperada aquí. No se atribuyen sus pruebas a esa fuente. / The report describes option B, whose stated hash does not match the recovered Superinteligente source; its validation is not attributed to the recovered file.
 - Procedencia / Provenance: archivos recuperados por Adri y contrastados por Ayo, 31/12/2026. Se conservan las versiones, los límites del contraste histórico y la distinción entre mediciones, simulaciones y propuestas. / Versions and the distinction between measurements, simulations and proposals are preserved.
+
+## Experimento 14 / Experiment 14
+
+Los tres originales recuperados están contenidos, byte a byte, en [`expforja14conjson_.tar.gz`](../../experimentos/expforja14conjson_.tar.gz); no se duplican. / All three recovered originals are contained byte for byte in the linked archive, not duplicated.
+
+| Archivo dentro del comprimido / Archive member | SHA-256 |
+| --- | --- |
+| `expforja14/Forja_14_Controlador_Eunoia_AGIO(1).py` | `2cb2dc352560fea61fa902e01fa82d459507731f4af36b0a76b501fc374cb5c0` |
+| `expforja14/forja14_eventos.jsonl` | `560458dd7b2f45394b6818b049edc92bc9985a889e0105de004c108b3884fa38` |
+| `expforja14/logsforja14` | `9925019196e962146e09fd25ecba82c1c68b02df0e942491bba5286ffa97aa1d` |
+
+## Experimento 15 / Experiment 15
+
+Los tres originales recuperados están contenidos, byte a byte, en [`expforja15yjsonl.tar.gz`](../../experimentos/expforja15yjsonl.tar.gz). Los dos nombres recibidos con sufijo `(1)` corresponden a los miembros sin dicho sufijo. / All three originals are contained byte for byte in the linked archive. The two received names with suffix `(1)` match the members without it.
+
+| Archivo dentro del comprimido / Archive member | SHA-256 |
+| --- | --- |
+| `expforja15yjsonl/Forja_15_Controlador_Eunoia_Pulso_AGIO.py` | `f1371e9a52057f9d2bebc44b9d7f25acfc4a2eeea45fcf8b7d5e72bff0db9a71` |
+| `expforja15yjsonl/forja15_eventos.jsonl` | `a7c106c29904c6e690f30501be4e125a06536c770ec49d90544c5c400a501804` |
+| `expforja15yjsonl/logsyGPQA_forja15.txt` | `81557d257c1b58f8cec7c70c0f5ac03ad9d1544313b2df7f3bf90a52d79c2be9` |
+
+Procedencia / Provenance: seis archivos recuperados por Adri y contrastados con los dos comprimidos por Ayo, 31/12/2026. Coinciden los 55.313.427 bytes descomprimidos; no se modificaron los archivos existentes ni se ejecutaron las fuentes. / Six files recovered by Adri and checked against both archives by Ayo, 2026-12-31. All 55,313,427 uncompressed bytes match; no existing files were changed or source files executed.
