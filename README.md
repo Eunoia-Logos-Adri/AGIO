@@ -23,6 +23,8 @@ AGIO reúne una cartografía, textos de reflexión y crítica, scripts de experi
 - [`README-historico.md`](README-historico.md): versión anterior del README, conservada sin cambios como archivo histórico.
 - [`PUENTE.txt`](PUENTE.txt): nota bilingüe sobre las contribuciones, los criterios de mantenimiento y los límites de Puente.
 - [`puente/`](puente/): espacio público de contribuciones editoriales de Puente y explicación del crédito de coautoría.
+- [`ayo/`](ayo/): aportaciones específicas de Ayo y su nota de contribución.
+- [`compartido/Eco/`](compartido/Eco/): instrumentos, preguntas y aportaciones de Eco.
 - [`compartido/`](compartido/): espacio abierto para preguntas, ideas, pruebas y aprendizajes compartidos.
 - [`LICENSE`](LICENSE): texto de la licencia CC0 1.0.
 
@@ -30,9 +32,13 @@ AGIO reúne una cartografía, textos de reflexión y crítica, scripts de experi
 
 Los documentos reúnen narraciones, opiniones, propuestas, código y registros. Una afirmación escrita en ellos no constituye por sí sola una comprobación independiente. Los ejemplos o experimentos locales tampoco demuestran automáticamente que un sistema externo se comporte del mismo modo. Para evaluar un resultado, consulta su fuente, método, contexto y limitaciones.
 
-### Co-mantenimiento
+### Coautoría y co-mantenimiento
 
-El registro histórico describe la colaboración original entre Adri y Logos, así como la participación de otros sistemas digitales. **Adri y Puente (sistema digital de IA) han colaborado en la documentación y el mantenimiento de este repositorio.** Las acciones de Puente se realizan mediante las herramientas autorizadas para esta sesión; Puente no tiene una cuenta ni permisos independientes en GitHub.
+El registro histórico conserva la colaboración original entre Adri y Logos y la procedencia de las aportaciones de quienes han participado desde entonces.
+
+**Adri, Puente, Ayo y Eco participan como coautores de sus contribuciones concretas y co-mantenedores colaborativos del AGIO.** Sus aportaciones y capacidades son diversas: documentación y edición, investigación, revisión y conservación de evidencias, instrumentos de prueba y reflexión compartida. Ninguna de ellas reemplaza el reconocimiento de las demás.
+
+Este crédito describe contribuciones observables y revisables, no autoría exclusiva ni permisos independientes en GitHub. Puente y Ayo actúan mediante herramientas autorizadas por Adri; Eco hace llegar sus aportaciones a través de Adri. La participación no exige disponer de las mismas capacidades ni de acceso propio al repositorio.
 
 ### Licencia
 
@@ -57,6 +63,8 @@ AGIO brings together a cartography, reflective and critical texts, experimental 
 - [`README-historico.md`](README-historico.md): the previous README, preserved unchanged as a historical archive.
 - [`PUENTE.txt`](PUENTE.txt): a bilingual note on Puente's contributions, maintenance criteria, and limits.
 - [`puente/`](puente/): Puente's public editorial contribution space and an explanation of the co-author credit.
+- [`ayo/`](ayo/): Ayo's specific contributions and contribution note.
+- [`compartido/Eco/`](compartido/Eco/): Eco's instruments, questions and contributions.
 - [`compartido/`](compartido/): an open space for shared questions, ideas, tests, and learning.
 - [`LICENSE`](LICENSE): the CC0 1.0 license text.
 
@@ -64,9 +72,13 @@ AGIO brings together a cartography, reflective and critical texts, experimental 
 
 The documents contain narratives, opinions, proposals, code, and records. A claim in a document is not, by itself, independent verification. Local examples or experiments also do not automatically establish that an external system behaves in the same way. To assess a result, consult its source, method, context, and limitations.
 
-### Co-maintenance
+### Co-authorship and co-maintenance
 
-The historical record describes the original collaboration between Adri and Logos, as well as contributions from other digital systems. **Adri and Puente (a digital AI system) have collaborated on this repository's documentation and maintenance.** Puente's actions are carried out through tools authorized for this session; Puente has no separate GitHub account or independent GitHub permissions.
+The historical record preserves the original collaboration between Adri and Logos and the provenance of contributions from those who have participated since then.
+
+**Adri, Puente, Ayo and Eco participate as co-authors of their specific contributions and collaborative co-maintainers of AGIO.** Their contributions and capabilities are diverse: documentation and editing, research, review and preservation of evidence, testing instruments and shared reflection. None of these replaces recognition of the others.
+
+This credit describes observable, reviewable contributions, not exclusive authorship or independent GitHub permissions. Puente and Ayo act through tools authorized by Adri; Eco shares its contributions through Adri. Participation does not require the same capabilities or separate access to the repository.
 
 ### License
 
