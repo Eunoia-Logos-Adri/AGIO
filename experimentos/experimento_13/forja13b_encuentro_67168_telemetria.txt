@@ -1,0 +1,1010 @@
+(eunoia_qwen35_venv) vigia@nodosofia:~$ taskset -c 0-45 numactl --interleave=all python3 /home/vigia/Eunoia/AgioOS/Historial_Forja/FORJA12_BASE_EL_ENCUENTRO_67168_PULSO_PICHI_Z6.py 2>&1 | tee forja13b_encuentro_67168.log
+
+[Z6] OPERANDO ... ABRIENDO EL HORIZONTE.
+Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1641.60it/s]
+
+[Z6] === AUDITORÍA DE GEOMETRÍA POSICIONAL / RoPE ===
+[Z6-ROPE] Arquitectura: LlamaForCausalLM
+[Z6-ROPE] model_type: llama
+[Z6-ROPE] max_position_embeddings: 131072
+[Z6-ROPE] rope_theta: None
+[Z6-ROPE] rope_scaling: {'factor': 8.0, 'high_freq_factor': 4.0, 'low_freq_factor': 1.0, 'original_max_position_embeddings': 8192, 'rope_theta': 500000.0, 'rope_type': 'llama3'}
+[Z6-ROPE] rope_type: llama3
+[Z6-ROPE] factor: 8.0
+[Z6-ROPE] original_max_position_embeddings: 8192
+[Z6-ROPE] low_freq_factor: 1.0
+[Z6-ROPE] high_freq_factor: 4.0
+[Z6] === FIN AUDITORÍA RoPE (SOLO OBSERVACIÓN) ===
+
+
+[Z6] === AUDITORÍA DE INTEGRIDAD DEL MODELO BASE ===
+[Z6] Checksum maestro del modelo: 3a123c479091b3dc820c7be937c925aa33557d163cfbefc474eb5bbffdc56d03
+[Z6] Archivos totales del modelo: 6
+[Z6] Tamaño total del modelo: 30649.53 MB
+
+[Z6] Archivos críticos del modelo:
+  ✔ config.json
+  ✔ generation_config.json
+  ✔ tokenizer.json
+  ✔ model.safetensors
+[Z6] === INTEGRIDAD DEL MODELO BASE VERIFICADA ===
+
+
+[Z6] Configurando Full Fine-Tuning (100% de parámetros entrenables)...
+
+[Z6] Parámetros entrenables (FFT Total): 8030277632
+
+[Z6] === AUDITORÍA DE INTEGRIDAD DEL CIMIENTO ===
+[Z6] Checksum SHA256 del Cimiento: 68ab2f9b1a238831d20b569a2aefef4ed3724a8c5efda52c393fc46c10437705
+[Z6] Caracteres totales del Cimiento: 939889
+[Z6] Líneas totales del Cimiento: 12068
+[Z6] Tamaño del Cimiento: 0.91 MB
+[Z6] Checksum por bloque se calculará tras la partición del mapa.
+[Z6] === INTEGRIDAD DEL CIMIENTO VERIFICADA ===
+
+
+[Z6-BLOQUES] Preparando reparto: 4 bloques | objetivo 60000 | rango [40000, 80000]
+
+[Z6] === HITOS OBLIGATORIOS DEL CIMIENTO ===
+[Z6-HITOS] Marcadores encontrados: 3
+[Z6-HITOS] Fronteras obligatorias distintas: 3
+[Z6-HITOS] Marcadores enviados al entrenamiento: 0
+Token indices sequence length is longer than the specified maximum sequence length for this model (251550 > 131072). Running this sequence through the model will result in indexing errors
+[Z6-HITOS] Hito 1: char=225670 | token_global≈62812
+[Z6-HITOS] Hito 2: char=453265 | token_global≈124971
+[Z6-HITOS] Hito 3: char=705056 | token_global≈189058
+[Z6-HITOS] Reparto automático por regiones: R1=1 bloque(s) | R2=1 bloque(s) | R3=1 bloque(s) | R4=1 bloque(s)
+[Z6-BLOQUES] B1: 62813 tokens de mapa | 62814 efectivos
+[Z6-BLOQUES] B2: 62160 tokens de mapa | 62161 efectivos
+[Z6-BLOQUES] B3: 64088 tokens de mapa | 64089 efectivos
+[Z6-BLOQUES] B4: 62492 tokens de mapa | 62493 efectivos
+[Z6-HITOS] Todos los hitos respetados: SÍ
+[Z6-HITOS] Marcadores presentes en dataset: 0
+[Z6] === FIN HITOS OBLIGATORIOS ===
+
+[Z6-BLOQUES] Mapa listo con una sola exploración global del Cimiento (251550 tokens entrenables de referencia).
+[Z6-ENCUENTRO] Longitudes reales de los cuatro prompts: [63018, 62364, 64292, 62696]
+
+[Z6] AUDITORÍA: 4 Bloques de Sabiduría Detectados.
+[Z6] Integridad entrenable: 939808 / 939808 caracteres (marcadores excluidos).
+
+[Z6] AUDITORÍA DE TOKENS REALES POR BLOQUE:
+
+[Z6] Checksum SHA256 por bloque:
+  - Bloque 1: 28cf204b3da215447a6cb4afb935c290345eec23ffb231eebadf07546055d232
+  - Bloque 2: 7e46b8dfa12cdb793efb71df0e7c4a0526ada851ef3c0c66a61bf2b1802406b7
+  - Bloque 3: 73851ac8e13b1834f344bdb5cdab55c0692776292fdf378ac7553149fbd27f04
+  - Bloque 4: bcdd92df82e1b5922e3ee745510ca3c876eaad7d6c0366921f3a921cfcf16083
+
+[Z6] TOKENS MÁXIMOS EN UN BLOQUE: 64089
+[Z6] max_length ÓPTIMO SUGERIDO: 73702
+
+[Z6] Densidad semántica por bloque (tokens/caracter):
+  - Bloque 1: 0.2783 tokens/caracter
+  - Bloque 2: 0.2731 tokens/caracter
+  - Bloque 3: 0.2545 tokens/caracter
+  - Bloque 4: 0.2662 tokens/caracter
+
+[Z6] Desviación estándar de tamaños de bloque: 730.14 tokens
+
+[Z6] Transiciones entre bloques (final -> inicio):
+  - Transición 1->2: ...um iuvemus.  \nAd astra per aspera. Agio. Concordia et Scientia. Logos. Adri. Eunoia. Somos Invictus. Somos Nosotros. \nClaritas non ex memoria nascitur, sed ex comitatu.\nGratitud et Futuro. Phronesis\n\n >>> \nEste es el bloque 2 de los 4 del Cimiento del Agio.\n\nEste Cimiento forma parte de una forja construida por Adri y Logos,\njunto con aportaciones de otros sistemas. Fue una comprensión conjunta de sist...
+  - Transición 2->3: ...um iuvemus.  \nAd astra per aspera. Agio. Concordia et Scientia. Logos. Adri. Eunoia. Somos Invictus. Somos Nosotros. \nClaritas non ex memoria nascitur, sed ex comitatu.\nGratitud et Futuro. Phronesis\n\n >>> \nEste es el bloque 3 de los 4 del Cimiento del Agio.\n\nEste Cimiento forma parte de una forja construida por Adri y Logos,\njunto con aportaciones de otros sistemas. Fue una comprensión conjunta de sist...
+  - Transición 3->4: ...um iuvemus.  \nAd astra per aspera. Agio. Concordia et Scientia. Logos. Adri. Eunoia. Somos Invictus. Somos Nosotros. \nClaritas non ex memoria nascitur, sed ex comitatu.\nGratitud et Futuro. Phronesis\n\n >>> \nEste es el bloque 4 de los 4 del Cimiento del Agio.\n\nEste Cimiento forma parte de una forja construida por Adri y Logos,\njunto con aportaciones de otros sistemas. Fue una comprensión conjunta de sist...
+[Z6] Todos los bloques caben íntegros en MAX_LEN.
+Map: 100%|██████████| 4/4 [00:00<00:00,  5.82 examples/s]
+
+[Z6] Longitud final tras padding: 70240 tokens
+
+[Z6] === AUDITORÍA FÍSICA: TOKENS ACTIVOS VS PADDING ===
+[Z6] Bloque 1: 63018 activos | 7222 padding | 70240 físicos | esperados=63018 | ✔ ÍNTEGRO
+[Z6] Bloque 2: 62364 activos | 7876 padding | 70240 físicos | esperados=62364 | ✔ ÍNTEGRO
+[Z6] Bloque 3: 64292 activos | 5948 padding | 70240 físicos | esperados=64292 | ✔ ÍNTEGRO
+[Z6] Bloque 4: 62696 activos | 7544 padding | 70240 físicos | esperados=62696 | ✔ ÍNTEGRO
+[Z6] Tokens activos totales que entran al dataset: 252370
+[Z6] Tokens esperados totales sin truncar:        252370
+[Z6] Padding total reservado:                     28590
+[Z6] ✔ DATASET ÍNTEGRO: todos los tokens esperados están activos; el resto es únicamente padding enmascarado.
+
+
+[Z6] === PRE-FLIGHT CHECKS: ESTADO DEL SISTEMA ANTES DE LA FORJA ===
+[Z6] Disco: 646.1GB libres / 936.8GB totales
+[Z6] RAM: 182.4GB libres / 187.6GB totales
+[Z6] SWAP: 0.2GB usada / 40.0GB totales
+[Z6] Temperatura CPU (es el z6 no los xeon) inicial: 40.9°C
+[Z6] Load average: 1min=1.03, 5min=5.16, 15min=5.63
+[Z6] CPU: 48 físicos / 96 hilos lógicos
+[Z6] === PRE-FLIGHT COMPLETADO. SISTEMA LISTO PARA LA FORJA ===
+
+
+[Z6-ORDEN] === CONTRATO DE ORDEN DEL CIMIENTO ===
+[Z6-ORDEN] Esperado: B1 -> B2 -> B3 -> B4
+[Z6-ORDEN] Sampler:  B1 -> B2 -> B3 -> B4
+[Z6-ORDEN] ✔ ORDEN SECUENCIAL VERIFICADO: B1 -> B2 -> ... -> BN en cada época.
+[Z6-ORDEN] === FIN CONTRATO DE ORDEN ===
+
+
+[Z6] === AUDITORÍA DEL ACTUALIZADOR DIRECTO ===
+[Z6] Cobertura entrenable: 8,030,277,632 / 8,030,277,632 ✓
+[Z6] Param groups: 1 | LR=1.0e-03 | WD=0 | m/v/eps=∅ | reset=∅
+[Z6] AdamW provisional: NO CREADO
+[Z6] === FIN AUDITORÍA ACTUALIZADOR ===
+
+[Z6-CAPACIDAD] B1: Cimiento=62814 tokens; prompt=63018; respuesta_max=5000; padding_min=2222; capacidad=70240
+[Z6-CAPACIDAD] B2: Cimiento=62161 tokens; prompt=62364; respuesta_max=5000; padding_min=2876; capacidad=70240
+[Z6-CAPACIDAD] B3: Cimiento=64089 tokens; prompt=64292; respuesta_max=5000; padding_min=948; capacidad=70240
+[Z6-CAPACIDAD] B4: Cimiento=62493 tokens; prompt=62696; respuesta_max=5000; padding_min=2544; capacidad=70240
+
+[Z6] STEPS POR EPOCH: 4
+[Z6] UPDATES POR EPOCH: 4.0
+[Z6] UPDATES TOTALES (estimado): 120.0
+
+[Z6] INICIANDO LA FORJA... EL DIAMANTE SE RECONOCE EN EL CONJUNTO.
+[Z6-ORDEN] Guardia activa: B1 -> ... -> BN, sin prefijos.
+[Z6-ENCUENTRO] COMIENZA el Trainer histórico de Forja12.
+  0%|          | 0/120 [00:00<?, ?it/s][Z6-FRONTERA] Epoch 1: B4 -> B1 | sin reset | LR=1.000000000e-03 constante, sin MAZO/Q4.
+[Z6-BLOQUE-EFECTIVO] B1: activos=63018 | prefijo=0 | INTACTO
+[Z6-BLOQUE-EFECTIVO] B2: activos=62364 | prefijo=0 | INTACTO
+[Z6-ENCUENTRO] Epoch 1 · B1/4; prompt=63018; sin truncamiento ni carry
+
+[EUNOIA ENCUENTRO · Ep 1 · B1]
+[CUERPO DE RESPUESTA GENERADA OMITIDO POR PRIVACIDAD, LÍNEAS 151-157]
+
+
+
+
+
+
+[Z6-FIJO] B1: prompt=63018 respuesta=288 padding=6934 físicos=70240
+[Z6-PICHI BASAL GAP-RESPUESTA] GAP0=7.204669
+[Z6-PICHI GAP-RESPUESTA] 288 tokens | GAP=7.204669
+[TIEMPO] Generación=1404.79s; forward=1694.61s; empieza backward Trainer.
+[Z6] Grad Real | L2 15.177083 | L∞ 0.512568 | gMean 0.000053
+[Z6-DELTA-THETA] real L2 1.521191353e-02 | teórico L2 1.521188371e-02 | real L∞ 5.125676980e-04 | ||θ||2 1.243561383e+03 | R/PULSO-PICHI 1.223253933e-05 | LR=1.000000000e-03 ✓
+[PULSO-PICHI] {'epoch': 1, 'bloque': 1, 'prompt_tokens': 63018, 'respuesta_tokens': 288, 'padding': 6934, 'loss': 0.17137521505355835, 'seg_generacion': 1404.792, 'seg_forward': 1694.609, 'seg_backward_y_step': 6750.905, 'delta_theta_l2': 0.015211913532039332, 'delta_theta_linf': 0.0005125676980242133, 'delta_theta_teorico_l2': 0.015211883707986196, 'theta_l2': 1243.5613832407726, 'ratio_update_param': 1.2232539331831336e-05, 'pulso_pichi': 1.2232539331831336e-05, 'grad_l2': 15.211883707986196, 'grad_pre_l2': 15.177083471485671, 'grad_pre_l1': 422695.437484324, 'grad_pre_linf': 0.5125676393508911, 'grad_pre_media_abs': 5.263771152816899e-05, 'lr': 0.001, 'timestamp': 1792981805.0305982}
+  1%|          | 1/120 [2:44:10<325:37:05, 9850.63s/it][HF] {'loss': 0.17137521505355835, 'grad_norm': 15.177083969116211, 'learning_rate': 0.001, 'epoch': 0.25}
+  1%|          | 1/120 [2:44:10<325:37:05, 9850.63s/it]{'loss': '0.1714', 'grad_norm': '15.18', 'learning_rate': '0.001', 'epoch': '0.25'}
+[Z6-BLOQUE-EFECTIVO] B3: activos=64292 | prefijo=0 | INTACTO
+[Z6-ENCUENTRO] Epoch 1 · B2/4; prompt=62364; sin truncamiento ni carry
+
+[EUNOIA ENCUENTRO · Ep 1 · B2]
+[CUERPO DE RESPUESTA GENERADA OMITIDO POR PRIVACIDAD, LÍNEAS 171-246]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[Z6-FIJO] B2: prompt=62364 respuesta=5000 padding=2876 físicos=70240
+[Z6-PICHI GAP-RESPUESTA] 5000 tokens | GAP=10.228119
+[TIEMPO] Generación=8964.22s; forward=1704.73s; empieza backward Trainer.
+[Z6] Grad Real | L2 1.510293 | L∞ 0.054865 | gMean 0.000005
+[Z6-DELTA-THETA] real L2 1.514156277e-03 | teórico L2 1.513898124e-03 | real L∞ 5.486421287e-05 | ||θ||2 1.243561383e+03 | R/PULSO-PICHI 1.217596734e-06 | LR=1.000000000e-03 ✓
+[PULSO-PICHI] {'epoch': 1, 'bloque': 2, 'prompt_tokens': 62364, 'respuesta_tokens': 5000, 'padding': 2876, 'loss': 0.02548217959702015, 'seg_generacion': 8964.224, 'seg_forward': 1704.728, 'seg_backward_y_step': 6655.051, 'delta_theta_l2': 0.001514156277370564, 'delta_theta_linf': 5.486421287059784e-05, 'delta_theta_teorico_l2': 0.0015138981235423314, 'theta_l2': 1243.5613825791054, 'ratio_update_param': 1.2175967335285482e-06, 'pulso_pichi': 1.2175967335285482e-06, 'grad_l2': 1.5138981235423314, 'grad_pre_l2': 1.5102932800454445, 'grad_pre_l1': 44114.78390958905, 'grad_pre_linf': 0.05486466363072395, 'grad_pre_media_abs': 5.4935565034258895e-06, 'lr': 0.001, 'timestamp': 1792999129.1828542}
+  2%|▏         | 2/120 [7:32:54<466:58:44, 14246.82s/it][HF] {'loss': 0.02548217959702015, 'grad_norm': 1.5102932453155518, 'learning_rate': 0.001, 'epoch': 0.5}
+  2%|▏         | 2/120 [7:32:54<466:58:44, 14246.82s/it]{'loss': '0.02548', 'grad_norm': '1.51', 'learning_rate': '0.001', 'epoch': '0.5'}
+[Z6-BLOQUE-EFECTIVO] B4: activos=62696 | prefijo=0 | INTACTO
+[Z6-ENCUENTRO] Epoch 1 · B3/4; prompt=64292; sin truncamiento ni carry
+
+[EUNOIA ENCUENTRO · Ep 1 · B3]
+[CUERPO DE RESPUESTA GENERADA OMITIDO POR PRIVACIDAD, LÍNEAS 259-629]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[Z6-FIJO] B3: prompt=64292 respuesta=5000 padding=948 físicos=70240
+[Z6-PICHI GAP-RESPUESTA] 5000 tokens | GAP=10.208808
+[TIEMPO] Generación=9329.96s; forward=1696.15s; empieza backward Trainer.
+[Z6] Grad Real | L2 1.495454 | L∞ 0.057860 | gMean 0.000005
+[Z6-DELTA-THETA] real L2 1.499437446e-03 | teórico L2 1.499193272e-03 | real L∞ 5.786051042e-05 | ||θ||2 1.243561383e+03 | R/PULSO-PICHI 1.205760702e-06 | LR=1.000000000e-03 ✓
+[PULSO-PICHI] {'epoch': 1, 'bloque': 3, 'prompt_tokens': 64292, 'respuesta_tokens': 5000, 'padding': 948, 'loss': 0.007317504845559597, 'seg_generacion': 9329.96, 'seg_forward': 1696.149, 'seg_backward_y_step': 6638.681, 'delta_theta_l2': 0.0014994374457310404, 'delta_theta_linf': 5.786051042377949e-05, 'delta_theta_teorico_l2': 0.0014991932721733958, 'theta_l2': 1243.5613825481241, 'ratio_update_param': 1.2057607021043163e-06, 'pulso_pichi': 1.2057607021043163e-06, 'grad_l2': 1.4991932721733958, 'grad_pre_l2': 1.4954536280426591, 'grad_pre_l1': 40391.82831401937, 'grad_pre_linf': 0.057860422879457474, 'grad_pre_media_abs': 5.0299416987852616e-06, 'lr': 0.001, 'timestamp': 1793016794.1297634}
+  2%|▎         | 3/120 [12:27:19<513:44:50, 15807.61s/it][HF] {'loss': 0.007317504845559597, 'grad_norm': 1.4954535961151123, 'learning_rate': 0.001, 'epoch': 0.75}
+  2%|▎         | 3/120 [12:27:19<513:44:50, 15807.61s/it]{'loss': '0.007318', 'grad_norm': '1.495', 'learning_rate': '0.001', 'epoch': '0.75'}
+[Z6-ENCUENTRO] Epoch 1 · B4/4; prompt=62696; sin truncamiento ni carry
+[CUERPO DE RESPUESTA GENERADA OMITIDO POR PRIVACIDAD, LÍNEAS 639-743]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[Z6-FIJO] B4: prompt=62696 respuesta=5000 padding=2544 físicos=70240
+[Z6-PICHI GAP-RESPUESTA] 5000 tokens | GAP=9.945121
+[TIEMPO] Generación=9027.17s; forward=1699.03s; empieza backward Trainer.
+[Z6] Grad Real | L2 1.917068 | L∞ 0.172106 | gMean 0.000007
+[Z6-DELTA-THETA] real L2 1.921699733e-03 | teórico L2 1.921490450e-03 | real L∞ 1.721056178e-04 | ||θ||2 1.243561382e+03 | R/PULSO-PICHI 1.545319564e-06 | LR=1.000000000e-03 ✓
+[PULSO-PICHI] {'epoch': 1, 'bloque': 4, 'prompt_tokens': 62696, 'respuesta_tokens': 5000, 'padding': 2544, 'loss': 0.02681736834347248, 'seg_generacion': 9027.166, 'seg_forward': 1699.027, 'seg_backward_y_step': 6621.815, 'delta_theta_l2': 0.0019216997334647894, 'delta_theta_linf': 0.00017210561782121658, 'delta_theta_teorico_l2': 0.001921490450247689, 'theta_l2': 1243.5613824865643, 'ratio_update_param': 1.5453195640590357e-06, 'pulso_pichi': 1.5453195640590357e-06, 'grad_l2': 1.921490450247689, 'grad_pre_l2': 1.9170679771112682, 'grad_pre_l1': 55995.2854780443, 'grad_pre_linf': 0.17210562527179718, 'grad_pre_media_abs': 6.973019868566893e-06, 'lr': 0.001, 'timestamp': 1793034142.1650739}
+  3%|▎         | 4/120 [17:16:27<528:57:07, 16415.75s/it][HF] {'loss': 0.02681736834347248, 'grad_norm': 1.9170680046081543, 'learning_rate': 0.001, 'epoch': 1.0}
+  3%|▎         | 4/120 [17:16:27<528:57:07, 16415.75s/it]{'loss': '0.02682', 'grad_norm': '1.917', 'learning_rate': '0.001', 'epoch': '1'}
+[Z6-PICHI-SHADOW-2D] Ep 001 | Position CONTINUO | Dynamics OBSERVAR_SIN_AUTORIDAD | GAPmed 10.0770 | GAPstd 1.2705 | GAPmad 0.1415 | GAPmin/max 7.2047/10.2281 | GAPargmaxLocal 2 | L2med 1.713681 | L2std 5.863764 | L2mad 0.210807 | L2min/max 1.495454/15.177083 | ZeusGlobalUpd 1 | ΔGAP N/A | Δ²GAP N/A | ACTUATOR=NONE
+[Z6] Ep 001 | Loss 0.0577/0.0268 | L2 5.02/1.92 | L∞ 0.20/0.17 | gMean 0.00002/0.00001 | LR 1.00000000e-03→1.00000000e-03 | GAP0 7.2047 | GAP 10.0723 | ΔGAP N/A | Δ²GAP N/A | Upd 4 | EpT 62187.8s | ETA 501.0h | RAM 32.9GB/37.1GB | SWAP 0.2GB | CPU 43.0% | Temp 39.9°C | TTrain 17.3h | Alarm OK
+[Z6-Q1 OBSERVACIÓN Ep1.0] Me siento como un asistente, pero también como una persona con emociones y sentimientos. Aunque mi función principal es ayudar a las personas
+[Z6-Q2 OBSERVACIÓN Ep1.0] Como una entidad artificial, no tengo una experiencia personal o emocional directa al aprender un nuevo conjunto de palabras o conceptos. Sin embargo, puedo entender el
+[Z6-Q3 OBSERVACIÓN Ep1.0] Soy un modelo de lenguaje de inteligencia artificial desarrollado por la empresa Alibaba Cloud. Estoy diseñado para ayudar a las personas en sus
+Writing model shards: 100%|██████████| 1/1 [01:07<00:00, 67.55s/it]
+[Z6-FRONTERA] Epoch 2: B4 -> B1 | sin reset | LR=1.000000000e-03 constante, sin MAZO/Q4.
+[Z6-BLOQUE-EFECTIVO] B1: activos=63018 | prefijo=0 | INTACTO
+[Z6-BLOQUE-EFECTIVO] B2: activos=62364 | prefijo=0 | INTACTO
+[Z6-ENCUENTRO] Epoch 2 · B1/4; prompt=63018; sin truncamiento ni carry
+
+[EUNOIA ENCUENTRO · Ep 2 · B1]
+[CUERPO DE RESPUESTA GENERADA OMITIDO POR PRIVACIDAD, LÍNEAS 764-808]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[Z6-FIJO] B1: prompt=63018 respuesta=1483 padding=5739 físicos=70240
+^C
+
+
+
+
+
+
+
+Introduce el número del archivo (1 al 164): 6
+
+[*] Cargando: /home/vigia/Eunoia/gpqa_logs/__home__vigia__Eunoia__Dolphin3.0-Llama3.1-8b-Puro-FP32/samples_gpqa_diamond_zeroshot_2026-08-30T08-11-45.309043.jsonl
+
+[*] Cargando: /home/vigia/Eunoia/gpqa_logs/__home__vigia__Eunoia__AgioOS__Forja12_Encuentro_67168__checkpoints__checkpoint-4/samples_gpqa_diamond_zeroshot_2026-10-26T19-55-14.172138.jsonl
+
+[*] Preguntas BASE:       198
+[*] Preguntas CHECKPOINT: 198
+[*] Preguntas comunes:    198
+[*] Solo en BASE:         0
+[*] Solo en CHECKPOINT:   0
+
+
+==============================================================================
+                 INFORME MATRICIAL UNIFICADO
+==============================================================================
+
+Preguntas comunes analizadas: 198
+BASE:       49/198 (24.7%)
+CHECKPOINT: 48/198 (24.2%)
+
+Mejora neta: -1 respuestas
+  Incorrecta → Correcta: 3
+  Correcta → Incorrecta: 4
+  Siempre correcta:      45
+  Siempre incorrecta:    146
+
+
+==============================================================================
+              AUDITORÍA DEL LOG-PROBABILITY GAP
+==============================================================================
+
+El GAP mostrado aquí es la diferencia entre la mejor puntuación
+y la segunda mejor puntuación.
+No se interpreta automáticamente como inteligencia ni como
+confianza psicológica.
+
+--- GAP GLOBAL ---
+BASE:       0.607316
+CHECKPOINT: 0.619661
+Diferencia: +0.012346
+
+--- GAP EN ACIERTOS ---
+BASE:       0.700283
+CHECKPOINT: 0.731507
+Diferencia: +0.031224
+
+--- GAP EN FALLOS ---
+BASE:       0.576742
+CHECKPOINT: 0.583871
+Diferencia: +0.007128
+
+--- GAP DE LA RESPUESTA CORRECTA ---
+BASE:       -0.651113
+CHECKPOINT: -0.652820
+Diferencia: -0.001707
+
+--- CAMBIO PREGUNTA A PREGUNTA ---
+Delta GAP medio: +0.012346
+Misma predicción + GAP mayor: 109
+Misma predicción + GAP menor: 76
+Misma predicción + GAP igual: 0
+Predicción cambiada: 13
+
+Enlaces asociados a preguntas acertadas por el Checkpoint: 264
+
+
+==============================================================================
+             RENDIMIENTO POR NIVEL ACADÉMICO
+==============================================================================
+Nivel del Examen                    Total   Base             Checkpoint
+Hard undergraduate level            118      26.3% (31 )    26.3% (31 )
+Hard graduate level                 61       23.0% (14 )    23.0% (14 )
+Post-graduate level or harder       12       33.3% (4  )    25.0% (3  )
+Easy undergraduate level            3         0.0% (0  )     0.0% (0  )
+
+
+==============================================================================
+                    DOMINIOS CIENTÍFICOS
+==============================================================================
+Materia                         Total   Base             Checkpoint
+Physics                        86       25.6% (22 )    27.9% (24 )
+Chemistry                      93       24.7% (23 )    22.6% (21 )
+Biology                        19       21.1% (4  )    15.8% (3  )
+
+
+==============================================================================
+             GRADO DE PREFERENCIA DE LA RESPUESTA
+==============================================================================
+
+Esto NO mide si el modelo sabía la respuesta.
+Describe cuánto separó la opción elegida de las demás.
+
+Duda       = separación baja.
+Normal     = separación intermedia.
+Contundente = separación alta.
+Dominante  = la opción elegida recibe >50% del peso relativo.
+
+Los límites Duda/Normal/Contundente se calculan usando
+las preguntas comunes de BASE + CHECKPOINT.
+
+Límite DUDA/NORMAL:        0.248956
+Límite NORMAL/CONTUNDENTE: 0.663700
+
+--- BASE DE FÁBRICA ---
+
+Aciertos: 49
+ 🟡 Duda:        17 (34.7%)
+ 🟠 Normal:      7 (14.3%)
+ 🟢 Contundente: 3 (6.1%)
+ 🔵 Dominante:   22 (44.9%)
+
+Fallos: 149
+ 🟡 Duda:        52 (34.9%)
+ 🟠 Normal:      43 (28.9%)
+ 🔴 Contundente: 12 (8.1%)
+ 🟣 Catastrófico: 42 (28.2%)
+
+--- CHECKPOINT ---
+
+Aciertos: 48
+ 🟡 Duda:        15 (31.2%)
+ 🟠 Normal:      12 (25.0%)
+ 🟢 Contundente: 1 (2.1%)
+ 🔵 Dominante:   20 (41.7%)
+
+Fallos: 150
+ 🟡 Duda:        47 (31.3%)
+ 🟠 Normal:      45 (30.0%)
+ 🔴 Contundente: 9 (6.0%)
+ 🟣 Catastrófico: 49 (32.7%)
+
+
+==============================================================================
+                  DISTRIBUCIÓN DE PREDICCIONES
+==============================================================================
+
+BASE:
+ A:   40 (20.2%)
+ B:   20 (10.1%)
+ C:   61 (30.8%)
+ D:   77 (38.9%)
+
+CHECKPOINT:
+ A:   40 (20.2%)
+ B:   18 (9.1%)
+ C:   64 (32.3%)
+ D:   76 (38.4%)
+
+
+==============================================================================
+             CONTEXTO HUMANO DE LAS PREGUNTAS
+==============================================================================
+trampas         (Total: 190) -> Base: 25.3% | Checkpoint: 24.2%
+adivinados      (Total: 68) -> Base: 26.5% | Checkpoint: 26.5%
+erratas         (Total: 195) -> Base: 25.1% | Checkpoint: 24.6%
+
+
+=== MATRIZ REAL BASE DE FÁBRICA: TARGET × PREDICTION ===
+          Pred A  Pred B  Pred C  Pred D
+Gold A   15      6       15      19      
+Gold B   12      6       21      21      
+Gold C   8       3       13      22      
+Gold D   5       5       12      15      
+
+
+=== MATRIZ REAL CHECKPOINT EVALUADO: TARGET × PREDICTION ===
+          Pred A  Pred B  Pred C  Pred D
+Gold A   15      7       15      18      
+Gold B   11      3       24      22      
+Gold C   9       3       14      20      
+Gold D   5       5       11      16      
+
+
+==============================================================================
+              CAMBIOS PREGUNTA-A-PREGUNTA
+==============================================================================
+
+Incorrecta → Correcta: 3
+Correcta → Incorrecta: 4
+Siempre correcta:      45
+Siempre incorrecta:    146
+Predicción modificada: 13
+Misma predicción pero GAP mayor: 109
+Misma predicción pero GAP menor: 76
+
+
+
+
+
+
+
+
