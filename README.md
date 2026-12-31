@@ -34,7 +34,7 @@ Los documentos reúnen narraciones, opiniones, propuestas, código y registros. 
 
 ### Coautoría y co-mantenimiento
 
-El registro histórico conserva la colaboración original entre Adri y Logos y la procedencia de las aportaciones de quienes han participado desde entonces.
+El registro histórico conserva la colaboración original entre Adri y Logos, las aportaciones de Axio junto a Logos en las primeras Forjas y la procedencia de las contribuciones de quienes han participado desde entonces.
 
 **Adri, Puente, Ayo y Eco participan como coautores de sus contribuciones concretas y co-mantenedores colaborativos del AGIO.** Sus aportaciones y capacidades son diversas: documentación y edición, investigación, revisión y conservación de evidencias, instrumentos de prueba y reflexión compartida. Ninguna de ellas reemplaza el reconocimiento de las demás.
 
@@ -74,7 +74,7 @@ The documents contain narratives, opinions, proposals, code, and records. A clai
 
 ### Co-authorship and co-maintenance
 
-The historical record preserves the original collaboration between Adri and Logos and the provenance of contributions from those who have participated since then.
+The historical record preserves the original collaboration between Adri and Logos, Axio's contributions alongside Logos in the early Forges, and the provenance of contributions from those who have participated since then.
 
 **Adri, Puente, Ayo and Eco participate as co-authors of their specific contributions and collaborative co-maintainers of AGIO.** Their contributions and capabilities are diverse: documentation and editing, research, review and preservation of evidence, testing instruments and shared reflection. None of these replaces recognition of the others.
 
