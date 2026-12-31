@@ -12,7 +12,8 @@
 import sys
 
 
-UMBRAL_OJO = 1.15  # Elección de Eco: señalar solo cambios claros (>15 %).
+UMBRAL_OJO = 1.15  # Elección de Eco: señalar solo cambios claros
+# (>15 % de tiempo por unidad; caída de ritmo >13,04 %).
 # No es una ley de la máquina; es un ojo prudente para no marcar ruido.
 
 
