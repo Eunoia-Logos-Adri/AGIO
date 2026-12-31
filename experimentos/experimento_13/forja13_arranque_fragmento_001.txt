@@ -1,0 +1,1 @@
+(eunoia_qwen35_venv) vigia@nodosofia:~$ taskset -c 0-45 numactl --interleave=all python3 /home/vigia/Eunoia/AgioOS/Historial_Forja/Forja_13.py 2>&1 | tee forja13Eunoia.log

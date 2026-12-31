@@ -1,0 +1,318 @@
+{
+  "tipo": "EJEMPLO RETROSPECTIVO: logs de Forja 12. NO es una ejecución de Forja 13 ni una decisión Q4.",
+  "panel_pulso": {
+    "disponible": true,
+    "contrato": "Solo observación. Ninguna cifra ni recomendación de LR candidato.",
+    "definiciones": {
+      "R": "||delta_theta_real||2 / ||theta_previo||2",
+      "S": "R_real/LR_efectivo",
+      "dependencia_condicional": "R_siguiente(LR_que_elija_Q4) ≈ LR_que_elija_Q4 × S_futura; S_futura es desconocida"
+    },
+    "datos": {
+      "epochs_totales": 7,
+      "epoca_actual": 7,
+      "epocas_en_ventana": 3,
+      "actualizaciones_en_ventana": 12,
+      "bloques_observados": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "presente": {
+      "R_por_bloque": [
+        {
+          "bloque": 1,
+          "R": 2.390388612e-06,
+          "S": 0.0018771886892246076
+        },
+        {
+          "bloque": 2,
+          "R": 1.919685965e-06,
+          "S": 0.0015075426490365265
+        },
+        {
+          "bloque": 3,
+          "R": 2.20043881e-06,
+          "S": 0.0017280197975871447
+        },
+        {
+          "bloque": 4,
+          "R": 2.279307218e-06,
+          "S": 0.0017899557031932545
+        }
+      ],
+      "R_maximo": 2.390388612e-06,
+      "R_mediana": 2.239873014e-06,
+      "cociente_R_maximo_mediana": 1.067198272874946,
+      "R_ultimo_entre_primero": 0.9535299852742104,
+      "bloque_R_maximo": 1
+    },
+    "memoria_de_ciclos": {
+      "ultimas_7_epocas": [
+        {
+          "epoch": 1,
+          "R_maximo": 8.662898149e-06,
+          "R_mediana": 4.0616687405e-06,
+          "S_maxima": 0.008662898149,
+          "S_mediana": 0.004061668740499999,
+          "LR_aplicado": 0.001,
+          "R_ultimo_entre_primero": 0.41307444546292793,
+          "bloque_R_maximo": 1
+        },
+        {
+          "epoch": 2,
+          "R_maximo": 2.815639542e-06,
+          "R_mediana": 2.5171588620000003e-06,
+          "S_maxima": 0.002815639542,
+          "S_mediana": 0.0025171588620000003,
+          "LR_aplicado": 0.001,
+          "R_ultimo_entre_primero": 0.8979258993515016,
+          "bloque_R_maximo": 1
+        },
+        {
+          "epoch": 3,
+          "R_maximo": 2.348342709e-06,
+          "R_mediana": 2.1547559e-06,
+          "S_maxima": 0.002348342709,
+          "S_mediana": 0.0021547559000000003,
+          "LR_aplicado": 0.001,
+          "R_ultimo_entre_primero": 0.9320787381719421,
+          "bloque_R_maximo": 1
+        },
+        {
+          "epoch": 4,
+          "R_maximo": 2.26287475e-06,
+          "R_mediana": 2.0770435285e-06,
+          "S_maxima": 0.0021551188095238097,
+          "S_mediana": 0.001978136693809524,
+          "LR_aplicado": 0.00105,
+          "R_ultimo_entre_primero": 0.9346792530165444,
+          "bloque_R_maximo": 1
+        },
+        {
+          "epoch": 5,
+          "R_maximo": 2.257425236e-06,
+          "R_mediana": 2.071753269e-06,
+          "S_maxima": 0.00204755123446712,
+          "S_mediana": 0.00187914128707483,
+          "LR_aplicado": 0.0011025,
+          "R_ultimo_entre_primero": 0.9351628928099748,
+          "bloque_R_maximo": 1
+        },
+        {
+          "epoch": 6,
+          "R_maximo": 2.371259993e-06,
+          "R_mediana": 2.192226013e-06,
+          "S_maxima": 0.001955275195217481,
+          "S_mediana": 0.0018076487429395998,
+          "LR_aplicado": 0.00121275,
+          "R_ultimo_entre_primero": 0.9434383507519498,
+          "bloque_R_maximo": 1
+        },
+        {
+          "epoch": 7,
+          "R_maximo": 2.390388612e-06,
+          "R_mediana": 2.239873014e-06,
+          "S_maxima": 0.0018771886892246076,
+          "S_mediana": 0.0017589877503901997,
+          "LR_aplicado": 0.0012733875,
+          "R_ultimo_entre_primero": 0.9535299852742104,
+          "bloque_R_maximo": 1
+        }
+      ],
+      "S_todas_las_epocas": {
+        "n": 7,
+        "min": 0.0018771886892246076,
+        "mediana": 0.0021551188095238097,
+        "max": 0.008662898149,
+        "media": 0.00312314490406186,
+        "mad_absoluta": 0.0001998436143063288,
+        "q25_empirico": 0.0020014132148423007,
+        "q75_empirico": 0.0025819911254999998
+      }
+    },
+    "dinamica_independiente_por_bloque": [
+      {
+        "bloque": 1,
+        "epocas_observadas": 7,
+        "R_real_ultimo": 2.390388612e-06,
+        "S_ultima": 0.0018771886892246076,
+        "S_mediana_toda_historia": 0.0021551188095238097,
+        "S_ventana": {
+          "n": 3,
+          "min": 0.0018771886892246076,
+          "mediana": 0.001955275195217481,
+          "max": 0.00204755123446712,
+          "media": 0.001960005039636403,
+          "mad_absoluta": 7.808650599287325e-05,
+          "q25_empirico": 0.0019162319422210443,
+          "q75_empirico": 0.0020014132148423007
+        },
+        "S_cambio_relativo_ultima_vs_anterior": -0.03993632516991441,
+        "velocidad_log_S_por_epoca": -0.04075566877185022,
+        "cambio_de_velocidad_log_S": 0.0053579422509155705,
+        "S_proyeccion_central_condicional": 0.001955275195217481,
+        "S_extremos_observados_ventana": [
+          0.0018771886892246076,
+          0.00204755123446712
+        ]
+      },
+      {
+        "bloque": 2,
+        "epocas_observadas": 7,
+        "R_real_ultimo": 1.919685965e-06,
+        "S_ultima": 0.0015075426490365265,
+        "S_mediana_toda_historia": 0.0016761674647619049,
+        "S_ventana": {
+          "n": 3,
+          "min": 0.0015075426490365265,
+          "mediana": 0.0015423719200164914,
+          "max": 0.0015948034802721089,
+          "media": 0.0015482393497750421,
+          "mad_absoluta": 3.482927097996492e-05,
+          "q25_empirico": 0.001524957284526509,
+          "q75_empirico": 0.0015685877001443002
+        },
+        "S_cambio_relativo_ultima_vs_anterior": -0.022581629325560182,
+        "velocidad_log_S_por_epoca": -0.02284049887106754,
+        "cambio_de_velocidad_log_S": 0.010588580589109498,
+        "S_proyeccion_central_condicional": 0.0015423719200164914,
+        "S_extremos_observados_ventana": [
+          0.0015075426490365265,
+          0.0015948034802721089
+        ]
+      },
+      {
+        "bloque": 3,
+        "epocas_observadas": 7,
+        "R_real_ultimo": 2.20043881e-06,
+        "S_ultima": 0.0017280197975871447,
+        "S_mediana_toda_historia": 0.0019419285485714286,
+        "S_ventana": {
+          "n": 3,
+          "min": 0.0017280197975871447,
+          "mediana": 0.001770615880437023,
+          "max": 0.001843488638548753,
+          "media": 0.001780708105524307,
+          "mad_absoluta": 4.259608284987843e-05,
+          "q25_empirico": 0.001749317839012084,
+          "q75_empirico": 0.001807052259492888
+        },
+        "S_cambio_relativo_ultima_vs_anterior": -0.02405721270237615,
+        "velocidad_log_S_por_epoca": -0.024351313859345858,
+        "cambio_de_velocidad_log_S": 0.01598102072243357,
+        "S_proyeccion_central_condicional": 0.001770615880437023,
+        "S_extremos_observados_ventana": [
+          0.0017280197975871447,
+          0.001843488638548753
+        ]
+      },
+      {
+        "bloque": 4,
+        "epocas_observadas": 7,
+        "R_real_ultimo": 2.279307218e-06,
+        "S_ultima": 0.0017899557031932545,
+        "S_mediana_toda_historia": 0.002014344839047619,
+        "S_ventana": {
+          "n": 3,
+          "min": 0.0017899557031932545,
+          "mediana": 0.0018446816054421768,
+          "max": 0.001914793935600907,
+          "media": 0.001849810414745446,
+          "mad_absoluta": 5.472590224892232e-05,
+          "q25_empirico": 0.0018173186543177155,
+          "q75_empirico": 0.0018797377705215418
+        },
+        "S_cambio_relativo_ultima_vs_anterior": -0.029666855292246663,
+        "velocidad_log_S_por_epoca": -0.03011581829720189,
+        "cambio_de_velocidad_log_S": 0.007187502090944875,
+        "S_proyeccion_central_condicional": 0.0018446816054421768,
+        "S_extremos_observados_ventana": [
+          0.0017899557031932545,
+          0.001914793935600907
+        ]
+      }
+    ],
+    "observacion_FP32_y_pre_step": {
+      "delta_real_div_delta_teorica": {
+        "n": 12,
+        "min": 1.000047539513358,
+        "mediana": 1.0000583097596458,
+        "max": 1.000087728915277,
+        "media": 1.000061760488587,
+        "mad_absoluta": 6.768239098398077e-06,
+        "q25_empirico": 1.0000530998497739,
+        "q75_empirico": 1.0000683915322155
+      },
+      "R_real_div_cota_teorica_pre": {
+        "n": 0
+      },
+      "nota": "R real puede diferir del teórico por redondeo FP32; la cota solo aplica al desplazamiento ideal."
+    },
+    "pronostico_de_S_sin_anclajes": {
+      "S_central_ventana": 0.0018167221708710038,
+      "S_pico_referencia_ventana": 0.00204755123446712,
+      "S_dispersion_observada": {
+        "n": 12,
+        "min": 0.0015075426490365265,
+        "mediana": 0.0018167221708710038,
+        "max": 0.00204755123446712,
+        "media": 0.0017846907274202996,
+        "mad_absoluta": 9.338706900688116e-05,
+        "q25_empirico": 0.0016947157182583858,
+        "q75_empirico": 0.0018865900008186824
+      },
+      "alcance": "Referencia condicional de sensibilidad, no predicción de gradientes futuros."
+    },
+    "validacion_retroactiva_sin_filtracion": {
+      "n_pronosticos_evaluables": 6,
+      "epocas_evaluadas": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "factores_observado_entre_proyectado": [
+        0.32502281494848495,
+        0.2710804939188948,
+        0.24877572983731608,
+        0.7272064495204195,
+        0.8326191861707016,
+        0.8710372165696921
+      ],
+      "frecuencia_empirica_superacion_referencia": 0.0,
+      "error_log_absoluto": {
+        "n": 6,
+        "min": 0.13807057448943943,
+        "mediana": 0.7212023832277619,
+        "max": 1.3912034717607002,
+        "media": 0.7433661983639922,
+        "mad_absoluta": 0.560577645581302,
+        "q25_empirico": 0.21702039239779092,
+        "q75_empirico": 1.259969582324807
+      },
+      "ultimo_contraste": {
+        "epoch": 7,
+        "S_pico_proyectada_solo_con_pasado": 0.0021551188095238097,
+        "S_pico_observada": 0.0018771886892246076,
+        "factor_observado_sobre_proyectado": 0.8710372165696921
+      },
+      "advertencia": "La frecuencia empírica NO es una probabilidad calibrada; serie corta y dependiente."
+    },
+    "relaciones_sin_causalidad": {
+      "n": 0,
+      "pearson_Smax_loss": null,
+      "pearson_Smax_gap": null
+    },
+    "incertidumbre": {
+      "muestras_de_error": 6,
+      "intervalo_predictivo_calibrado": null,
+      "justificacion": "No se ofrece intervalo de cobertura sin validación independiente. Los extremos históricos no son límites futuros.",
+      "limitaciones": "S futura cambia con los pesos, el gradiente, el Cimiento y los LR pasados; R no mide calidad de razonamiento ni GPQA."
+    }
+  }
+}
