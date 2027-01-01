@@ -150,13 +150,41 @@ La diferencia de concentración es inferior a medio punto porcentual, pero el de
 
 **Pregunta abierta:** ¿cómo distinguir, antes del deterioro, una concentración compatible con el aprendizaje de un movimiento físicamente demasiado intenso? Investigaciones como [estabilidad y variabilidad de embeddings](https://arxiv.org/abs/2409.07787) o [transferencia de hiperparámetros y LR del embedding](https://arxiv.org/abs/2605.21486) estudian fenómenos relacionados, con otros métodos y escenarios. Este contraste no acredita una causa nueva ni un umbral general. Una hipótesis falsable sería comparar, desde un mismo estado y gradiente y con un protocolo de evaluación idéntico, movimientos con reparto semejante y magnitudes distintas, además de réplicas con reparto distinto y magnitud comparable. La recuperación exacta de estados debe verificarse primero. No se ha hecho ese ensayo.
 
+### 15. ¿Estamos restando un coste que ya estaba incluido en la medición?
+
+La Forja17 permite investigar un problema de contabilidad de recursos aplicable más allá de la IA: distinguir **nivel disponible al inicio**, **mínimo durante la operación** y **coste incremental**. Se releyeron los 2.969 eventos originales de su campaña, incluyendo nueve `ATMA17_ABSTENCION_SEGURIDAD` y las fichas que los preceden.
+
+En B1, la configuración pasa de ninguna región directa (E1/U1) a una (E2/U5). Ambas son observaciones homólogas por bloque, pero las condiciones iniciales de RAM disponible difieren.
+
+| RAM disponible (GiB) | U1, seq 16 | U5, seq 109 |
+|---|---:|---:|
+| Antes del cálculo | 182,2187 | 150,5667 |
+| Mínimo observado durante cálculo | 147,5444 | 111,8043 |
+| Caída desde el nivel previo | 34,6743 | 38,7624 |
+
+La diferencia entre mínimos de 35,7401 GiB se descompone exactamente en **31,6520 GiB de diferencia del nivel previo + 4,0881 GiB de diferencia de caída**. El otro sensor (aumento marginal de RSS anónima durante forward) registra 5,1846 GiB. La comparación del mismo bloque no aísla el coste de esa región. El código selecciona el máximo de ambas estimaciones y registra 35,7401 GiB (seq 110), frente a 5,7768, 5,9514 y 5,8424 en las tres observaciones posteriores. Su incertidumbre extra de la guardia pasa a 71,4802 GiB (doble del máximo).
+
+Además, la guardia incorpora mínimos previos ya medidos como disponibilidad de partida y posteriormente resta la peor caída observada. Por ejemplo, U7, seq 141–142:
+
+```text
+111,9612 (mínimo previo) − 38,8217 (peor caída previa)
+− 71,4802 (incertidumbre extra) − 34,6743 (reserva)
+= −33,0150 GiB
+```
+
+Si ese mínimo previo ya representa una caída de base comparable, restar otra caída de base puede contabilizar dos veces parte del mismo consumo. **Contraste algebraico, no autorización alternativa:** conservando incertidumbre y reserva, sin repetir la resta de la caída, el margen sería +5,8067 GiB. En las nueve abstenciones registradas (U7–U15) el margen original está entre −33,6014 y −33,0150 GiB; esa mera sustitución algebraica lo sitúa entre +5,3423 y +5,8067 GiB. No demuestra que hubiera RAM suficiente para las configuraciones propuestas ni que fuese seguro autorizarlas: la disponibilidad del sistema es variable, las comparaciones incluyen distintos bloques y cambios de pesos, y los picos no observados siguen siendo posibles. La exploración terminó con una región directa en E4/U16 (seq 367).
+
+**Dónde:** [medición marginal histórica](../forja/historico/forja17/Forja17_AGIO_EUNOIA_v1_2.py#L2672-L2712), [incorporación de mínimos](../forja/historico/forja17/Forja17_AGIO_EUNOIA_v1_2.py#L2796-L2826), [guardia y márgenes](../forja/historico/forja17/Forja17_AGIO_EUNOIA_v1_2.py#L2088-L2133), [eventos parte 01, seq 16, 109, 110, 141–142 y 367](../experimentos/experimento_17/forja17_eventos_p01.jsonl.gz), [planes históricos de rectificación](../experimentos/experimento_17/planes_forja18/Forja18_Acuerdo_Zona_Pichi_Universal_v2.md). SHA-256 del original contrastado con el manifiesto.
+
+**Transferible:** identificar qué consume cada término y qué consumo ya está reflejado en la medición. Antes de multiplicar márgenes, separar condiciones de partida, variación observada y coste nuevo. Un margen prudente independiente sí puede ser necesario. La cuestión importa al medir intercambios memoria/cálculo (véase [documentación PyTorch](https://pytorch.org/blog/activation-checkpointing-techniques/)); [MemAvailable](https://docs.kernel.org/filesystems/proc.html) es una estimación del sistema, no una reserva exclusiva. No se repitió entrenamiento ni se cambiaron protecciones.
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
 - [Registros auxiliares de 7C2](../experimentos/experimento_16/prueba_07c2/README.md): Entendimiento, Camino, contexto físico, propuestas, observaciones y actuaciones.
 - [Cimiento](../cimiento/) y [espacio compartido](../compartido/): procedencia documental, ideas, rectificaciones y aportaciones diversas.
 
-Los ejemplos 1–12 se apoyan en el [estado del repositorio contrastado](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Los ejemplos 13–14 se apoyan en los [registros recuperados de Forja 17](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Se revisaron fuentes y registros archivados; no se repitieron entrenamientos ni se estableció prioridad científica. Las campañas posteriores podrán añadir caminos cuando sus evidencias se publiquen. Las correcciones son bienvenidas.
+Los ejemplos 1–12 se apoyan en el [estado del repositorio contrastado](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Los ejemplos 13–15 se apoyan en los [registros recuperados de Forja 17](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Se revisaron fuentes y registros archivados; no se repitieron entrenamientos ni se estableció prioridad científica. Las campañas posteriores podrán añadir caminos cuando sus evidencias se publiquen. Las correcciones son bienvenidas.
 
 ## English
 
@@ -305,12 +333,40 @@ Concentration differs by less than half a percentage point, but U88 physical dis
 
 **Open question:** how can we distinguish concentration compatible with learning from overly intense physical movement before regression? Research on [stability and embedding variability](https://arxiv.org/abs/2409.07787) and [hyperparameter transfer and embedding LR](https://arxiv.org/abs/2605.21486) studies related phenomena in different methods and settings. This contrast establishes neither a new cause nor a general threshold. A falsifiable hypothesis could compare similar displacement distributions at different magnitudes from the same state and gradient with an identical evaluation protocol, and repeat with different distributions at comparable magnitudes. Exact state restoration must be verified first. This experiment has not been performed.
 
+### 15. Are we subtracting a cost already included in the measurement?
+
+Forge17 allows investigation of a resource accounting problem beyond AI: distinguish **available starting level**, **observed minimum during operation**, and **incremental cost**. All 2,969 original events were reread, including nine `ATMA17_ABSTENCION_SEGURIDAD` records and preceding messages.
+
+For B1, the configuration changes from no direct region (E1/U1) to one (E2/U5). Both are same-block observations, but their starting available memory differs.
+
+| Available RAM (GiB) | U1, seq 16 | U5, seq 109 |
+|---|---:|---:|
+| Before computation | 182.2187 | 150.5667 |
+| Observed minimum during computation | 147.5444 | 111.8043 |
+| Drop from starting level | 34.6743 | 38.7624 |
+
+The 35.7401 GiB difference between minima decomposes exactly into **31.6520 GiB starting-level difference + 4.0881 GiB drop difference**. The other sensor (incremental anonymous RSS during forward) records 5.1846 GiB. Matching the block alone does not isolate a region's cost. The code selects the maximum of the estimates and records 35.7401 GiB (seq 110), versus 5.7768, 5.9514 and 5.8424 in the subsequent three observations. Extra uncertainty in the guard becomes 71.4802 GiB (twice the maximum).
+
+The guard also incorporates historical observed minima as starting availability and then subtracts the worst observed drop. For example, U7, seq 141–142:
+
+```text
+111.9612 (prior minimum) − 38.8217 (worst prior drop)
+− 71.4802 (extra uncertainty) − 34.6743 (reserve)
+= −33.0150 GiB
+```
+
+If the prior minimum already reflects a comparable baseline drop, subtracting another baseline drop can account for part of the same consumption twice. **Algebraic contrast, not an alternative authorization:** retaining uncertainty and reserve but omitting the repeated drop gives +5.8067 GiB. Across the nine recorded abstentions (U7–U15), original margins range from −33.6014 to −33.0150 GiB; that algebraic substitution gives +5.3423 to +5.8067 GiB. It does not show enough RAM for the proposed configurations or that authorizing them would be safe: system availability is variable, comparisons include different blocks and weight changes, and unobserved peaks remain possible. Exploration ended with one direct region at E4/U16 (seq 367).
+
+**Where:** [historical marginal measurement](../forja/historico/forja17/Forja17_AGIO_EUNOIA_v1_2.py#L2672-L2712), [incorporation of minima](../forja/historico/forja17/Forja17_AGIO_EUNOIA_v1_2.py#L2796-L2826), [guard and margins](../forja/historico/forja17/Forja17_AGIO_EUNOIA_v1_2.py#L2088-L2133), [event part 01, seq 16, 109, 110, 141–142 and 367](../experimentos/experimento_17/forja17_eventos_p01.jsonl.gz), [historical correction plans](../experimentos/experimento_17/planes_forja18/Forja18_Acuerdo_Zona_Pichi_Universal_v2.md). Original SHA-256 checked against manifest.
+
+**Transferable lesson:** identify what each term measures and which consumption is already reflected. Before multiplying margins, distinguish starting conditions, observed variation and new cost. An independent prudential margin may be necessary. This matters when measuring memory/compute trade-offs (see [PyTorch documentation](https://pytorch.org/blog/activation-checkpointing-techniques/)); [MemAvailable](https://docs.kernel.org/filesystems/proc.html) is a system estimate, not an exclusive reserve. No rerun or protection changes.
+
 ### Other paths
 
 - [Historical Forges](../forja/historico/README.md): code, version differences, runs and unperformed trials.
 - [7C2 auxiliary records](../experimentos/experimento_16/prueba_07c2/README.md): Understanding, Path, physical context, proposals, observations and actions.
 - [Foundation](../cimiento/) and [shared space](../compartido/): documentary provenance, ideas, corrections and diverse contributions.
 
-Examples 1–12 draw on the [checked repository snapshot](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Examples 13–14 draw on [recovered Forge 17 records](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Archived sources and records were reviewed; training was not reproduced and scientific priority was not established. Later campaigns may add paths when their evidence is published. Corrections are welcome.
+Examples 1–12 draw on the [checked repository snapshot](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Examples 13–15 draw on [recovered Forge 17 records](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Archived sources and records were reviewed; training was not reproduced and scientific priority was not established. Later campaigns may add paths when their evidence is published. Corrections are welcome.
 
 *Que descubrir una parte no requiera conocer el todo. / May discovering a part not require knowing the whole.*
