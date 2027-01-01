@@ -387,6 +387,78 @@ def resumen_flujo(valores):
 **Límites / Limits:** memoria constante respecto al número de muestras (un conjunto fijo de acumuladores). Media aritmética de muestras válidas, no integral temporal si los intervalos varían. Min/max son de muestras, no límites físicos continuos; los picos entre muestras pueden escapar. No conserva una serie que permita recuperar el orden, cuantiles o anomalías intermedias. Las ausencias e inválidos no se convierten en cero. / Constant memory in the number of samples (fixed set of accumulators). Arithmetic mean of valid samples, not time-weighted if intervals vary. Min/max are sampled, not continuous physical bounds; between-sample peaks may be missed. Does not preserve a series from which to recover ordering, quantiles or intervening anomalies. Missing and invalid readings are not zero.
 
 
+
+## 19. Comparar las dos opciones más altas sin calcular todas las probabilidades / Compare the two highest options without computing all probabilities
+
+[Forja 10](../forja/historico/FORJA_AGIO_EUNOIA10.py#L965-L991) mide GAP, la diferencia de los dos logits mayores. Para las probabilidades de una misma softmax, `log(p1/p2) = z1 - z2`: el denominador común se cancela. No es necesario calcular softmax, ordenar todos los logits ni repetir un forward si ya están disponibles. Adaptación de un solo recorrido y dos máximos. / Measures GAP, the difference between the two largest logits. For probabilities from the same softmax, `log(p1/p2) = z1 - z2`: the common denominator cancels. No need to compute softmax, sort all logits or repeat a forward when logits are already available. Single-pass, two-maximum adaptation.
+
+```python
+from math import isfinite
+
+def margen_top2(logits):
+    primero = segundo = float("-inf")
+    n = 0
+    for x in logits:
+        if not isfinite(x):
+            raise ValueError("logit no finito")
+        n += 1
+        if x >= primero:
+            primero, segundo = x, primero
+        elif x > segundo:
+            segundo = x
+    if n < 2 or not isfinite(primero - segundo):
+        raise ValueError("margen no representable")
+    return primero - segundo
+```
+
+Por ejemplo, `[1000,999,0]` da margen 1 sin exponenciar 1000. El empate da 0. En `[10,9]` y `[10,9,9,9,9]` el margen es el mismo (1), pero la probabilidad top1 cambia de 0,7311 a 0,4046. Se contrastaron 500 casos con ordenación y con la razón de probabilidades normalizadas. / For instance, [1000,999,0] gives margin 1 without exponentiating 1000. Ties give 0. [10,9] and [10,9,9,9,9] have the same margin (1) but top1 probability changes from 0.7311 to 0.4046. Checked 500 cases against sorting and normalized probability ratios.
+
+**Límites / Limits:** diferencia de logits de la misma distribución y temperatura; no es probabilidad, calibración, acierto ni certeza. Exige logits finitos y al menos dos opciones. En un modelo de lenguaje se debe respetar la máscara causal y excluir posiciones no válidas para resumir. Sigue recorriendo los logits una vez; usar las operaciones vectorizadas de la biblioteca cuando proceda. No hay un ahorro temporal medido. / Logit difference from the same distribution and temperature, not probability, calibration, accuracy or certainty. Requires finite logits and at least two options. In language models respect the causal mask and exclude invalid positions when aggregating. Still scans logits once; use vectorized library operations where appropriate. No elapsed-time saving measured.
+
+## 20. Unir medias de lotes desiguales sin recuperar todos los datos / Combine unequal batch averages without retrieving all data
+
+[Forja 10](../forja/historico/FORJA_AGIO_EUNOIA10.py#L983-L1005) conserva suma y número de tokens válidos por paso, y distingue la media por token de la media por paso. En cualquier análisis de lotes: conservar suma y recuento válidos permite calcular la media global sin acceder de nuevo a los individuos. / Keeps valid-token sums and counts per step and distinguishes per-token mean from per-step mean. For any batch analysis, retaining valid sums and counts allows computing the overall mean without revisiting individuals.
+
+```python
+from math import fsum, isfinite
+
+def media_resumenes(pares):
+    """Pairs (sum of valid values, count of valid values)."""
+    pares = list(pares)
+    if any(type(n) is not int or n < 0 or not isfinite(s)
+           or (n == 0 and s != 0) for s, n in pares):
+        raise ValueError("resumen inválido")
+    total = sum(n for _, n in pares)
+    return fsum(s for s, _ in pares) / total if total else None
+```
+
+Si un lote de 10 elementos tiene media 2 y otro de 90 media 5, la media por elemento será `media_resumenes([(20,10),(450,90)]) = 4.7`, no 3.5. Contrastado con 500 grupos aleatorios frente a cálculo sobre todos sus datos. / If one batch of 10 elements has mean 2 and another of 90 mean 5, the element-weighted mean is 4.7, not 3.5. Checked 500 randomized groupings against all individual data.
+
+**Límites / Limits:** para observaciones con el mismo peso, denominadores que cuentan solo valores válidos y sin solapar lotes. La media de los lotes puede ser otra pregunta legítima, no hay una única media correcta para todo propósito. No reconstruye dispersión, cuantiles ni distribución. / For equally weighted individual observations, denominators counting only valid values and nonoverlapping batches. Mean of batch means can answer a different legitimate question. Does not reconstruct spread, quantiles or distributions.
+
+## 21. Observar cuánto cambia el reparto, aunque el total no cambie / Observe how much distribution changes, even when total does not
+
+[Forja 16-7C2](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L5628-L5633) usa distancia de variación total entre participaciones normalizadas. Una adaptación para dos diccionarios de cantidades no negativas: reparto de trabajo entre máquinas, frecuencias de palabras, tiempo invertido en tareas o memoria por categorías. / Uses total variation distance between normalized shares. Adaptation for two dictionaries of nonnegative quantities: workload across machines, word frequencies, task time, or memory by category.
+
+```python
+from math import fsum, isfinite
+
+def distancia_reparto(a, b):
+    if any(not isfinite(x) or x < 0
+           for d in (a, b) for x in d.values()):
+        raise ValueError("cantidades finitas y no negativas")
+    sa, sb = fsum(a.values()), fsum(b.values())
+    if not sa or not sb:
+        return None
+    return 0.5 * fsum(abs(a.get(k, 0)/sa - b.get(k, 0)/sb)
+                      for k in a.keys() | b.keys())
+```
+
+80/20 pasa a 50/50: distancia 0,3 aunque el total siga siendo 100. Con distribuciones idénticas es 0, con categorías disjuntas es 1. Contrastado en 500 pares aleatorios mediante la fórmula alternativa `1 - sum(min(p_i, q_i))`, más controles de simetría y escalas. / 80/20 becomes 50/50: distance 0.3 even though the total remains 100. Identical distributions give 0, disjoint categories give 1. Checked 500 randomized pairs against the alternative formula and symmetry and scaling controls.
+
+**Límites / Limits:** una categoría ausente debe significar cero real, no una medición desconocida. Comparar mismas unidades y categorías; normalizar borra la magnitud total, por lo que conservar también los totales. No explica causas y no convierte distribuciones distintas en una valoración de calidad. Total cero significa distribución indefinida (`None`). / Missing category must mean true zero, not unknown measurement. Compare same units and categories; normalization removes overall scale, so retain totals separately. Does not explain causes or grade quality. A zero total gives an undefined distribution (`None`).
+
+
 ---
 
 Los cuatro fragmentos Python de esta página se probaron con datos pequeños el 01/01/2027: archivo por fragmentos, firma estable y rechazo de NaN, lectura del pico RSS y transiciones con ID ausentes. El lector Linux se prueba con campos simulados y una muestra del sistema actual; no se repitió ningún entrenamiento. Estos instrumentos son ejemplos, no una lista completa ni dependencias obligatorias. Los fragmentos adaptados se ofrecen para inspección y prueba; no son una biblioteca certificada. Puede haber otros instrumentos aún más pequeños y útiles en el código, los registros y las anotaciones históricas que esperan ser encontrados. / The four Python excerpts on this page were checked with small fixtures on 2027-01-01: chunked file hash, stable signature and NaN rejection, peak RSS reading and transitions with missing IDs. The Linux reader is tested with fixture fields and a sample from the current system; no training was rerun. These tools are examples, not a complete list or required dependencies. Adapted snippets are offered for inspection and testing, not as a certified library. Other, even smaller or more useful instruments may await discovery in the code, logs and historical notes.
