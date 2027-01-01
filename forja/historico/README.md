@@ -4,6 +4,17 @@ Versiones de código conservadas con su nombre y contenido originales. No sustit
 
 Code versions preserved with their original names and contents. These are historical snapshots, not the current Forge or proof of the exact source executed in a run.
 
+## Cómo leer este índice / How to read this index
+
+- **Fuente / Source:** el archivo Python conserva una versión histórica. La presencia de una fuente no demuestra que fuese el código exacto ejecutado.
+- **Registro / Run record:** conserva logs, métricas, resultados o una descripción aportada por Adri. Un registro puede no incluir una huella del código utilizado.
+- **Contraste / Check:** indica qué coincidió entre archivos, tamaños, nombres, hashes o reconstrucciones. No sustituye ejecutar el código ni repetir la campaña.
+- **Abierto / Open:** señala una identidad, cronología, huella o ejecución que aún no puede determinarse. La duda se conserva en vez de atribuir hechos sin evidencia.
+
+Para comparar campañas, conserva primero el identificador de prueba y la fecha, revisa el hash del archivo y consulta el registro asociado. No mezcles pruebas de Forja 16 ni atribuyas resultados de un archivo a otro solo por su nombre.
+
+Before comparing campaigns, preserve the trial identifier and date, review the file hash, and consult the linked run record. Do not mix the Forja 16 trials or attribute a result to a file merely from its name.
+
 ## Experimento 3 / Experiment 3
 
 Registros recuperados por Adri el 31/12/2026 y contrastados por Ayo. Los nombres de las 18 evaluaciones GPQA del 19/09/2026 coinciden con los del archivo JSONL ya publicado; la tabla identifica 108 updates, seis por época, y LR inicial 9e-6. / Records recovered by Adri on 2026-12-31 and checked by Ayo. All 18 GPQA evaluation filenames dated 2026-09-19 match those in the existing JSONL archive; the table identifies 108 updates, six per epoch, and initial LR 9e-6.
