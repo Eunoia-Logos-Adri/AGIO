@@ -804,6 +804,36 @@ Ejemplo de línea / example line: `{"fecha":"2027-01-01","aprendizaje":"Revisé 
 **Límites / Limits:** un cuaderno con contrato de escritura de una línea terminada en LF por registro; una línea final sin ese terminador se considera incompleta aun si su JSON es legible. No repara el contenido ni declara que se guardó algo que no pudo leer. El límite es por línea, no tamaño exacto de RAM del parser; las notas largas requieren un límite adecuado. / Requires one LF-terminated line per record; a final line without LF counts as incomplete even if parseable. Does not repair content or claim that unread material was saved. Bound is per-line, not exact parser RAM; choose a suitable limit for lengthy notes.
 
 
+
+## 31. Examinar una pequeña muestra de un conjunto enorme y poder repetirla / Inspect a small sample of a huge collection and reproduce it
+
+[Forja16-7C2](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L4226-L4249) reparte el presupuesto de observación entre tensores, escoge posiciones espaciadas y usa SHA-256 del nombre para un desplazamiento estable. En la campaña archivada se observaron 1.819.312 posiciones de 8.030.277.632 parámetros (~0,02266%) en cada recorrido de la muestra. No son observaciones independientes de todos los parámetros ni una muestra aleatoria simple. / Distributes an observation budget among tensors, chooses spaced positions and uses a SHA-256 name-derived stable offset. The archived run observed 1,819,312 of 8,030,277,632 parameter positions (~0.02266%) per sample sweep. These are not independent observations of all parameters or a simple random sample.
+
+Adaptación: con tamaño conocido, dividir los índices en k tramos y escoger una posición pseudoaleatoria por tramo utilizando una clave reproducible. Útil para revisar documentos, fotografías, registros o lotes sin construir una lista de todos los elementos. / Adaptation: for a known collection size, divide indexes into k intervals and pick one pseudorandom position per interval using a reproducible key. Useful to inspect documents, photographs, records or batches without constructing a list of all elements.
+
+```python
+from hashlib import sha256
+from random import Random
+
+def muestra_estratificada(n, k, clave):
+    if (type(n) is not int or type(k) is not int
+            or not 0 <= k <= n or not isinstance(clave, str)):
+        raise ValueError("n y k inválidos o clave no textual")
+    if k == 0:
+        return []
+    semilla = int.from_bytes(sha256(clave.encode("utf-8")).digest(), "big")
+    rng = Random(semilla)
+    return [rng.randrange(i*n//k, (i+1)*n//k)
+            for i in range(k)]
+```
+
+Uso / Usage: `muestra_estratificada(10**9,20,"inspeccion-01")` calcula veinte índices de un conjunto hipotético de mil millones, sin cargar los elementos. Se comprobaron 500 casos (límites, unicidad, un índice por tramo, reproducibilidad), además de selección vacía y completa. / Computes 20 indexes in a hypothetical billion-item collection without loading its items. Checked 500 cases (bounds, uniqueness, one index per interval, reproducibility), plus empty and full selection.
+
+**Por qué variar la posición dentro de cada tramo / Why vary position inside each interval:** en una serie de 1.000 resultados con un defecto cada 10 posiciones, una selección sistemática de 10 índices con salto 100 puede encontrar los 10 defectuosos o ninguno, dependiendo del desplazamiento. Se reprodujeron ambos casos; la adaptación con una clave fija encontró uno en ese ejemplo. No garantiza representatividad. / In 1,000 results with a defect every 10 positions, systematic sampling of 10 indices at stride 100 can find all 10 defective items or none depending on the offset. Both cases reproduced; the adaptation with one fixed key found one in that example. Not a representativeness guarantee.
+
+**Límites / Limits:** escoge posiciones, no lee archivos ni crea certificación de calidad. Mantener el mismo orden, tamaño, clave y versión del generador; guardar los índices si se requiere reproducción exacta. Para estimar una tasa global con tamaños de tramos o poblaciones distintos, ponderar por tamaño de población, no dar igual peso a grupos de tamaños diferentes. Puede omitir fallos raros o sistemáticos; definir cobertura y método apropiados antes de decidir. No sustituye inspecciones regladas ni de seguridad. / Selects positions, does not read files or certify quality. Keep order, size, key and generator version fixed; save indexes if exact replay is needed. When estimating an overall rate over unequal strata or groups, weight by population size rather than treating unequal groups equally. Can miss rare or systematic failures; define appropriate coverage and method before decisions. Not a substitute for regulated or safety inspections.
+
+
 ---
 
 Los cuatro fragmentos Python de esta página se probaron con datos pequeños el 01/01/2027: archivo por fragmentos, firma estable y rechazo de NaN, lectura del pico RSS y transiciones con ID ausentes. El lector Linux se prueba con campos simulados y una muestra del sistema actual; no se repitió ningún entrenamiento. Estos instrumentos son ejemplos, no una lista completa ni dependencias obligatorias. Los fragmentos adaptados se ofrecen para inspección y prueba; no son una biblioteca certificada. Puede haber otros instrumentos aún más pequeños y útiles en el código, los registros y las anotaciones históricas que esperan ser encontrados. / The four Python excerpts on this page were checked with small fixtures on 2027-01-01: chunked file hash, stable signature and NaN rejection, peak RSS reading and transitions with missing IDs. The Linux reader is tested with fixture fields and a sample from the current system; no training was rerun. These tools are examples, not a complete list or required dependencies. Adapted snippets are offered for inspection and testing, not as a certified library. Other, even smaller or more useful instruments may await discovery in the code, logs and historical notes.
