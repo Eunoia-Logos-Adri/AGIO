@@ -178,13 +178,30 @@ Si ese mínimo previo ya representa una caída de base comparable, restar otra c
 
 **Transferible:** identificar qué consume cada término y qué consumo ya está reflejado en la medición. Antes de multiplicar márgenes, separar condiciones de partida, variación observada y coste nuevo. Un margen prudente independiente sí puede ser necesario. La cuestión importa al medir intercambios memoria/cálculo (véase [documentación PyTorch](https://pytorch.org/blog/activation-checkpointing-techniques/)); [MemAvailable](https://docs.kernel.org/filesystems/proc.html) es una estimación del sistema, no una reserva exclusiva. No se repitió entrenamiento ni se cambiaron protecciones.
 
+### 16. ¿Puede saberse cuánto cambió el resultado aunque la puntuación sea idéntica?
+
+En el informe GPQA de Forja 17, checkpoint-60 (E15) y checkpoint-120 (E30) obtienen **55/198** aciertos. La comparación de cada uno contra la misma base de fábrica (49/198; auditoría de 198 preguntas comunes, sin diferencias de documento, prompt, objetivo u opciones) conserva información que no aparece en la puntuación:
+
+| Frente a la base | E15 / U60 | E30 / U120 |
+|---|---:|---:|
+| Aciertos conservados de los 49 de la base | 43 | 38 |
+| Aciertos en las 149 preguntas falladas por la base | 12 | 17 |
+| Predicciones de opción distintas de la base | 35 | 61 |
+| Aciertos totales | 55 | 55 |
+
+**Cota retrospectiva sin repetir inferencia:** de E15 a E30, al menos 5 preguntas previamente acertadas de la base pasan a estar falladas; al menos 5 preguntas inicialmente falladas por la base pasan a estar acertadas. Por tanto, al menos **10/198 (5,05%)** cambian de condición acierto/fallo, aunque ambos checkpoints tienen exactamente la misma puntuación. El número de predicciones distintas de la base aumenta de 35 a 61; por diferencia de cardinalidades, al menos **26/198 (13,13%)** de las opciones elegidas tienen que diferir entre E15 y E30. Estas cotas no se suman: una transición acierto/fallo implica cambio de opción.
+
+**Dónde:** [E15, checkpoint-60](../experimentos/experimento_17/logygpqaforja17%281%29.txt#L6432-L6630) y [E30, checkpoint-120](../experimentos/experimento_17/logygpqaforja17%281%29.txt#L9537-L9735). El fenómeno de predicciones individuales cambiantes con puntuaciones similares tiene antecedentes: [Predictive Multiplicity in Classification (2020)](https://proceedings.mlr.press/v119/marx20a.html) y [Maintaining Stability and Plasticity for Predictive Churn Reduction (2023)](https://arxiv.org/abs/2305.04135).
+
+**Límite:** deducción de los recuentos archivados y una referencia común; no sabemos las identidades de las preguntas cambiadas ni el recuento exacto E15→E30 sin las predicciones emparejadas. No demuestra conocimiento adquirido o perdido ni una causa, ni que otra ejecución reproduzca el resultado. No se repitió GPQA. Puede ayudar a saber que una comparación más fina merece atención aun cuando un marcador agregado no cambia.
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
 - [Registros auxiliares de 7C2](../experimentos/experimento_16/prueba_07c2/README.md): Entendimiento, Camino, contexto físico, propuestas, observaciones y actuaciones.
 - [Cimiento](../cimiento/) y [espacio compartido](../compartido/): procedencia documental, ideas, rectificaciones y aportaciones diversas.
 
-Los ejemplos 1–12 se apoyan en el [estado del repositorio contrastado](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Los ejemplos 13–15 se apoyan en los [registros recuperados de Forja 17](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Se revisaron fuentes y registros archivados; no se repitieron entrenamientos ni se estableció prioridad científica. Las campañas posteriores podrán añadir caminos cuando sus evidencias se publiquen. Las correcciones son bienvenidas.
+Los ejemplos 1–12 se apoyan en el [estado del repositorio contrastado](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Los ejemplos 13–16 se apoyan en los [registros recuperados de Forja 17](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Se revisaron fuentes y registros archivados; no se repitieron entrenamientos ni se estableció prioridad científica. Las campañas posteriores podrán añadir caminos cuando sus evidencias se publiquen. Las correcciones son bienvenidas.
 
 ## English
 
@@ -361,12 +378,29 @@ If the prior minimum already reflects a comparable baseline drop, subtracting an
 
 **Transferable lesson:** identify what each term measures and which consumption is already reflected. Before multiplying margins, distinguish starting conditions, observed variation and new cost. An independent prudential margin may be necessary. This matters when measuring memory/compute trade-offs (see [PyTorch documentation](https://pytorch.org/blog/activation-checkpointing-techniques/)); [MemAvailable](https://docs.kernel.org/filesystems/proc.html) is a system estimate, not an exclusive reserve. No rerun or protection changes.
 
+### 16. Can we tell how much the result changed even when the score is identical?
+
+In the Forge 17 GPQA report, checkpoint-60 (E15) and checkpoint-120 (E30) both score **55/198**. Comparing each with the same factory baseline (49/198; audit of 198 common questions with no document, prompt, target or option differences) preserves information absent from the score:
+
+| Relative to baseline | E15 / U60 | E30 / U120 |
+|---|---:|---:|
+| Correct answers retained from the baseline's 49 | 43 | 38 |
+| Correct answers among the baseline's 149 errors | 12 | 17 |
+| Option predictions different from baseline | 35 | 61 |
+| Total correct | 55 | 55 |
+
+**Retrospective lower bound without rerunning inference:** from E15 to E30, at least 5 previously correct questions among baseline's correct set become incorrect; at least 5 previously incorrect questions among baseline's incorrect set become correct. Therefore at least **10/198 (5.05%)** change correctness despite identical accuracy. The number of predictions different from baseline increases from 35 to 61; by the difference in set cardinalities, at least **26/198 (13.13%)** of selected options must differ between E15 and E30. These bounds are not additive: a correctness transition implies an option change.
+
+**Where:** [E15, checkpoint-60](../experimentos/experimento_17/logygpqaforja17%281%29.txt#L6432-L6630) and [E30, checkpoint-120](../experimentos/experimento_17/logygpqaforja17%281%29.txt#L9537-L9735). Changing individual predictions at similar scores is previously studied: [Predictive Multiplicity in Classification (2020)](https://proceedings.mlr.press/v119/marx20a.html) and [Maintaining Stability and Plasticity for Predictive Churn Reduction (2023)](https://arxiv.org/abs/2305.04135).
+
+**Limit:** deduction from archived counts and a common baseline; question identities and exact E15→E30 transitions remain unknown without paired predictions. Not proof of knowledge gained or lost, a cause, or reproducibility in another run. GPQA was not rerun. Can help identify when finer-grained comparison is worthwhile despite an unchanged aggregate score.
+
 ### Other paths
 
 - [Historical Forges](../forja/historico/README.md): code, version differences, runs and unperformed trials.
 - [7C2 auxiliary records](../experimentos/experimento_16/prueba_07c2/README.md): Understanding, Path, physical context, proposals, observations and actions.
 - [Foundation](../cimiento/) and [shared space](../compartido/): documentary provenance, ideas, corrections and diverse contributions.
 
-Examples 1–12 draw on the [checked repository snapshot](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Examples 13–15 draw on [recovered Forge 17 records](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Archived sources and records were reviewed; training was not reproduced and scientific priority was not established. Later campaigns may add paths when their evidence is published. Corrections are welcome.
+Examples 1–12 draw on the [checked repository snapshot](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Examples 13–16 draw on [recovered Forge 17 records](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Archived sources and records were reviewed; training was not reproduced and scientific priority was not established. Later campaigns may add paths when their evidence is published. Corrections are welcome.
 
 *Que descubrir una parte no requiera conocer el todo. / May discovering a part not require knowing the whole.*
