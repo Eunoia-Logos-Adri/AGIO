@@ -225,6 +225,91 @@ def ofrecer(referencia):
 Prueba: A y B entran, C no; al sacar A, C puede entrar. La función no borra ni abre archivos. Quien llama debe mantener la referencia rechazada de forma recuperable y volver a ofrecerla cuando proceda; una cola en RAM no es almacenamiento persistente, el límite cuenta elementos y no bytes. La verificación de una copia y su restauración son problemas separados: no copiar sin revisar las rutinas históricas de borrado y archivado. / Test: A and B enter, C does not; after removing A, C fits. The function neither deletes nor opens files. The caller must retain rejected references recoverably and retry when appropriate; a RAM queue is not persistent storage and the bound counts items, not bytes. Copy verification and restoration are separate problems: do not copy the historical deletion and archiving routines without review.
 
 
+
+## 14. Repartir trabajo sin probar todas las combinaciones / Allocate work without trying every combination
+
+[Forja 10](../forja/historico/FORJA_AGIO_EUNOIA10.py#L393-L440) reparte un número exacto de bloques entre regiones delimitadas por hitos obligatorios. Solo conserva la mejor asignación parcial para cada número de bloques ya usados (programación dinámica). Adaptación para cantidades enteras divisibles con un mínimo y máximo por lote; no necesita modelo ni tokenizador. / Allocates an exact number of blocks among regions separated by mandatory boundaries. It retains only the best partial allocation for each number of blocks already used (dynamic programming). Adaptation for divisible integer quantities with minimum and maximum batch sizes; no model or tokenizer needed.
+
+```python
+from fractions import Fraction
+
+def repartir(tamanos, total, minimo, maximo):
+    tamanos = tuple(tamanos)
+    if (not tamanos or any(type(n) is not int or n <= 0
+            for n in (*tamanos, total, minimo, maximo))
+            or minimo > maximo):
+        raise ValueError("enteros positivos y rango válido")
+    objetivo = Fraction(sum(tamanos), total)
+    dp = {0: (Fraction(0), ())}
+    for n in tamanos:
+        nuevo = {}
+        for usados, (coste, asignacion) in dp.items():
+            for k in range((n + maximo - 1) // maximo,
+                           min(n // minimo, total - usados) + 1):
+                candidato = (coste + abs(Fraction(n, k) - objetivo),
+                             (*asignacion, k))
+                t = usados + k
+                if t not in nuevo or candidato < nuevo[t]:
+                    nuevo[t] = candidato
+        dp = nuevo
+    return dp[total][1] if total in dp else None
+```
+
+120 y 180 unidades, cinco lotes de 45–75 unidades: `repartir([120,180],5,45,75)` devuelve (2,3). Con solo tres lotes devuelve `None`: imposible dentro de esos límites. Útil para partes de textos, lotes de trabajo o cantidades con fronteras obligatorias. Se contrastaron 500 casos pequeños con búsqueda exhaustiva independiente. / 120 and 180 units, five batches of 45–75 units: returns (2,3). With three batches returns `None`: infeasible under those limits. Useful for text sections, workload batches or quantities with mandatory boundaries. Checked 500 small cases against independent exhaustive search.
+
+**Límites / Limits:** devuelve cuántos lotes, no dónde cortar. Minimiza la suma de desviaciones de las medias regionales respecto a la media objetivo; no garantiza indivisibles, fronteras naturales ni costes heterogéneos. El número de estados depende del número solicitado de lotes, no de las unidades individuales; coste de cálculo creciente con los lotes. No se midió ahorro de tiempo en Z6. / Returns the number of batches, not where to split. Minimizes the sum of regional-average deviations from the target mean, not indivisible-item constraints, natural boundaries or heterogeneous costs. State count depends on requested batches rather than individual units; computation grows with batch count. No Z6 timing saving measured.
+
+## 15. Localizar una posición sin volver a recorrer el texto / Locate a position without rescanning the text
+
+[Forja 10](../forja/historico/FORJA_AGIO_EUNOIA10.py#L340-L377) crea un mapa global de tokens y busca sus finales con búsqueda binaria, en vez de tokenizar cada prefijo. Adaptación pequeña para posiciones de caracteres y finales de línea de un documento. / Builds a global token map and performs binary search on end offsets instead of tokenizing each prefix. Small adaptation for character offsets and line ends in a document.
+
+```python
+from bisect import bisect_right
+from itertools import accumulate
+
+def mapa_lineas(texto):
+    return tuple(accumulate(map(len, texto.splitlines(keepends=True))))
+
+texto = "uno\ndos\ntres"
+finales = mapa_lineas(texto)
+assert bisect_right(finales, 4) == 1
+```
+
+Con un índice ya construido, cada consulta cuesta O(log n) comparaciones en lugar de recorrer las n fronteras; construirlo inicialmente y conservarlo sí tiene coste. Se verificaron todas las posiciones de cuatro textos pequeños, incluidos Unicode, CRLF y texto vacío, contra un recorrido lineal. / Once built, each lookup costs O(log n) comparisons instead of scanning the n boundaries; initial construction and storage still have a cost. All positions of four small texts, including Unicode, CRLF and empty text, checked against a linear scan.
+
+**Límites / Limits:** devuelve cuántos finales de línea son ≤ posición; no una línea válida al final del documento. Posiciones en caracteres de Python, no bytes. Para aplicar a tokens, los offsets deben estar ordenados y usar la misma unidad; un fragmento retokenizado independientemente puede cambiar sus tokens. El mapa original es aproximación global para escoger cortes, no prueba de igualdad de IDs. / Returns how many line ends are ≤ the offset, not a valid line index at end-of-document. Python character offsets, not bytes. For tokens, offsets must be sorted and use the same unit; independently retokenized fragments can change token IDs. Original global map approximates boundaries, not exact token-ID equivalence.
+
+## 16. Calcular una mediana sin desplegar millones de repeticiones / Compute a median without expanding millions of repeats
+
+[Forja 13](../forja/historico/Forja_13.py#L2337-L2353) calcula una mediana ponderada acumulando pesos. Adaptación para frecuencias enteras (por ejemplo, un histograma de duraciones, tamaños o resultados): recorre los pares valor/frecuencia, no repite los valores. / Computes a weighted median by accumulating weights. Adaptation for integer frequencies (e.g. a histogram of times, sizes or results): handles value/count pairs without duplicating values.
+
+```python
+from math import isfinite
+
+def mediana_frecuencias(pares):
+    """Lower median of values with integer counts; no expansion."""
+    pares = list(pares)
+    if any(type(n) is not int or n < 0 or
+           not isinstance(v, (int, float)) or isinstance(v, bool) or
+           (isinstance(v, float) and not isfinite(v))
+           for v, n in pares):
+        raise ValueError("valor finito y frecuencia entera no negativa")
+    total = sum(n for _, n in pares)
+    if total == 0:
+        return None
+    umbral = (total + 1) // 2
+    acumulado = 0
+    for v, n in sorted(pares):
+        acumulado += n
+        if acumulado >= umbral:
+            return v
+```
+
+`mediana_frecuencias([(2, 10**9), (9, 2*10**9)])` devuelve 9 usando dos pares, sin construir una lista de tres mil millones de elementos. Comprobado con ese ejemplo y 500 casos pequeños contra `statistics.median_low` de la lista expandida. / Returns 9 using two pairs, without building a three-billion-element list. Checked on that example and 500 small cases against `statistics.median_low` on expanded data.
+
+**Límites / Limits:** mediana inferior para recuentos pares; no promedio de los dos valores centrales. Ordena los pares (O(m log m) para m filas); requiere frecuencias exactas de valores observados, no puntos medios de intervalos como si fueran mediciones exactas. No estima significación ni causalidad. / Lower median for even counts, not the midpoint of the two central values. Sorts pairs (O(m log m) for m rows); needs exact observed-value frequencies, not bin midpoints treated as exact observations. No significance or causality inference.
+
+
 ---
 
 Los cuatro fragmentos Python de esta página se probaron con datos pequeños el 01/01/2027: archivo por fragmentos, firma estable y rechazo de NaN, lectura del pico RSS y transiciones con ID ausentes. El lector Linux se prueba con campos simulados y una muestra del sistema actual; no se repitió ningún entrenamiento. Estos instrumentos son ejemplos, no una lista completa ni dependencias obligatorias. Los fragmentos adaptados se ofrecen para inspección y prueba; no son una biblioteca certificada. Puede haber otros instrumentos aún más pequeños y útiles en el código, los registros y las anotaciones históricas que esperan ser encontrados. / The four Python excerpts on this page were checked with small fixtures on 2027-01-01: chunked file hash, stable signature and NaN rejection, peak RSS reading and transitions with missing IDs. The Linux reader is tested with fixture fields and a sample from the current system; no training was rerun. These tools are examples, not a complete list or required dependencies. Adapted snippets are offered for inspection and testing, not as a certified library. Other, even smaller or more useful instruments may await discovery in the code, logs and historical notes.
