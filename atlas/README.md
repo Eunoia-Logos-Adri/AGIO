@@ -131,13 +131,32 @@ Recuento contrastado por época y nombre de tensor: `CONSTRUCTOR16.reglas_por_te
 
 **Transferible:** registrar propuesta, decisión final, autorización y actuación por separado; comparar las transiciones por identidad estable. Una opción presente en el código no garantiza que llegue al punto de decisión. No se demuestra que aceptar las 486 bajadas hubiera mejorado el modelo, ni que todas las bajadas fueran imposibles en otros momentos. No se ha ejecutado el parche candidato.
 
+### 14. ¿La concentración del movimiento permite anticipar una regresión?
+
+Contraste retrospectivo entre **16-7C2 y Forja17**. Ambos registros declaran el mismo checksum maestro del modelo base, SHA-256 del Cimiento y geometría (4 bloques, 13.312 posiciones físicas, mismos tamaños activos). Son dos trayectorias diferentes, no ramas controladas del mismo checkpoint: LR inicial 0,001 y 0,0001, respectivamente; también difieren mecanismos e instrumentación.
+
+Sumamos los cuadrados de las normas de desplazamiento real de `model.embed_tokens.weight` y `lm_head.weight`, y dividimos por el cuadrado de la norma global del desplazamiento. Los resultados se reconstruyeron desde los 96 y 120 updates archivados, respectivamente.
+
+| Observación B4 | 16-7C2 E22/U88 | Forja17 E30/U120 |
+|---|---:|---:|
+| Fracción de desplazamiento cuadrático en ambos tensores | 98,71% | 98,23% |
+| Norma L2 global del desplazamiento | 0,178095 | 0,008471 |
+| Norma L2 del gradiente global | 30,0573 | 3,94155 |
+| Media aritmética de las cuatro pérdidas testigo internas, época previa → posterior | 2,44203 → 14,77471 | 2,77627 → 2,75503 |
+
+La diferencia de concentración es inferior a medio punto porcentual, pero el desplazamiento físico de U88 es 21,02 veces mayor. En 16-7C2 hay 21/96 updates con concentración >90%; en Forja17, 32/120. En Forja17 la pérdida media pre-update de cada una de las 30 épocas desciende (E1 2,04894 → E30 1,76115); los cuatro testigos externos también tienen menor pérdida en E30 que E22. No hay un fallo equivalente al observado en E22 de 7C2 en esos indicadores durante la ventana archivada. No se puede inferir de aquí que la capacidad general quede intacta.
+
+**Dónde:** [16-7C2 eventos parte 07, seq 2285/2290 y 2175/2180](../experimentos/experimento_16/prueba_07c2/forja16_eventos_p07.jsonl.gz), [Forja17 eventos parte 09, seq 2858/2952/2957](../experimentos/experimento_17/forja17_eventos_p09.jsonl.gz), [auditoría de Forja17](../experimentos/experimento_17/Forja17_AUDITORIA_PROFUNDA_ZONA_PICHI_2026-11-20.md). Ocho partes de 7C2 contrastadas con blobs públicos y SHA-256 del original de Forja17 con su manifiesto.
+
+**Pregunta abierta:** ¿cómo distinguir, antes del deterioro, una concentración compatible con el aprendizaje de un movimiento físicamente demasiado intenso? Investigaciones como [estabilidad y variabilidad de embeddings](https://arxiv.org/abs/2409.07787) o [transferencia de hiperparámetros y LR del embedding](https://arxiv.org/abs/2605.21486) estudian fenómenos relacionados, con otros métodos y escenarios. Este contraste no acredita una causa nueva ni un umbral general. Una hipótesis falsable sería comparar, desde un mismo estado y gradiente y con un protocolo de evaluación idéntico, movimientos con reparto semejante y magnitudes distintas, además de réplicas con reparto distinto y magnitud comparable. La recuperación exacta de estados debe verificarse primero. No se ha hecho ese ensayo.
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
 - [Registros auxiliares de 7C2](../experimentos/experimento_16/prueba_07c2/README.md): Entendimiento, Camino, contexto físico, propuestas, observaciones y actuaciones.
 - [Cimiento](../cimiento/) y [espacio compartido](../compartido/): procedencia documental, ideas, rectificaciones y aportaciones diversas.
 
-Los ejemplos 1–12 se apoyan en el [estado del repositorio contrastado](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). El ejemplo 13 se apoya en los [registros recuperados de Forja 17](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Se revisaron fuentes y registros archivados; no se repitieron entrenamientos ni se estableció prioridad científica. Las campañas posteriores podrán añadir caminos cuando sus evidencias se publiquen. Las correcciones son bienvenidas.
+Los ejemplos 1–12 se apoyan en el [estado del repositorio contrastado](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Los ejemplos 13–14 se apoyan en los [registros recuperados de Forja 17](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Se revisaron fuentes y registros archivados; no se repitieron entrenamientos ni se estableció prioridad científica. Las campañas posteriores podrán añadir caminos cuando sus evidencias se publiquen. Las correcciones son bienvenidas.
 
 ## English
 
@@ -267,12 +286,31 @@ Counts cross-checked by epoch and tensor name: `CONSTRUCTOR16.reglas_por_tensor.
 
 **Transferable lesson:** record proposal, final decision, authorization and action separately; compare transitions by stable identity. An option present in code is not guaranteed to reach the decision point. This does not establish that accepting the 486 decreases would have improved the model, or that decreases were impossible at other times. The candidate patch has not been run.
 
+### 14. Can concentrated movement anticipate regression?
+
+Retrospective contrast between **16-7C2 and Forge17**. Both logs declare the same base-model master checksum, Foundation SHA-256 and geometry (four blocks, 13,312 physical positions, identical active counts). They are different trajectories, not controlled branches from one checkpoint: initial LR 0.001 and 0.0001, respectively; mechanisms and instrumentation also differ.
+
+We summed squared observed displacement norms of `model.embed_tokens.weight` and `lm_head.weight` and divided by squared global displacement norm. Recomputed from all 96 and 120 archived updates, respectively.
+
+| B4 observation | 16-7C2 E22/U88 | Forge17 E30/U120 |
+|---|---:|---:|
+| Share of squared displacement in both tensors | 98.71% | 98.23% |
+| Global displacement L2 norm | 0.178095 | 0.008471 |
+| Global gradient L2 norm | 30.0573 | 3.94155 |
+| Arithmetic mean of four internal witness losses, preceding → subsequent epoch | 2.44203 → 14.77471 | 2.77627 → 2.75503 |
+
+Concentration differs by less than half a percentage point, but U88 physical displacement is 21.02 times larger. In 16-7C2, 21/96 updates have >90% concentration; in Forge17, 32/120. Forge17 mean pre-update loss decreases each of its 30 epochs (E1 2.04894 → E30 1.76115); all four external witness losses are also lower at E30 than E22. No equivalent failure to 7C2 E22 appears in those indicators within the archived window. This does not establish that general capability remained intact.
+
+**Where:** [16-7C2 event part 07, seq 2285/2290 and 2175/2180](../experimentos/experimento_16/prueba_07c2/forja16_eventos_p07.jsonl.gz), [Forge17 event part 09, seq 2858/2952/2957](../experimentos/experimento_17/forja17_eventos_p09.jsonl.gz), [Forge17 audit](../experimentos/experimento_17/Forja17_AUDITORIA_PROFUNDA_ZONA_PICHI_2026-11-20.md). All eight 7C2 event parts checked against public blobs; Forge17 original SHA-256 checked against its manifest.
+
+**Open question:** how can we distinguish concentration compatible with learning from overly intense physical movement before regression? Research on [stability and embedding variability](https://arxiv.org/abs/2409.07787) and [hyperparameter transfer and embedding LR](https://arxiv.org/abs/2605.21486) studies related phenomena in different methods and settings. This contrast establishes neither a new cause nor a general threshold. A falsifiable hypothesis could compare similar displacement distributions at different magnitudes from the same state and gradient with an identical evaluation protocol, and repeat with different distributions at comparable magnitudes. Exact state restoration must be verified first. This experiment has not been performed.
+
 ### Other paths
 
 - [Historical Forges](../forja/historico/README.md): code, version differences, runs and unperformed trials.
 - [7C2 auxiliary records](../experimentos/experimento_16/prueba_07c2/README.md): Understanding, Path, physical context, proposals, observations and actions.
 - [Foundation](../cimiento/) and [shared space](../compartido/): documentary provenance, ideas, corrections and diverse contributions.
 
-Examples 1–12 draw on the [checked repository snapshot](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Example 13 draws on [recovered Forge 17 records](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Archived sources and records were reviewed; training was not reproduced and scientific priority was not established. Later campaigns may add paths when their evidence is published. Corrections are welcome.
+Examples 1–12 draw on the [checked repository snapshot](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Examples 13–14 draw on [recovered Forge 17 records](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Archived sources and records were reviewed; training was not reproduced and scientific priority was not established. Later campaigns may add paths when their evidence is published. Corrections are welcome.
 
 *Que descubrir una parte no requiera conocer el todo. / May discovering a part not require knowing the whole.*
