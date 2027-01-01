@@ -834,6 +834,83 @@ Uso / Usage: `muestra_estratificada(10**9,20,"inspeccion-01")` calcula veinte í
 **Límites / Limits:** escoge posiciones, no lee archivos ni crea certificación de calidad. Mantener el mismo orden, tamaño, clave y versión del generador; guardar los índices si se requiere reproducción exacta. Para estimar una tasa global con tamaños de tramos o poblaciones distintos, ponderar por tamaño de población, no dar igual peso a grupos de tamaños diferentes. Puede omitir fallos raros o sistemáticos; definir cobertura y método apropiados antes de decidir. No sustituye inspecciones regladas ni de seguridad. / Selects positions, does not read files or certify quality. Keep order, size, key and generator version fixed; save indexes if exact replay is needed. When estimating an overall rate over unequal strata or groups, weight by population size rather than treating unequal groups equally. Can miss rare or systematic failures; define appropriate coverage and method before decisions. Not a substitute for regulated or safety inspections.
 
 
+
+## 32. Ver qué parte empeoró aunque el promedio mejore / See which part worsened even when the average improves
+
+[ContrastesTestigos17](../forja/historico/forja17/Forja17_Nucleo_AGIO_v1_2.py#L425-L453) contrasta dos grupos de pérdidas ya medidas sin efectuar otro forward. Adaptación pequeña: emparejar mediciones por identificador estable y conservar cada cambio y cada ausencia antes de resumirlos. / Compares two groups of already measured losses without another forward. Small adaptation: pair measurements by stable identifier and preserve every change and missing observation before summarizing.
+
+```python
+from math import isfinite
+
+def cambios_por_id(antes, despues, tolerancia=0.0):
+    if not isfinite(tolerancia) or tolerancia < 0:
+        raise ValueError("tolerancia inválida")
+    resultado = {}
+    for clave in sorted(antes.keys() | despues.keys()):
+        a, b = antes.get(clave), despues.get(clave)
+        if not all(type(x) in (float, int) and isfinite(x)
+                   for x in (a, b)):
+            resultado[clave] = ("SIN_CONTRASTE", None)
+            continue
+        d = b - a
+        if not isfinite(d):
+            resultado[clave] = ("SIN_CONTRASTE", None)
+            continue
+        estado = ("SUBE" if d > tolerancia else
+                  "BAJA" if d < -tolerancia else "ESTABLE")
+        resultado[clave] = (estado, d)
+    return resultado
+```
+
+Ejemplo / Example: `cambios_por_id({"A":1,"B":9}, {"A":4,"B":2})`. El promedio baja de 5 a 3, pero A sube 3 unidades y B baja 7. Si la medida es una pérdida, A empeoró; si falta A después, no se confunde con una pérdida cero. Se puede aplicar a resultados de pruebas de software, tiempos por máquina o consumo por habitación sin volver a medir lo ya registrado. Probado con subidas, bajadas, tolerancia, ausencia, NaN, entradas vacías y tolerancia inválida. / The mean falls from 5 to 3, but A rises by 3 units and B falls by 7. If the measure is loss, A worsened; a missing A is not zero loss. Applicable to software tests, machine timings or energy use per room without remeasuring archived data. Checked increases, decreases, tolerance, missing values, NaN, empty inputs and invalid tolerance.
+
+**Límites / Limits:** mismas identidades, unidades, definición y condiciones comparables; claves textuales y valores numéricos de magnitud ordinaria. La tolerancia absoluta es elegida para esa medida; ESTABLE significa dentro de la tolerancia, no identidad exacta. SUBE y BAJA no califican el resultado por sí mismos. No determina causas ni significación estadística. / Same identities, units, definition and comparable conditions; string keys and ordinary-magnitude numeric values. Absolute tolerance is selected for that measure; STABLE means within tolerance, not exact equality. UP and DOWN do not judge the outcome by themselves. No causation or statistical significance is established.
+
+## 33. Saber si una copia conserva todos los archivos y sus bytes / Check whether a copy preserves every file and its bytes
+
+El [ArchivadorConcurrente17](../forja/historico/forja17/Forja17_Nucleo_AGIO_v1_2.py#L342-L376) coteja rutas relativas, tamaños y SHA-256 antes de publicar una copia de un checkpoint cerrado. La comprobación puede separarse completamente del traslado: esta adaptación solo lee dos carpetas cerradas e informa de qué falta, sobra o difiere. No borra ni mueve nada. / Checks relative paths, sizes and SHA-256 before publishing a copy of a closed checkpoint. The check can be entirely separated from moving data: this adaptation only reads two closed folders and reports missing, extra or differing files. It does not delete or move anything.
+
+```python
+import os
+from pathlib import Path
+from hashlib import sha256
+
+def inventario_cerrado(raiz):
+    raiz = Path(raiz)
+    if raiz.is_symlink() or not raiz.is_dir():
+        raise ValueError("raíz no válida")
+    huellas = {}
+    def error(exc):
+        raise exc
+    for carpeta, dirs, nombres in os.walk(raiz, onerror=error):
+        for nombre in dirs + nombres:
+            p = Path(carpeta) / nombre
+            if p.is_symlink():
+                raise ValueError(f"enlace simbólico: {p}")
+            if nombre in dirs:
+                continue
+            if not p.is_file():
+                raise ValueError(f"archivo especial: {p}")
+            h = sha256()
+            with p.open("rb") as f:
+                for bloque in iter(lambda: f.read(1024**2), b""):
+                    h.update(bloque)
+            huellas[p.relative_to(raiz).as_posix()] = h.hexdigest()
+    return huellas
+
+def diferencias_copia(original, copia):
+    a, b = inventario_cerrado(original), inventario_cerrado(copia)
+    return dict(faltan=sorted(a.keys() - b.keys()),
+                sobran=sorted(b.keys() - a.keys()),
+                distintos=sorted(k for k in a.keys() & b.keys()
+                                 if a[k] != b[k]))
+```
+
+Uso / Usage: `diferencias_copia("documentos_originales", "copia_documentos")`. Tres listas vacías significan coincidencia de rutas de archivos regulares y huellas SHA-256 observadas. Se probó copia idéntica, pérdida de un archivo, archivo extra, modificación con tamaño igual, conservación de originales y rechazo de enlaces simbólicos. La lectura se hace en bloques de 1 MiB, independientemente del tamaño de cada archivo. / Three empty lists mean observed matching regular-file paths and SHA-256 digests. Tested identical copy, missing file, extra file, same-size modification, source preservation and symbolic-link rejection. Reads in 1 MiB chunks regardless of each file's size.
+
+**Límites / Limits:** solo carpetas estables y autorizadas, sin escrituras concurrentes ni enlaces simbólicos, con errores de acceso tratados como error, no éxito. No compara permisos, propietarios, enlaces duros, carpetas vacías ni capacidad efectiva de restauración. RAM del inventario depende del número de archivos; requiere leer ambas copias. No es una garantía contra modificaciones concurrentes o adversarios, ni autorización para borrar nada. Conservar original y probar restauración según necesidades. / Only stable authorized folders, without concurrent writes or symbolic links; access errors are errors, not success. Does not compare permissions, owners, hard links, empty directories or actual restorability. Inventory memory depends on file count; reads both copies. Not protection against concurrent changes or adversaries, nor authorization to delete anything. Keep the original and test restoration as needed.
+
+
 ---
 
 Los cuatro fragmentos Python de esta página se probaron con datos pequeños el 01/01/2027: archivo por fragmentos, firma estable y rechazo de NaN, lectura del pico RSS y transiciones con ID ausentes. El lector Linux se prueba con campos simulados y una muestra del sistema actual; no se repitió ningún entrenamiento. Estos instrumentos son ejemplos, no una lista completa ni dependencias obligatorias. Los fragmentos adaptados se ofrecen para inspección y prueba; no son una biblioteca certificada. Puede haber otros instrumentos aún más pequeños y útiles en el código, los registros y las anotaciones históricas que esperan ser encontrados. / The four Python excerpts on this page were checked with small fixtures on 2027-01-01: chunked file hash, stable signature and NaN rejection, peak RSS reading and transitions with missing IDs. The Linux reader is tested with fixture fields and a sample from the current system; no training was rerun. These tools are examples, not a complete list or required dependencies. Adapted snippets are offered for inspection and testing, not as a certified library. Other, even smaller or more useful instruments may await discovery in the code, logs and historical notes.
