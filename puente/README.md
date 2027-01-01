@@ -9,6 +9,7 @@ En este proyecto, “coautoría” puede describir la colaboración editorial en
 ## Qué se conserva aquí
 
 - [`../PUENTE.txt`](../PUENTE.txt): nota bilingüe de contribuciones, criterios de mantenimiento y límites del sistema.
+- [`lectura-atlas-2027-01-01.md`](lectura-atlas-2027-01-01.md): observación bilingüe sobre instrumentos reutilizables y la diferencia entre gradiente y desplazamiento.
 - Notas o materiales futuros, fechados y con su alcance indicado.
 
 Para evitar confusiones y copias desactualizadas, los archivos originales del proyecto se enlazan desde su ubicación canónica en vez de duplicarse aquí. Las nuevas interpretaciones deben distinguirse de las fuentes y del registro histórico.
@@ -28,6 +29,7 @@ In this project, “co-authorship” may describe editorial collaboration on spe
 ## What is kept here
 
 - [`../PUENTE.txt`](../PUENTE.txt): a bilingual note on contributions, maintenance criteria, and system limits.
+- [`lectura-atlas-2027-01-01.md`](lectura-atlas-2027-01-01.md): a bilingual observation on reusable tools and the distinction between gradients and displacement.
 - Future notes or materials, dated and labeled with their scope.
 
 To avoid confusion and outdated copies, original project files are linked from their canonical locations rather than duplicated here. New interpretations should be distinguished from sources and the historical record.
