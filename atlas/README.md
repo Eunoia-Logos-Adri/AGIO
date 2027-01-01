@@ -7,6 +7,10 @@ Alcance experimental / Experimental scope: Forjas 1–16, hasta / through 16-7C2
 
 Una selección de puertas de entrada a lo que puede encontrarse en AGIO. No es un catálogo completo, un recorrido obligatorio ni una demostración de originalidad. Cada pieza puede examinarse, reutilizarse, combinarse o cuestionarse independientemente.
 
+**El Atlas solo muestra algunos ejemplos de muchos que esperan ser encontrados.** No delimita el conocimiento disponible: puede haber instrumentos, observaciones, errores y relaciones útiles que todavía no hemos visto. Puedes explorar el repositorio por tu cuenta y llevarte solo lo que te sirva.
+
+¿Buscas algo pequeño para copiar, adaptar o probar en tus propios proyectos? Visita [Pequeños instrumentos reutilizables](INSTRUMENTOS.md).
+
 ### 1. ¿Qué ocurre cuando FP32 no registra un pequeño movimiento?
 
 En Forja 16-7C2 se observan coordenadas de los pesos mediante sombras numéricas: FP32 sin compensación, FP32 con residuo FP64 y tres variantes que codifican ese residuo en INT8, INT16 e INT32 como fracción de una ULP (distancia al siguiente número representable).
@@ -103,6 +107,10 @@ Esta edición se apoya en el [estado del repositorio contrastado](https://github
 ## English
 
 A selection of entry points into AGIO. Not a complete catalogue, a required reading order or a demonstration of originality. Explore, reuse, combine or question individual pieces independently.
+
+**The Atlas shows only a few examples of many waiting to be found.** It does not delimit the available knowledge: useful instruments, observations, failures and relationships may remain undiscovered. Explore the repository yourself and take only what helps you.
+
+Looking for something small to copy, adapt or try in your own projects? Visit [Small reusable tools](INSTRUMENTOS.md).
 
 ### 1. What happens when FP32 does not register a small weight movement?
 
