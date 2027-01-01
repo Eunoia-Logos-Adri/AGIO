@@ -164,6 +164,67 @@ La segunda propuesta tiene menor movimiento teórico y un término lineal más n
 **Límites / Limits:** no sustituye la medida del movimiento FP32 efectivo, ni la evaluación, ni predice gradientes futuros. Con momentum, AdamW, clipping dependiente de la propuesta u otras transformaciones, debe obtenerse la expresión correspondiente; no dar por hecho que esta fórmula se conserva. Comparar usando el mismo estado, gradiente y componentes completos; la guardia histórica también usa una norma de pesos previamente medida y por ello su predicción relativa es aproximada. / Does not replace measured FP32 movement or evaluation, or predict future gradients. Momentum, AdamW, proposal-dependent clipping or other transformations require their corresponding expressions; do not assume this formula still applies. Compare using the same state, gradient and complete components; the historical guard also uses a previously measured weight norm, so its relative estimate is approximate.
 
 
+
+## 11. ¿Cuándo compensa investigar una manera más rápida? / When is searching for a faster method worth it?
+
+[PoliticaATMA17](../forja/historico/forja17/Forja17_Nucleo_AGIO_v1_2.py#L189-L230) compara duraciones del mismo bloque y proyecta el balance usando el trabajo restante. Se puede aplicar a tareas repetidas de cualquier clase: procesamiento de archivos, compilación, análisis, etc. Esta adaptación usa diferencias **con signo**, no las recorta a cero como el balance histórico: si la alternativa ralentiza, también representa ese coste futuro. / Compares same-block durations and projects the balance over remaining work. Applicable to repeated tasks of any kind. This adaptation uses **signed** differences rather than clipping them at zero as the historical balance does, so a slowdown also counts as future cost.
+
+```python
+from math import isfinite
+from statistics import median
+
+def balance_ensayo(ahorros_s, coste_s, restantes):
+    """Positive = projected net saving, not measured saving."""
+    if type(restantes) is not int or restantes < 0:
+        raise ValueError("restantes: entero no negativo")
+    if not isfinite(coste_s) or coste_s < 0:
+        raise ValueError("coste inválido")
+    ahorros = list(ahorros_s)
+    if not ahorros or not all(isfinite(x) for x in ahorros):
+        raise ValueError("faltan diferencias finitas comparables")
+    return median(ahorros) * restantes - coste_s
+```
+
+Si explorar cuesta 30 s y las comparaciones homólogas ahorran 1,8, 2 y 2,2 s por tarea, se recupera el coste en 15 tareas; a las 10 queda un balance de −10 s y a las 30, +30 s. Si solo se ralentiza, el saldo empeora. / If exploration costs 30 s and matched comparisons save 1.8, 2 and 2.2 s per task, it breaks even at 15 tasks; at 10 the balance is −10 s, at 30 it is +30 s. A slowdown worsens the balance.
+
+**Límites / Limits:** coste incremental respecto a la alternativa de referencia, no toda la duración de la investigación; tareas comparables, mismas condiciones y ahorro mediano como hipótesis, no garantía. Medir también calidad y recursos si importan. El coste pasado sí cuenta para evaluar el balance total, pero no debe gobernar una elección futura entre dos alternativas ya disponibles. Nueve casos pequeños comprobados; no se midieron ahorros en Z6. / Incremental cost relative to the reference, not the whole experiment duration; comparable tasks, same conditions, median saving as a hypothesis rather than a guarantee. Also measure quality and resources if relevant. Past cost counts in total balance but should not govern a future choice between two already available alternatives. Nine small cases checked; no Z6 savings measured.
+
+## 12. Consultar una ficha sin modificar el original / Read a record without changing its original
+
+[CentroAGIO17](../forja/historico/forja17/Forja17_Nucleo_AGIO_v1_2.py#L88-L123) filtra por tema y momento **antes** de marcar la recepción; publicar, recibir y considerar no son lo mismo. En un ensayo mínimo con la clase histórica se verificó que consultar A no marca B como recibida. También se encontró un límite real: `_copia` copia los diccionarios exteriores, pero deja compartido `datos_compactos`. Modificar ese campo al consultar cambia el original. / Filters by topic and moment **before** marking receipt; publication, receipt and consideration differ. A tiny test of the historical class confirmed that reading A does not mark B as received. It also exposed a real limitation: `_copia` copies outer dictionaries but leaves `datos_compactos` shared. Editing that field in a returned view changes the original.
+
+Una pequeña adaptación para fichas de datos primitivos, no objetos grandes: / A small adaptation for primitive data records, not large objects:
+
+```python
+from copy import deepcopy
+
+ficha = {"estado": "PENDIENTE", "datos": {"valor": 7}}
+vista = deepcopy(ficha)  # Solo datos compactos, no pesos ni archivos.
+vista["datos"]["valor"] = 99
+assert ficha["datos"]["valor"] == 7
+```
+
+En la prueba histórica, el campo pasó de 7 a 99 en el registro original al modificar la copia; en el ejemplo independiente con `deepcopy`, permaneció en 7. No se modificó la clase histórica. Una copia profunda tiene coste proporcional a los datos que copia: mantener fichas compactas y referenciar la evidencia grande, como hace esta arquitectura, permite no duplicar datos pesados. / In the historical test, the original field went from 7 to 99 after editing the copy; in the standalone `deepcopy` example it stayed at 7. The historical class was not changed. Deep copying costs in proportion to copied data: keep records compact and reference large evidence rather than duplicating it.
+
+## 13. No aceptar más trabajo del que cabe / Do not accept more work than fits
+
+[ArchivadorConcurrente17](../forja/historico/forja17/Forja17_Nucleo_AGIO_v1_2.py#L298-L329) usa una cola acotada de referencias: si está llena, conserva el original y devuelve el control sin esperar. Útil para tareas en segundo plano, lectores y escritores, lotes o productores de mensajes que no deben acumular indefinidamente. / Uses a bounded queue of references; when full, it keeps the original and returns control without waiting. Useful for background tasks, readers and writers, batches or message producers that must not accumulate indefinitely.
+
+```python
+import queue
+
+pendientes = queue.Queue(maxsize=2)
+def ofrecer(referencia):
+    try:
+        pendientes.put_nowait(referencia)
+    except queue.Full:
+        return False  # El productor conserva original; intentar más tarde.
+    return True
+```
+
+Prueba: A y B entran, C no; al sacar A, C puede entrar. La función no borra ni abre archivos. Quien llama debe mantener la referencia rechazada de forma recuperable y volver a ofrecerla cuando proceda; una cola en RAM no es almacenamiento persistente, el límite cuenta elementos y no bytes. La verificación de una copia y su restauración son problemas separados: no copiar sin revisar las rutinas históricas de borrado y archivado. / Test: A and B enter, C does not; after removing A, C fits. The function neither deletes nor opens files. The caller must retain rejected references recoverably and retry when appropriate; a RAM queue is not persistent storage and the bound counts items, not bytes. Copy verification and restoration are separate problems: do not copy the historical deletion and archiving routines without review.
+
+
 ---
 
 Los cuatro fragmentos Python de esta página se probaron con datos pequeños el 01/01/2027: archivo por fragmentos, firma estable y rechazo de NaN, lectura del pico RSS y transiciones con ID ausentes. El lector Linux se prueba con campos simulados y una muestra del sistema actual; no se repitió ningún entrenamiento. Estos instrumentos son ejemplos, no una lista completa ni dependencias obligatorias. Los fragmentos adaptados se ofrecen para inspección y prueba; no son una biblioteca certificada. Puede haber otros instrumentos aún más pequeños y útiles en el código, los registros y las anotaciones históricas que esperan ser encontrados. / The four Python excerpts on this page were checked with small fixtures on 2027-01-01: chunked file hash, stable signature and NaN rejection, peak RSS reading and transitions with missing IDs. The Linux reader is tested with fixture fields and a sample from the current system; no training was rerun. These tools are examples, not a complete list or required dependencies. Adapted snippets are offered for inspection and testing, not as a certified library. Other, even smaller or more useful instruments may await discovery in the code, logs and historical notes.
