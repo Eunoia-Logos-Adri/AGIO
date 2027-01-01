@@ -459,6 +459,86 @@ def distancia_reparto(a, b):
 **Límites / Limits:** una categoría ausente debe significar cero real, no una medición desconocida. Comparar mismas unidades y categorías; normalizar borra la magnitud total, por lo que conservar también los totales. No explica causas y no convierte distribuciones distintas en una valoración de calidad. Total cero significa distribución indefinida (`None`). / Missing category must mean true zero, not unknown measurement. Compare same units and categories; normalization removes overall scale, so retain totals separately. Does not explain causes or grade quality. A zero total gives an undefined distribution (`None`).
 
 
+
+## 22. Compartir la referencia, no repetir el dato grande / Share the reference instead of duplicating the large record
+
+[Forja 16-7C2](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L3875-L3907) publica eventos compactos con referencia a la secuencia del registro completo. [Forja17](../experimentos/experimento_17/MANIFIESTO.json) conserva un original de eventos de 294.720.060 bytes y un canal de Entendimiento de 1.702.422 bytes: registros de distinta finalidad y cobertura, no una comparación de compresión ni dos conjuntos de experimentos independientes. / Publishes compact events with references to the full record's sequence. Forge17 has a 294,720,060-byte original event stream and a 1,702,422-byte Understanding channel: different purposes and coverage, not a compression comparison or independent experiments.
+
+El lector histórico [busca secuencialmente y comprueba la campaña](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L804-L831). Para consultas repetidas, una adaptación puede indexar identidades `(run_id, seq)` con desplazamiento y longitud en bytes; después lee únicamente el registro pedido. Mantener el archivo fuente abierto en modo binario y sin modificar. / Historical reader searches sequentially and checks campaign identity. For repeated lookups, an adaptation indexes identities (run_id, seq) with byte offset and length, then reads only the requested record. Keep the unmodified source file open in binary mode.
+
+```python
+import json
+
+def indice_jsonl(f, max_bytes=8*1024**2):
+    if type(max_bytes) is not int or max_bytes < 1:
+        raise ValueError("limite inválido")
+    f.seek(0)
+    indice = {}
+    while True:
+        pos = f.tell()
+        linea = f.readline(max_bytes + 1)
+        if not linea:
+            return indice
+        if len(linea) > max_bytes:
+            raise ValueError("registro demasiado grande")
+        if not linea.strip():
+            continue
+        e = json.loads(linea.decode("utf-8"))
+        clave = (e["run_id"], e["seq"])
+        if clave in indice:
+            raise ValueError("identidad duplicada")
+        indice[clave] = (pos, len(linea))
+
+def recuperar(f, indice, clave):
+    pos, n = indice[clave]
+    f.seek(pos)
+    e = json.loads(f.read(n).decode("utf-8"))
+    if (e["run_id"], e["seq"]) != clave:
+        raise ValueError("índice no corresponde al archivo")
+    return e
+```
+
+Uso / Usage: `with open(path, "rb") as f: indice = indice_jsonl(f); dato = recuperar(f, indice, (run_id, seq))`. Probado con campañas mezcladas, UTF-8, clave ausente, identidad duplicada, registro demasiado grande e índice que no corresponde a la identidad solicitada. / Tested with mixed runs, UTF-8, missing key, duplicate identity, oversized record and mismatched identity.
+
+**Límites / Limits:** solo JSONL sin comprimir e inmutable; gzip ordinario no permite el mismo acceso directo a bytes descomprimidos. Construir el índice exige una lectura inicial completa y memoria O(n) en número de registros, no en tamaño total de sus cargas; grandes índices pueden vivir en una base de datos. Invalidar al cambiar el archivo; si se guarda entre sesiones, vincularlo a una fuente versionada o hash comprobado. Validar identidad no autentica el contenido. No aceptar rutas arbitrarias desde mensajes; el archivo lo selecciona el programa autorizado. No se midió ahorro temporal. / Uncompressed immutable JSONL only; ordinary gzip does not offer the same direct access to decompressed bytes. Building the index requires an initial full scan and O(n) memory in record count, not total payload size; very large indexes may live in a database. Invalidate if the source changes, bind persistent indexes to verified source versions or hashes. Identity check does not authenticate content. Do not accept arbitrary paths from messages; authorized code chooses the source. No elapsed-time saving measured.
+
+## 23. Guardar un documento sin dejar escrito solo medio archivo / Save a document without leaving only half a file
+
+[Forja 17](../forja/historico/forja17/Forja17_Nucleo_AGIO_v1_2.py#L395-L407) prepara el estado en un temporal y lo reemplaza cuando está escrito; [Forja16](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L7323-L7329) sincroniza antes de publicar y después sincroniza el directorio. Adaptación pequeña para JSON en un sistema de archivos local compatible con POSIX/Linux, usando un temporal único junto al destino. / Writes state to a temporary file before replacement; Forge16 synchronizes before publication and then synchronizes the directory. Small adaptation for JSON on a compatible local POSIX/Linux filesystem, using a unique temporary file next to the destination.
+
+```python
+import json
+import os
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+def guardar_json(path, datos):
+    path = Path(path)
+    temporal = None
+    try:
+        with NamedTemporaryFile(mode="w", encoding="utf-8",
+                                dir=path.parent, delete=False) as f:
+            temporal = Path(f.name)
+            json.dump(datos, f, ensure_ascii=False, allow_nan=False)
+            f.write("\n")
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temporal, path)
+        fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+    finally:
+        if temporal is not None:
+            temporal.unlink(missing_ok=True)
+```
+
+Probado con archivo de ejemplo: escritura correcta, error de serialización (NaN), fallo simulado de `os.replace`, limpieza del temporal; en los dos fallos previos a sustituir, el original quedó byte a byte intacto. / Tested on a fixture: successful write, serialization error (NaN), simulated `os.replace` failure and temporary cleanup; both pre-replacement failures preserved original bytes.
+
+**Límites / Limits:** sustituye intencionadamente un archivo existente; elige un destino autorizado. No es copia de seguridad, historial de versiones, transacción multiarchivo ni bloqueo contra varios escritores. El nuevo archivo tiene los metadatos/permisos del temporal; si importan, preservarlos deliberadamente. Si la sincronización del directorio falla tras el reemplazo, el archivo nuevo puede estar visible aunque la función dé error; comprobar el estado, no repetir a ciegas. No se simuló un corte físico de energía ni se garantiza durabilidad en sistemas de archivos remotos. / Intentionally replaces an existing file; choose an authorized destination. Not a backup, version history, multi-file transaction or multi-writer lock. New file inherits temporary metadata/permissions; preserve deliberately if needed. If directory sync fails after replacement, the new file may be visible even though the function raises; check state rather than retry blindly. No physical power-loss test or durability guarantee on remote filesystems.
+
+
 ---
 
 Los cuatro fragmentos Python de esta página se probaron con datos pequeños el 01/01/2027: archivo por fragmentos, firma estable y rechazo de NaN, lectura del pico RSS y transiciones con ID ausentes. El lector Linux se prueba con campos simulados y una muestra del sistema actual; no se repitió ningún entrenamiento. Estos instrumentos son ejemplos, no una lista completa ni dependencias obligatorias. Los fragmentos adaptados se ofrecen para inspección y prueba; no son una biblioteca certificada. Puede haber otros instrumentos aún más pequeños y útiles en el código, los registros y las anotaciones históricas que esperan ser encontrados. / The four Python excerpts on this page were checked with small fixtures on 2027-01-01: chunked file hash, stable signature and NaN rejection, peak RSS reading and transitions with missing IDs. The Linux reader is tested with fixture fields and a sample from the current system; no training was rerun. These tools are examples, not a complete list or required dependencies. Adapted snippets are offered for inspection and testing, not as a certified library. Other, even smaller or more useful instruments may await discovery in the code, logs and historical notes.
