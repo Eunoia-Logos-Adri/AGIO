@@ -1,7 +1,7 @@
 # Atlas abierto del AGIO / AGIO Open Atlas
 
 **Primera edición / First edition: 2027-01-01 · Adri y Ayo · [CC0 1.0](../LICENSE)**  
-Alcance experimental / Experimental scope: Forjas 1–16, hasta / through 16-7C2.
+Alcance experimental / Experimental scope: Forjas 1–17, hasta / through 17 v1.2.
 
 ## Español
 
@@ -114,13 +114,30 @@ También en U88, al sumar normas L2 cuadradas por familia, `v_proj` representa e
 
 **Dónde:** [instrumentación de recuento y norma](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L4647-L4735), [eventos de la parte 07, seq 2175 y 2285](../experimentos/experimento_16/prueba_07c2/forja16_eventos_p07.jsonl.gz). [Instrumento de lectura](movimiento_observado.py) comprobado con los 96 updates, sin nuevos forwards/backwards. No se ha demostrado una relación causal con la regresión de lenguaje posterior, ni originalidad de la media cuadrática. [Investigación relacionada sobre estabilidad y embeddings](https://arxiv.org/abs/2409.07787) utiliza un criterio distinto; no es una validación de este indicador.
 
+### 13. ¿Puede una posibilidad escrita desaparecer en el arbitraje?
+
+Forja 17 conserva las propuestas originales del Constructor y las propuestas finales después de Centro 7C. En sus 29 fronteras entre épocas hay 8.439 decisiones por tensor; la primera frontera (291 casos) carece del LR original del Constructor, por lo que queda fuera de esta comparación.
+
+| Propuestas originales de bajar LR | Propuestas finales |
+|---|---:|
+| Mantener | 317 |
+| Subir | 169 |
+| Bajar | 0 |
+| **Total** | **486** |
+
+Recuento contrastado por época y nombre de tensor: `CONSTRUCTOR16.reglas_por_tensor.lr_original_constructor` frente a `CAMINO_PROPUESTA_EPOCA.decisiones.lr_anterior/lr_propuesto` (tolerancia relativa 10⁻¹²). En E21→E22, 8 mantener y 3 subir. El código contempla explícitamente bajar; sin embargo, el término `max(0, 0.98-FP32)*0.8` puede favorecer subir cuando es escasa la fracción de posiciones modificadas.
+
+**Dónde:** [código de arbitraje](../forja/historico/forja17/Forja17_AGIO_EUNOIA_v1_2.py#L4295-L4364), [ficha y registros reconstruibles](../experimentos/experimento_17/FICHA_EJECUCION.md), [diagnóstico y reparación candidata](../experimentos/experimento_17/planes_forja18/Forja18_Regalo_Zona_Pichi_y_Reparacion_LR_Acuerdo_2026-11-20.md).
+
+**Transferible:** registrar propuesta, decisión final, autorización y actuación por separado; comparar las transiciones por identidad estable. Una opción presente en el código no garantiza que llegue al punto de decisión. No se demuestra que aceptar las 486 bajadas hubiera mejorado el modelo, ni que todas las bajadas fueran imposibles en otros momentos. No se ha ejecutado el parche candidato.
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
 - [Registros auxiliares de 7C2](../experimentos/experimento_16/prueba_07c2/README.md): Entendimiento, Camino, contexto físico, propuestas, observaciones y actuaciones.
 - [Cimiento](../cimiento/) y [espacio compartido](../compartido/): procedencia documental, ideas, rectificaciones y aportaciones diversas.
 
-Esta edición se apoya en el [estado del repositorio contrastado](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Se revisaron fuentes y registros archivados; no se repitieron entrenamientos ni se estableció prioridad científica. Las campañas posteriores podrán añadir caminos cuando sus evidencias se publiquen. Las correcciones son bienvenidas.
+Los ejemplos 1–12 se apoyan en el [estado del repositorio contrastado](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). El ejemplo 13 se apoya en los [registros recuperados de Forja 17](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Se revisaron fuentes y registros archivados; no se repitieron entrenamientos ni se estableció prioridad científica. Las campañas posteriores podrán añadir caminos cuando sus evidencias se publiquen. Las correcciones son bienvenidas.
 
 ## English
 
@@ -233,12 +250,29 @@ Also at U88, summing squared L2 norms by family, `v_proj` accounts for 61.55% of
 
 **Where:** [count and norm instrumentation](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L4647-L4735), [event part 07, seq 2175 and 2285](../experimentos/experimento_16/prueba_07c2/forja16_eventos_p07.jsonl.gz). [Reading tool](movimiento_observado.py) tested with the 96 archived updates, without new forwards/backwards. No causal link to subsequent language regression or originality of RMS is established. [Related research on stability and embeddings](https://arxiv.org/abs/2409.07787) uses a different criterion; it does not validate this indicator.
 
+### 13. Can an option written into code disappear through arbitration?
+
+Forge 17 preserves the Constructor's original proposals and final proposals after Center 7C. Its 29 epoch boundaries contain 8,439 per-tensor decisions; the first boundary (291 cases) lacks the Constructor's original LR, so is excluded from this comparison.
+
+| Original proposals to decrease LR | Final proposals |
+|---|---:|
+| Hold | 317 |
+| Increase | 169 |
+| Decrease | 0 |
+| **Total** | **486** |
+
+Counts cross-checked by epoch and tensor name: `CONSTRUCTOR16.reglas_por_tensor.lr_original_constructor` versus `CAMINO_PROPUESTA_EPOCA.decisiones.lr_anterior/lr_propuesto` (relative tolerance 10⁻¹²). At E21→E22, eight holds and three increases. The code explicitly supports decreasing LR; however, the term `max(0, 0.98-FP32)*0.8` can favor an increase when the fraction of modified positions is small.
+
+**Where:** [arbitration source](../forja/historico/forja17/Forja17_AGIO_EUNOIA_v1_2.py#L4295-L4364), [run sheet and reconstructable records](../experimentos/experimento_17/FICHA_EJECUCION.md), [diagnosis and candidate repair](../experimentos/experimento_17/planes_forja18/Forja18_Regalo_Zona_Pichi_y_Reparacion_LR_Acuerdo_2026-11-20.md).
+
+**Transferable lesson:** record proposal, final decision, authorization and action separately; compare transitions by stable identity. An option present in code is not guaranteed to reach the decision point. This does not establish that accepting the 486 decreases would have improved the model, or that decreases were impossible at other times. The candidate patch has not been run.
+
 ### Other paths
 
 - [Historical Forges](../forja/historico/README.md): code, version differences, runs and unperformed trials.
 - [7C2 auxiliary records](../experimentos/experimento_16/prueba_07c2/README.md): Understanding, Path, physical context, proposals, observations and actions.
 - [Foundation](../cimiento/) and [shared space](../compartido/): documentary provenance, ideas, corrections and diverse contributions.
 
-This edition draws on the [checked repository snapshot](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Archived sources and records were reviewed; training was not reproduced and scientific priority was not established. Later campaigns may add paths when their evidence is published. Corrections are welcome.
+Examples 1–12 draw on the [checked repository snapshot](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Example 13 draws on [recovered Forge 17 records](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Archived sources and records were reviewed; training was not reproduced and scientific priority was not established. Later campaigns may add paths when their evidence is published. Corrections are welcome.
 
 *Que descubrir una parte no requiera conocer el todo. / May discovering a part not require knowing the whole.*
