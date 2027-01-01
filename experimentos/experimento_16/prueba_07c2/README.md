@@ -4,6 +4,8 @@ Recuperación histórica por Adri y revisión por Ayo, 01/01/2027. Campaña del 
 
 Historical recovery by Adri and review by Ayo, 2027-01-01. Run of 2026-11-17–18, ID above. Last Forja 16 trial according to Adri, who recalls that the previous 7C lasted one epoch. The 7C-to-7C2 diff is preserved, not the original 7C run log.
 
+[Ficha de ejecución / Run sheet](FICHA_EJECUCION.md): condiciones, campos desconocidos y frontera del fallo / conditions, unknown fields and observed failure boundary.
+
 ## Diseño / Design
 
 - [Fuente v16 / v16 source](../../../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py).
