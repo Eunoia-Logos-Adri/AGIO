@@ -44,13 +44,17 @@ La Forja 16-7C2 registra un actualizador FP32 directo con 291 tensores únicos y
 
 En la misma campaña, entre E21/U84 y E22/U88, el segundo valor del par de loss terminal pasa de 1,6136 a 1,7609; un testigo interno de 128 tokens pasa de 1,848753 a 14,747169. El registro conserva también deterioro de las generaciones al cierre E22 y repetición extrema en E23–24.
 
-**Dónde:** [ficha del fallo y referencias exactas](../experimentos/experimento_16/prueba_07c2/FICHA_EJECUCION.md), [eventos de la parte 07](../experimentos/experimento_16/prueba_07c2/forja16_eventos_p07.jsonl.gz). Los testigos son internos al Cimiento; las pérdidas pueden corresponder a estados distintos. No se conoce la causa ni el comienzo exacto de la regresión.
+**Dónde:** [ficha del fallo y referencias exactas](../experimentos/experimento_16/prueba_07c2/FICHA_EJECUCION.md), [eventos de la parte 07](../experimentos/experimento_16/prueba_07c2/forja16_eventos_p07.jsonl.gz). La pérdida de los bloques se mide antes del update; los testigos, después de la época. No se conoce la causa ni el comienzo exacto de la regresión.
+
+Al releer los eventos `TESTIGOS_LOSS` (seq 2180, 2290, 2401), aparece otro contraste: las medias aritméticas de los cuatro testigos internos fueron 2,442 → 14,775 → 9,299 en E21–E23; las de los cuatro denominados externos, 3,310 → 3,283 → 6,738. Los cuatro externos mejoraron individualmente en E22 mientras los cuatro internos empeoraban. El código [evalúa esos fragmentos sin actualizar pesos](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L6770-L6814); son textos cortos y la ausencia literal del Cimiento no garantiza independencia semántica. Permite preguntar por qué diferentes testigos discrepan, no concluir que la generalización mejoró.
 
 ### 5. ¿Cuánto comportamiento cambia aunque apenas cambie una puntuación?
 
 El informe final archivado del Experimento 6 compara GPQA Diamond: 49/198 aciertos del modelo base frente a 51/198 del checkpoint. Registra 12 respuestas que pasan de incorrectas a correctas, 10 en sentido contrario y 47 predicciones top-1 distintas. Un saldo de +2 no describe toda esa trayectoria.
 
 **Dónde:** [auditoría y nota del Experimento 6](../experimentos/EXPERIMENTO6_logs-gpqas_exp6.txt#L5142-L5165), [código del comparador y apuntes de control](../experimentos/experimento_12/apuntes_GPQA_control.txt#L81-L180). Son cifras consignadas en un informe, no reevaluadas pregunta por pregunta para esta edición. El margen entre opciones no prueba calibración ni inteligencia; tampoco se identifica una intervención causal.
+
+Otro ejemplo: en el [Experimento 9, checkpoint 12](../experimentos/Experimento8%20y%20%3E9%3C#L644-L682), los aciertos registrados bajan de 49 a 39/198 y el GAP medio sube de 0,607316 a 0,645891. Un mayor margen de la opción ganadora no equivale a mayor exactitud. Es una comparación de auditoría archivada, no una nueva evaluación independiente.
 
 ### 6. ¿Puede continuar una investigación con documentos, sin compartir memoria interna?
 
@@ -81,6 +85,12 @@ Con LR=1,0, Forja 8 registra en sus dos primeras actualizaciones pérdidas de 1,
 El protocolo histórico Z6 registra tres sondeos de una actualización de entrenamiento FP32: THP global `madvise`, 1.331,72 s; páginas de 1 MiB, 1.122,55 s; páginas de 2 MiB, 1.015,28 s. La diferencia observada entre el primero y el último es de 316,44 s (23,76 % menos tiempo), con pérdida, norma de gradiente y cambio de parámetros declarados iguales en el protocolo.
 
 **Dónde:** [mediciones y límites](../experimentos/experimento_10/PROTOCOLO_ARRANQUE.TXT#L135-L155), [documentación de Linux](https://docs.kernel.org/admin-guide/mm/transhuge.html). THP es una técnica conocida para reducir costes de traducción de memoria. El caso aporta medidas en una carga concreta; hubo una ejecución por configuración y falta reproducirlas, verificar igualdad exacta del estado y medir variabilidad. No es una promesa de ahorro en otra máquina ni una instrucción para modificar su configuración.
+
+### 11. ¿Cuánto cuesta observar la actualización?
+
+En los 96 eventos `ACTUALIZADOR_FASES_C2` de 7C2, la suma de `total_step_s` es 6.527,88 s. Las fases de métricas previas y posteriores suman 4.704,29 s (72,1 %), preparación FP64 1.097,02 s (16,8 %) y escritura FP32 429,53 s (6,6 %). El resto corresponde a observador y otros tiempos. El precheck se contabiliza aparte (928,92 s). No son porcentajes de todo el entrenamiento.
+
+**Dónde:** [instrumentación](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L4555-L4680), [eventos y reconstrucción](../experimentos/experimento_16/prueba_07c2/README.md). Sumar `fases_s` y `total_step_s` por update sin sumar dos veces los mismos tiempos. Existe una diferencia medible entre escribir y observar los pesos. No promete ahorro al retirar instrumentación: habría que medir qué conocimiento se perdería y cuál puede reutilizarse.
 
 ### Otros caminos
 
@@ -131,13 +141,17 @@ Forge 16-7C2 records a direct FP32 updater with 291 unique tensors and an indivi
 
 In the same run, between E21/U84 and E22/U88, the second value of the logged terminal loss pair goes from 1.6136 to 1.7609; one internal 128-token witness goes from 1.848753 to 14.747169. Records also preserve degraded generation at E22 closure and extreme repetition at E23–24.
 
-**Where:** [observed failure and exact references](../experimentos/experimento_16/prueba_07c2/FICHA_EJECUCION.md), [event part 07](../experimentos/experimento_16/prueba_07c2/forja16_eventos_p07.jsonl.gz). The witnesses are internal to the Foundation; the losses may refer to different states. The cause and exact onset of regression remain unknown.
+**Where:** [observed failure and exact references](../experimentos/experimento_16/prueba_07c2/FICHA_EJECUCION.md), [event part 07](../experimentos/experimento_16/prueba_07c2/forja16_eventos_p07.jsonl.gz). Block loss is measured before the update; witnesses are measured after the epoch. The cause and exact onset of regression remain unknown.
+
+Re-reading the `TESTIGOS_LOSS` events (seq 2180, 2290, 2401) reveals a further contrast: arithmetic means for the four internal witnesses were 2.442 → 14.775 → 9.299 across E21–E23; for the four designated external witnesses, 3.310 → 3.283 → 6.738. All four external witnesses individually improved in E22 while all four internal witnesses worsened. The source [evaluates those passages without updating weights](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L6770-L6814); they are short passages and literal absence from the Foundation does not guarantee semantic independence. This invites investigation of conflicting witnesses, not a conclusion that generalization improved.
 
 ### 5. How much behavior changes when a score barely moves?
 
 Experiment 6's archived final GPQA Diamond report compares 49/198 correct answers for the base model with 51/198 for the checkpoint. It records 12 incorrect-to-correct transitions, 10 correct-to-incorrect transitions and 47 changed top-1 predictions. A net gain of 2 does not describe the complete trajectory.
 
 **Where:** [Experiment 6 audit and note](../experimentos/EXPERIMENTO6_logs-gpqas_exp6.txt#L5142-L5165), [comparison code and control notes](../experimentos/experimento_12/apuntes_GPQA_control.txt#L81-L180). These figures are reported in an archived audit, not independently reevaluated question by question for this edition. The option score margin does not establish calibration or intelligence; no causal intervention is identified.
+
+Another example: in [Experiment 9, checkpoint 12](../experimentos/Experimento8%20y%20%3E9%3C#L644-L682), reported accuracy drops from 49 to 39/198 while the mean GAP rises from 0.607316 to 0.645891. A greater winning-option margin does not imply greater accuracy. This is an archived audit comparison, not a new independent evaluation.
 
 ### 6. Can research continue through documents without shared internal memory?
 
@@ -168,6 +182,12 @@ At LR=1.0, Forge 8 records first- and second-update losses of 1.9415 and 12.1964
 The historical Z6 protocol records three measurements of an FP32 training update: global THP `madvise`, 1,331.72 s; 1 MiB pages, 1,122.55 s; 2 MiB pages, 1,015.28 s. The observed difference between the first and last is 316.44 s (23.76% less time), with equal loss, gradient norm and parameter change reported in the protocol.
 
 **Where:** [measurements and limitations](../experimentos/experimento_10/PROTOCOLO_ARRANQUE.TXT#L135-L155), [Linux documentation](https://docs.kernel.org/admin-guide/mm/transhuge.html). THP is a known technique for reducing memory address translation costs. This case provides measurements under a specific workload; there was one run per configuration. Repetition, exact state equality and variability remain to be checked. It does not promise savings on another machine or prescribe changing its configuration.
+
+### 11. How much does observing the update cost?
+
+Across the 96 7C2 `ACTUALIZADOR_FASES_C2` events, summed `total_step_s` is 6,527.88 s. Pre- and post-update measurement phases account for 4,704.29 s (72.1%), FP64 preparation for 1,097.02 s (16.8%), and FP32 writing for 429.53 s (6.6%). The rest is observer and other time. Precheck is counted separately (928.92 s). These are not percentages of the entire training run.
+
+**Where:** [instrumentation](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L4555-L4680), [events and reconstruction](../experimentos/experimento_16/prueba_07c2/README.md). Sum `fases_s` and `total_step_s` by update without double-counting the same time. There is a measurable difference between writing and observing weights. This does not promise savings from removing instrumentation: we would need to measure what knowledge would be lost and what could be reused.
 
 ### Other paths
 
