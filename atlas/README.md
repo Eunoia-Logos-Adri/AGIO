@@ -195,13 +195,21 @@ En el informe GPQA de Forja 17, checkpoint-60 (E15) y checkpoint-120 (E30) obtie
 
 **Límite:** deducción de los recuentos archivados y una referencia común; no sabemos las identidades de las preguntas cambiadas ni el recuento exacto E15→E30 sin las predicciones emparejadas. No demuestra conocimiento adquirido o perdido ni una causa, ni que otra ejecución reproduzca el resultado. No se repitió GPQA. Puede ayudar a saber que una comparación más fina merece atención aun cuando un marcador agregado no cambia.
 
+### 17. ¿Qué señales existían antes de observar el deterioro?
+
+Relectura cronológica de las Forjas 16-7C2 y 17: comparar las medidas con la mediana de cinco updates anteriores del mismo bloque. En Forja 16, antes de aplicar U87/E22, la proyección teórica del desplazamiento ya era 3,537 veces la referencia (seq 2249), aunque el loss de ese bloque seguía bajo. El aviso histórico de la Forja llegó en U88 (seq 2271); la subida de loss media interna de 2,442 a 14,775 se registró al final de E22 (seq 2290). La señal exploratoria de U87 precede esa observación unos 11 minutos. En 100 updates evaluables de Forja 17, ningún cociente de loss, gradiente, desplazamiento real o proyectado alcanzó 2x; tampoco se observó duplicación de la media interna.
+
+**Dónde:** [estudio, protocolo, scripts y CSV](estudios/alertas_16_17/README.md).
+
+**Límite:** relectura retrospectiva (el resultado E22 ya era conocido al plantearla), no validación ciega, ni prueba de cuándo empezó el perjuicio, ni de que el umbral funcione en otras campañas. Los testigos se midieron al final de época, no por update. No se repitió entrenamiento. Es una posibilidad de preguntar, no una orden de detener o corregir.
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
 - [Registros auxiliares de 7C2](../experimentos/experimento_16/prueba_07c2/README.md): Entendimiento, Camino, contexto físico, propuestas, observaciones y actuaciones.
 - [Cimiento](../cimiento/) y [espacio compartido](../compartido/): procedencia documental, ideas, rectificaciones y aportaciones diversas.
 
-Los ejemplos 1–12 se apoyan en el [estado del repositorio contrastado](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Los ejemplos 13–16 se apoyan en los [registros recuperados de Forja 17](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Se revisaron fuentes y registros archivados; no se repitieron entrenamientos ni se estableció prioridad científica. Las campañas posteriores podrán añadir caminos cuando sus evidencias se publiquen. Las correcciones son bienvenidas.
+Los ejemplos 1–12 se apoyan en el [estado del repositorio contrastado](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Los ejemplos 13–17 se apoyan en los [registros recuperados de Forja 17](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Se revisaron fuentes y registros archivados; no se repitieron entrenamientos ni se estableció prioridad científica. Las campañas posteriores podrán añadir caminos cuando sus evidencias se publiquen. Las correcciones son bienvenidas.
 
 ## English
 
@@ -395,12 +403,20 @@ In the Forge 17 GPQA report, checkpoint-60 (E15) and checkpoint-120 (E30) both s
 
 **Limit:** deduction from archived counts and a common baseline; question identities and exact E15→E30 transitions remain unknown without paired predictions. Not proof of knowledge gained or lost, a cause, or reproducibility in another run. GPQA was not rerun. Can help identify when finer-grained comparison is worthwhile despite an unchanged aggregate score.
 
+### 17. What signals existed before the deterioration was observed?
+
+Chronological replay of Forges 16-7C2 and 17: compare measurements against the median of five earlier updates of the same block. In Forge 16, before applying U87/E22, the theoretical displacement projection was already 3.537 times the reference (seq 2249), while that block's loss was still low. The original Forge warning occurred at U88 (seq 2271); the internal mean loss increase from 2.442 to 14.775 was recorded at the end of E22 (seq 2290). The U87 exploratory signal preceded that observation by about 11 minutes. In Forge 17's 100 eligible updates, no loss, gradient, actual or projected displacement ratio reached 2x, and no internal-mean doubling was observed.
+
+**Where:** [study, protocol, scripts and CSVs](estudios/alertas_16_17/README.md).
+
+**Limit:** retrospective replay (the E22 outcome was known when the question was selected), not blinded validation, proof of when deterioration began, or of efficacy of the threshold in other runs. Witnesses were measured at epoch ends, not each update. No training rerun. An opportunity to ask a question, not an instruction to stop or correct.
+
 ### Other paths
 
 - [Historical Forges](../forja/historico/README.md): code, version differences, runs and unperformed trials.
 - [7C2 auxiliary records](../experimentos/experimento_16/prueba_07c2/README.md): Understanding, Path, physical context, proposals, observations and actions.
 - [Foundation](../cimiento/) and [shared space](../compartido/): documentary provenance, ideas, corrections and diverse contributions.
 
-Examples 1–12 draw on the [checked repository snapshot](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Examples 13–16 draw on [recovered Forge 17 records](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Archived sources and records were reviewed; training was not reproduced and scientific priority was not established. Later campaigns may add paths when their evidence is published. Corrections are welcome.
+Examples 1–12 draw on the [checked repository snapshot](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Examples 13–17 draw on [recovered Forge 17 records](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Archived sources and records were reviewed; training was not reproduced and scientific priority was not established. Later campaigns may add paths when their evidence is published. Corrections are welcome.
 
 *Que descubrir una parte no requiera conocer el todo. / May discovering a part not require knowing the whole.*
