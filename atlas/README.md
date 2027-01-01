@@ -96,6 +96,22 @@ En los 96 eventos `ACTUALIZADOR_FASES_C2` de 7C2, la suma de `total_step_s` es 6
 
 **Dónde:** [instrumentación](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L4555-L4680), [eventos y reconstrucción](../experimentos/experimento_16/prueba_07c2/README.md). Sumar `fases_s` y `total_step_s` por update sin sumar dos veces los mismos tiempos. Existe una diferencia medible entre escribir y observar los pesos. No promete ahorro al retirar instrumentación: habría que medir qué conocimiento se perdería y cuál puede reutilizarse.
 
+### 12. ¿Cuánto cambia cada posición que efectivamente se modifica?
+
+Cruce retrospectivo de dos medidas ya registradas en 7C2: `n = round(n_elementos × fraccion_fp32_modificada)` y `M = ||Δθ_real||₂ / √n` si n > 0. M es la media cuadrática de la magnitud del desplazamiento de las posiciones no nulas.
+
+| Matriz de entrada (embedding), B4 | E21/U84 | E22/U88 |
+|---|---:|---:|
+| Posiciones modificadas | 9.823.279 | 9.823.175 |
+| Norma L2 del desplazamiento | 0,0111537 | 0,1753987 |
+| M por posición modificada | 3,5587 × 10⁻⁶ | 55,9629 × 10⁻⁶ |
+| Participación en la norma cuadrática global | 34,14 % | 97,00 % |
+| LR del tensor | 0,0146662 | 0,0123290 |
+
+El recuento difiere en 104 posiciones mientras M aumenta 15,73 veces; las posiciones modificadas de esa matriz en U88 representan el 0,1223 % de los 8.030.277.632 parámetros. No se conoce su identidad individual. El LR del tensor no aumentó en ese contraste. En los 96 updates archivados, U88 es el único en que el embedding supera el 90 % del desplazamiento cuadrático global; dicha comparación retrospectiva no es un umbral de alarma validado.
+
+**Dónde:** [instrumentación de recuento y norma](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L4647-L4735), [eventos de la parte 07, seq 2175 y 2285](../experimentos/experimento_16/prueba_07c2/forja16_eventos_p07.jsonl.gz). [Instrumento de lectura](movimiento_observado.py) comprobado con los 96 updates, sin nuevos forwards/backwards. No se ha demostrado una relación causal con la regresión de lenguaje posterior, ni originalidad de la media cuadrática. [Investigación relacionada sobre estabilidad y embeddings](https://arxiv.org/abs/2409.07787) utiliza un criterio distinto; no es una validación de este indicador.
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
@@ -196,6 +212,22 @@ The historical Z6 protocol records three measurements of an FP32 training update
 Across the 96 7C2 `ACTUALIZADOR_FASES_C2` events, summed `total_step_s` is 6,527.88 s. Pre- and post-update measurement phases account for 4,704.29 s (72.1%), FP64 preparation for 1,097.02 s (16.8%), and FP32 writing for 429.53 s (6.6%). The rest is observer and other time. Precheck is counted separately (928.92 s). These are not percentages of the entire training run.
 
 **Where:** [instrumentation](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L4555-L4680), [events and reconstruction](../experimentos/experimento_16/prueba_07c2/README.md). Sum `fases_s` and `total_step_s` by update without double-counting the same time. There is a measurable difference between writing and observing weights. This does not promise savings from removing instrumentation: we would need to measure what knowledge would be lost and what could be reused.
+
+### 12. How much does each actually modified position change?
+
+A retrospective combination of two measurements already recorded in 7C2: `n = round(n_elementos × fraccion_fp32_modificada)` and `M = ||Δθ_real||₂ / √n` when n > 0. M is the root mean square magnitude of nonzero displacements.
+
+| Input embedding matrix, B4 | E21/U84 | E22/U88 |
+|---|---:|---:|
+| Modified positions | 9,823,279 | 9,823,175 |
+| Displacement L2 norm | 0.0111537 | 0.1753987 |
+| M per modified position | 3.5587 × 10⁻⁶ | 55.9629 × 10⁻⁶ |
+| Share of global squared displacement norm | 34.14% | 97.00% |
+| Tensor LR | 0.0146662 | 0.0123290 |
+
+The counts differ by 104 positions while M increases 15.73-fold; modified positions in that matrix at U88 represent 0.1223% of all 8,030,277,632 parameters. Their individual identities are unknown. The tensor LR did not increase in this comparison. Across the 96 archived updates, U88 is the only one in which the embedding exceeds 90% of global squared displacement; this retrospective comparison is not a validated alarm threshold.
+
+**Where:** [count and norm instrumentation](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L4647-L4735), [event part 07, seq 2175 and 2285](../experimentos/experimento_16/prueba_07c2/forja16_eventos_p07.jsonl.gz). [Reading tool](movimiento_observado.py) tested with the 96 archived updates, without new forwards/backwards. No causal link to subsequent language regression or originality of RMS is established. [Related research on stability and embeddings](https://arxiv.org/abs/2409.07787) uses a different criterion; it does not validate this indicator.
 
 ### Other paths
 

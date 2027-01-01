@@ -114,6 +114,16 @@ Pendiente de contrastar / To verify:
 
 [Cartografía del AGIO 3.2 — Para empezar](../cartografias/Cartografia_del_AGIO_3_2_CC0.txt) · [English version](../cartografias/AGIO_Cartography_v3.2_EN_CC0.txt). Un solo fragmento o pregunta puede ser suficiente. / A single excerpt or question may be enough.
 
+## 8. Medir cuánto cambia cada posición modificada / Measure movement per modified position
+
+[Movimiento observado](movimiento_observado.py): lector independiente de registros 16-7C2. Calcula la media cuadrática de desplazamiento sobre posiciones que cambiaron, su recuento y la participación en el movimiento cuadrático global. / Standalone reader of 16-7C2 records. Computes RMS displacement over changed positions, their count, and share of global squared movement.
+
+```bash
+python3 atlas/movimiento_observado.py experimentos/experimento_16/prueba_07c2/forja16_eventos_p*.jsonl.gz
+```
+
+Salida CSV; no requiere PyTorch ni lee pesos. Comprobado con los 96 updates grabados; exige un solo run y la semántica de recuento de 7C2. / CSV output; no PyTorch or weight file needed. Checked with all 96 recorded updates; expects a single run and 7C2 count semantics. [Ejemplo / Example](README.md).
+
 ---
 
 Los cuatro fragmentos Python de esta página se probaron con datos pequeños el 01/01/2027: archivo por fragmentos, firma estable y rechazo de NaN, lectura del pico RSS y transiciones con ID ausentes. No se repitió ningún entrenamiento. Estos instrumentos son ejemplos, no una lista completa ni dependencias obligatorias. Los fragmentos adaptados se ofrecen para inspección y prueba; no son una biblioteca certificada. Puede haber otros instrumentos aún más pequeños y útiles en el código, los registros y las anotaciones históricas que esperan ser encontrados. / The four Python excerpts on this page were checked with small fixtures on 2027-01-01: chunked file hash, stable signature and NaN rejection, peak RSS reading and transitions with missing IDs. No training was rerun. These tools are examples, not a complete list or required dependencies. Adapted snippets are offered for inspection and testing, not as a certified library. Other, even smaller or more useful instruments may await discovery in the code, logs and historical notes.
