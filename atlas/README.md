@@ -110,6 +110,8 @@ Cruce retrospectivo de dos medidas ya registradas en 7C2: `n = round(n_elementos
 
 El recuento difiere en 104 posiciones mientras M aumenta 15,73 veces; las posiciones modificadas de esa matriz en U88 representan el 0,1223 % de los 8.030.277.632 parámetros. No se conoce su identidad individual. El LR del tensor no aumentó en ese contraste. En los 96 updates archivados, U88 es el único en que el embedding supera el 90 % del desplazamiento cuadrático global; dicha comparación retrospectiva no es un umbral de alarma validado.
 
+También en U88, al sumar normas L2 cuadradas por familia, `v_proj` representa el 61,55 % del gradiente cuadrático global pero el 0,83 % del desplazamiento cuadrático global; el embedding representa el 22,40 % y 97,00 %, respectivamente. Con LR individuales, la distribución del gradiente y la del movimiento son observaciones diferentes. Ninguna permite deducir por sí sola la ubicación del conocimiento.
+
 **Dónde:** [instrumentación de recuento y norma](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L4647-L4735), [eventos de la parte 07, seq 2175 y 2285](../experimentos/experimento_16/prueba_07c2/forja16_eventos_p07.jsonl.gz). [Instrumento de lectura](movimiento_observado.py) comprobado con los 96 updates, sin nuevos forwards/backwards. No se ha demostrado una relación causal con la regresión de lenguaje posterior, ni originalidad de la media cuadrática. [Investigación relacionada sobre estabilidad y embeddings](https://arxiv.org/abs/2409.07787) utiliza un criterio distinto; no es una validación de este indicador.
 
 ### Otros caminos
@@ -226,6 +228,8 @@ A retrospective combination of two measurements already recorded in 7C2: `n = ro
 | Tensor LR | 0.0146662 | 0.0123290 |
 
 The counts differ by 104 positions while M increases 15.73-fold; modified positions in that matrix at U88 represent 0.1223% of all 8,030,277,632 parameters. Their individual identities are unknown. The tensor LR did not increase in this comparison. Across the 96 archived updates, U88 is the only one in which the embedding exceeds 90% of global squared displacement; this retrospective comparison is not a validated alarm threshold.
+
+Also at U88, summing squared L2 norms by family, `v_proj` accounts for 61.55% of global squared gradient norm but 0.83% of global squared displacement; the embedding accounts for 22.40% and 97.00%, respectively. With individual learning rates, gradient distribution and movement distribution are distinct observations. Neither alone identifies where knowledge resides.
 
 **Where:** [count and norm instrumentation](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L4647-L4735), [event part 07, seq 2175 and 2285](../experimentos/experimento_16/prueba_07c2/forja16_eventos_p07.jsonl.gz). [Reading tool](movimiento_observado.py) tested with the 96 archived updates, without new forwards/backwards. No causal link to subsequent language regression or originality of RMS is established. [Related research on stability and embeddings](https://arxiv.org/abs/2409.07787) uses a different criterion; it does not validate this indicator.
 
