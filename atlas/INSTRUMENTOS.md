@@ -134,6 +134,36 @@ python3 atlas/memoria_linux.py --pid 1234
 
 Versión autónoma para el Atlas: Puente, basada en la [función de observación de RAM de Forja 16-7C2](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L1764-L1781). Devuelve JSON en bytes y separa RSS anónima, RSS respaldada por archivos, pico RSS de vida del proceso, swap y `MemAvailable` del host. `VmHWM` es el pico desde el inicio del proceso, no de un update; las páginas de archivo no equivalen a activaciones; `MemAvailable` no es un límite de cgroup ni una garantía contra OOM. / Standalone Atlas version by Puente, based on the [Forja 16-7C2 RAM observer](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L1764-L1781). Returns JSON in bytes and separates anonymous RSS, file-backed RSS, process-lifetime peak RSS, swap and host `MemAvailable`. `VmHWM` is the peak since process start, not per update; file-backed pages are not activations; `MemAvailable` is not a cgroup limit or an OOM guarantee.
 
+
+## 10. Comparar tasas de aprendizaje sin recorrer otra vez los gradientes / Compare learning rates without rescanning gradients
+
+La Forja 16-7C2 conserva las normas de los gradientes por componente. Para un paso SGD directo con un LR escalar por componente disjunto, si el gradiente queda fijo, se pueden comparar vectores de LR sin crear los desplazamientos completos ni ejecutar otro forward/backward. Basta con guardar una norma por componente:
+
+```text
+G_i = ||g_i||₂
+D   = sqrt(sum_i (LR_i * G_i)^2)
+T   = -sum_i LR_i * G_i^2
+R   = D / ||theta||₂
+```
+
+D es la norma del desplazamiento teórico y T el término lineal del cambio de loss, no la pérdida resultante. R requiere la norma de los pesos del estado de referencia. Para el modelo histórico con 291 tensores, cada nuevo vector necesita combinar 291 normas ya observadas, no volver a recorrer 8.030.277.632 coordenadas. El coste de obtener las normas inicialmente sigue existiendo. No hay un ahorro temporal medido para esta comparación.
+
+Forge 16-7C2 retains gradient norms per component. For direct SGD with one scalar LR per disjoint component and a fixed gradient, alternative LR vectors can be compared without creating full displacement tensors or performing another forward/backward pass. D is the theoretical displacement norm, T is the linear loss-change term rather than the resulting loss, and R requires the weight norm at the reference state. For the historical 291-tensor model, each new vector combines 291 previously measured norms instead of rescanning all 8,030,277,632 coordinates. The initial gradient-norm computation is still needed. No elapsed-time saving has been measured for this comparison.
+
+**Ejemplo comprobado / Checked example:** g₁=(3,4), g₂=(0,12), por tanto / hence G₁=5, G₂=12.
+
+| LR₁, LR₂ | D | T |
+| --- | ---: | ---: |
+| 0.1, 0.01 | 0.5141984 | −3.94 |
+| 0.05, 0.02 | 0.3465545 | −4.13 |
+
+La segunda propuesta tiene menor movimiento teórico y un término lineal más negativo. Se comprobaron los resultados con el vector explícito de cuatro coordenadas y con las normas. Eso no demuestra que la segunda propuesta tenga menor loss real. No se repitió entrenamiento. / The second proposal has smaller theoretical movement and a more negative linear term. Results were checked against both explicit four-coordinate displacements and the norm-based calculation. This does not establish lower actual loss for the second proposal. No training was rerun.
+
+**Fuentes / Sources:** [función de pulso teórico / theoretical pulse function](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L5589-L5605), [comparación de propuestas / proposal comparison](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L5817-L5832), [términos teóricos y físicos separados / separate theoretical and physical terms](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L4628-L4659).
+
+**Límites / Limits:** no sustituye la medida del movimiento FP32 efectivo, ni la evaluación, ni predice gradientes futuros. Con momentum, AdamW, clipping dependiente de la propuesta u otras transformaciones, debe obtenerse la expresión correspondiente; no dar por hecho que esta fórmula se conserva. Comparar usando el mismo estado, gradiente y componentes completos; la guardia histórica también usa una norma de pesos previamente medida y por ello su predicción relativa es aproximada. / Does not replace measured FP32 movement or evaluation, or predict future gradients. Momentum, AdamW, proposal-dependent clipping or other transformations require their corresponding expressions; do not assume this formula still applies. Compare using the same state, gradient and complete components; the historical guard also uses a previously measured weight norm, so its relative estimate is approximate.
+
+
 ---
 
 Los cuatro fragmentos Python de esta página se probaron con datos pequeños el 01/01/2027: archivo por fragmentos, firma estable y rechazo de NaN, lectura del pico RSS y transiciones con ID ausentes. El lector Linux se prueba con campos simulados y una muestra del sistema actual; no se repitió ningún entrenamiento. Estos instrumentos son ejemplos, no una lista completa ni dependencias obligatorias. Los fragmentos adaptados se ofrecen para inspección y prueba; no son una biblioteca certificada. Puede haber otros instrumentos aún más pequeños y útiles en el código, los registros y las anotaciones históricas que esperan ser encontrados. / The four Python excerpts on this page were checked with small fixtures on 2027-01-01: chunked file hash, stable signature and NaN rejection, peak RSS reading and transitions with missing IDs. The Linux reader is tested with fixture fields and a sample from the current system; no training was rerun. These tools are examples, not a complete list or required dependencies. Adapted snippets are offered for inspection and testing, not as a certified library. Other, even smaller or more useful instruments may await discovery in the code, logs and historical notes.
