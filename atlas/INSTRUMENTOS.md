@@ -539,6 +539,90 @@ Probado con archivo de ejemplo: escritura correcta, error de serialización (NaN
 **Límites / Limits:** sustituye intencionadamente un archivo existente; elige un destino autorizado. No es copia de seguridad, historial de versiones, transacción multiarchivo ni bloqueo contra varios escritores. El nuevo archivo tiene los metadatos/permisos del temporal; si importan, preservarlos deliberadamente. Si la sincronización del directorio falla tras el reemplazo, el archivo nuevo puede estar visible aunque la función dé error; comprobar el estado, no repetir a ciegas. No se simuló un corte físico de energía ni se garantiza durabilidad en sistemas de archivos remotos. / Intentionally replaces an existing file; choose an authorized destination. Not a backup, version history, multi-file transaction or multi-writer lock. New file inherits temporary metadata/permissions; preserve deliberately if needed. If directory sync fails after replacement, the new file may be visible even though the function raises; check state rather than retry blindly. No physical power-loss test or durability guarantee on remote filesystems.
 
 
+
+## 24. Medir una media temporal sin confundir frecuencia de lectura con duración / Measure a time average without confusing sampling frequency with duration
+
+[Forja 16-7C2](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L2005-L2037) acumula el área aproximada de MemAvailable usando el tiempo transcurrido entre muestras (regla del trapecio), no solo su media aritmética. Adaptación para analizar temperatura, potencia, caudal u otras series de medición registradas: descarta intervalos con datos ausentes o huecos mayores que el límite especificado y conserva la cobertura. / Accumulates approximate MemAvailable area using elapsed time between samples (trapezoidal rule), not merely arithmetic mean. Adaptation for analyzing recorded temperature, power, flow or other measurement series: excludes intervals with missing endpoints or gaps longer than the specified bound, and preserves coverage.
+
+```python
+from math import isfinite
+
+def media_temporal(muestras, max_hueco):
+    """Samples (time in seconds, value or None), chronological."""
+    if not isfinite(max_hueco) or max_hueco <= 0:
+        raise ValueError("hueco máximo inválido")
+    anterior = None
+    area = cubierto = intervalo = 0.0
+    for t, x in muestras:
+        if not isfinite(t):
+            raise ValueError("tiempo inválido")
+        if x is not None and not isfinite(x):
+            x = None
+        if anterior is not None:
+            t0, x0 = anterior
+            dt = t - t0
+            if not isfinite(dt) or dt <= 0:
+                raise ValueError("tiempos no crecientes")
+            intervalo += dt
+            if not isfinite(intervalo):
+                raise ValueError("duración no representable")
+            if x0 is not None and x is not None and dt <= max_hueco:
+                area += dt * (x0/2 + x/2)
+                cubierto += dt
+                if not isfinite(area):
+                    raise ValueError("integral no representable")
+        anterior = (t, x)
+    return dict(media=area/cubierto if cubierto else None,
+                duracion=intervalo, cubierto=cubierto,
+                cobertura=cubierto/intervalo if intervalo else None)
+```
+
+Ejemplo / Example: (t=0, 10), (t=1, 20), (t=10, 20). Media aritmética de las tres lecturas: 16,67; media temporal interpolada: 19,5. Si solo se aceptan huecos de hasta 2 segundos, queda media 15 sobre 1 segundo, cobertura 10 %; no debe interpretarse como media de todo el proceso. Se contrastaron 500 series simuladas frente a la fórmula de integración, más huecos, ausencias, tiempos incorrectos y desbordamientos. / Arithmetic mean of the three readings: 16.67; interpolated time average: 19.5. If only gaps up to 2 seconds are allowed, mean 15 over one second, coverage 10%; not the mean of the whole process. Checked 500 simulated series against direct integration, plus gaps, missing readings, invalid times and overflow cases.
+
+**Límites / Limits:** interpolación lineal, no medición continua ni detección de picos. No rellena huecos con ceros. El límite de hueco depende del proceso y calidad de adquisición; no hay umbral universal. Solo análisis observacional, no control físico, protección o certificación industrial. / Linear interpolation, not continuous measurement or peak detection. Does not fill gaps with zeros. Gap limit depends on the process and acquisition quality; no universal threshold. Observational analysis only, not physical control, protection or industrial certification.
+
+## 25. Comparar cambios relativos de señales de escalas distintas / Compare relative changes in signals on different scales
+
+[Forja 16-7C2](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L513-L535) compara cambios de gradiente mediante razones logarítmicas en bloques homólogos, no umbrales absolutos comunes a tensores de tamaños distintos. Una adaptación calcula `log(b) − log(a)` sin dividir primero, evitando que el cociente intermedio desborde. / Compares gradient changes via log ratios in matched blocks rather than common absolute thresholds for differently scaled tensors. Adaptation computes log(b) − log(a) without forming the ratio first, avoiding intermediate ratio overflow.
+
+```python
+from math import isfinite, log
+
+def cambio_relativo(a, b):
+    if not all(isfinite(x) and x > 0 for x in (a, b)):
+        return None
+    return log(b) - log(a)
+```
+
+Un tiempo de 10 a 12 segundos y otro de 100 a 120 producen la misma señal, `log(1.2) ≈ 0.18232`; volver de 12 a 10 cambia el signo. Se comprobó invariancia bajo cambios de escala y simetría de signo en 500 pares simulados, además de cero y magnitudes extremas. / A time from 10 to 12 seconds and another from 100 to 120 produce the same signal, log(1.2) ≈ 0.18232; returning from 12 to 10 reverses sign. Scale invariance and sign symmetry checked on 500 simulated pairs plus zero and extreme magnitudes.
+
+**Límites / Limits:** cantidades positivas con una escala de razón (no temperaturas en °C ni magnitudes de cero arbitrario), misma definición, mismas condiciones comparables. No sustituir un cero o lectura inválida por un número inventado. No identifica causas, ni una tasa por tiempo si no se divide por el intervalo correspondiente. / Positive ratio-scale quantities only (not Celsius temperatures or arbitrary-zero scales), same definition and comparable conditions. Do not invent a replacement for zero or invalid readings. Not a causal finding or time rate unless divided by the appropriate interval.
+
+## 26. Conservar la tendencia típica sin perder de vista valores extremos / Preserve the typical trend without hiding extremes
+
+[Forja 10](../forja/historico/FORJA_AGIO_EUNOIA10.py#L1583-L1597) reúne media, mediana, extremos y MAD (mediana de las desviaciones absolutas respecto a la mediana). Se puede aplicar a tiempos de ciclo, duraciones de tareas, latencias u otras observaciones comparables. / Records mean, median, extremes and MAD (median absolute deviation from the median). Applicable to cycle times, task durations, latency and other comparable observations.
+
+```python
+from statistics import median, fmean
+from math import isfinite
+
+def resumen_robusto(datos):
+    valores = list(datos)
+    if not valores:
+        return None
+    if not all(isfinite(x) for x in valores):
+        raise ValueError("medición no finita")
+    m = median(valores)
+    return dict(n=len(valores), media=fmean(valores),
+                mediana=m, mad=median(abs(x-m) for x in valores),
+                minimo=min(valores), maximo=max(valores))
+```
+
+Con ciclos de 60, 61, 60, 59 y 600 segundos, la media es 168, mediana 60 y MAD 1; máximo 600. El valor extremo no se borra: el promedio y la medida típica cuentan historias complementarias. Comprobado en ese ejemplo, una serie constante y ausencia de datos. / With cycles of 60, 61, 60, 59 and 600 seconds, the mean is 168, median 60, MAD 1; max 600. The extreme is not removed: mean and typical measure give complementary views. Checked with this example, a constant series and empty data.
+
+**Límites / Limits:** guarda los valores y calcula medianas exactas; no es memoria constante. MAD=0 no demuestra ausencia de variación. No descarta datos por rareza ni establece límites de aceptación, seguridad o diagnóstico. Comparar condiciones equivalentes y estudiar el valor extremo con su contexto. / Stores values and computes exact medians, not constant memory. MAD=0 does not demonstrate absence of variability. Does not discard rare values or establish acceptance, safety or diagnostic limits. Compare equivalent conditions and investigate the extreme with its context.
+
+
 ---
 
 Los cuatro fragmentos Python de esta página se probaron con datos pequeños el 01/01/2027: archivo por fragmentos, firma estable y rechazo de NaN, lectura del pico RSS y transiciones con ID ausentes. El lector Linux se prueba con campos simulados y una muestra del sistema actual; no se repitió ningún entrenamiento. Estos instrumentos son ejemplos, no una lista completa ni dependencias obligatorias. Los fragmentos adaptados se ofrecen para inspección y prueba; no son una biblioteca certificada. Puede haber otros instrumentos aún más pequeños y útiles en el código, los registros y las anotaciones históricas que esperan ser encontrados. / The four Python excerpts on this page were checked with small fixtures on 2027-01-01: chunked file hash, stable signature and NaN rejection, peak RSS reading and transitions with missing IDs. The Linux reader is tested with fixture fields and a sample from the current system; no training was rerun. These tools are examples, not a complete list or required dependencies. Adapted snippets are offered for inspection and testing, not as a certified library. Other, even smaller or more useful instruments may await discovery in the code, logs and historical notes.
