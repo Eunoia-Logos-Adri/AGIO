@@ -24,11 +24,15 @@ Son observaciones repetidas de una muestra determinista, no parámetros distinto
 
 **Dónde:** [Observatorio y actualizador (código)](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L4226-L4396), [registros y reconstrucción](../experimentos/experimento_16/prueba_07c2/README.md). Para contrastar, sumar `muestras_con_gradiente`, `movimientos_off_cero`, `movimientos_compensados_si_off_cero` y `diferencias_compacta` de los ocho archivos de eventos.
 
+La pérdida de movimientos por redondeo y la compensación tienen antecedentes, por ejemplo [Revisiting BFloat16 Training (2020)](https://arxiv.org/abs/2010.06192), en otro régimen de precisión. El interés de este caso es la comparación archivada de sombras FP32 y residuos enteros de tres tamaños durante una campaña de 8B, no la prioridad histórica de la compensación.
+
 ### 2. ¿Qué costes físicos tiene entrenar con contextos largos en CPU?
 
-En la telemetría de Forja 13B aparece una época de cuatro actualizaciones con 70.240 posiciones físicas por bloque. El tercer bloque registra 64.292 tokens de prompt, 5.000 de respuesta y 948 de padding: 69.292 posiciones activas. La época registra 62.187,8 segundos (unas 17 h 16 min).
+En la telemetría de Forja 13B aparece una época de cuatro actualizaciones con 70.240 posiciones físicas por bloque. El tercer bloque registra 64.292 tokens de prompt, 5.000 de respuesta y 948 de padding: 69.292 posiciones activas. La época registra 62.187,8 segundos (unas 17 h 16 min). El [arranque archivado](../experimentos/experimento_13/forja13b_encuentro_67168_telemetria.txt#L1-L160) declara 8.030.277.632 parámetros entrenables. El entorno de referencia es un Z6 con dos Xeon Platinum 8260 y 192 GB nominales de RAM; son posiciones activas, no necesariamente 69.292 etiquetas supervisadas.
 
 **Dónde:** [telemetría, bloques y cierre](../experimentos/experimento_13/forja13b_encuentro_67168_telemetria.txt#L630-L753), [entorno Z6](../experimentos/ENTORNO_Z6.md) y [protocolo histórico de arranque](../experimentos/experimento_10/PROTOCOLO_ARRANQUE.TXT). Permite estudiar tiempos de generación, forward, backward y paso, sin confundir posiciones físicas con tokens activos ni viabilidad con superioridad. La identidad exacta de la fuente ejecutada no está acreditada.
+
+Como referencias de otro régimen, [Extending Llama-3's Context Ten-Fold Overnight](https://arxiv.org/abs/2404.19553) documenta QLoRA con ocho GPU A800 y [Training Ultra Long Context Language Model with Fully Pipelined Distributed Transformer](https://arxiv.org/abs/2408.16978) documenta 8B con cuatro GPU. No son comparaciones directas de prestaciones; el interés del caso Z6 reside en el entrenamiento en CPU y sus condiciones medidas, no en afirmar un récord.
 
 ### 3. ¿Qué pueden ocultar las medias globales de los tensores?
 
@@ -72,6 +76,12 @@ Con LR=1,0, Forja 8 registra en sus dos primeras actualizaciones pérdidas de 1,
 
 **Dónde:** [registro de los dos pasos](../experimentos/experimento_08/forja8_log_20261005.txt#L151-L178). Los bloques son distintos; no demuestra que un único factor causara el deterioro ni establece un umbral general de LR. Permite estudiar un fallo documentado en lugar de repetirlo a ciegas.
 
+### 10. ¿Puede una configuración de memoria ahorrar tiempo sin cambiar el código matemático?
+
+El protocolo histórico Z6 registra tres sondeos de una actualización de entrenamiento FP32: THP global `madvise`, 1.331,72 s; páginas de 1 MiB, 1.122,55 s; páginas de 2 MiB, 1.015,28 s. La diferencia observada entre el primero y el último es de 316,44 s (23,76 % menos tiempo), con pérdida, norma de gradiente y cambio de parámetros declarados iguales en el protocolo.
+
+**Dónde:** [mediciones y límites](../experimentos/experimento_10/PROTOCOLO_ARRANQUE.TXT#L135-L155), [documentación de Linux](https://docs.kernel.org/admin-guide/mm/transhuge.html). THP es una técnica conocida para reducir costes de traducción de memoria. El caso aporta medidas en una carga concreta; hubo una ejecución por configuración y falta reproducirlas, verificar igualdad exacta del estado y medir variabilidad. No es una promesa de ahorro en otra máquina ni una instrucción para modificar su configuración.
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
@@ -101,11 +111,15 @@ These are repeated observations of a deterministic sample, not distinct paramete
 
 **Where:** [observer and updater source](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L4226-L4396), [records and reconstruction](../experimentos/experimento_16/prueba_07c2/README.md). To check, sum `muestras_con_gradiente`, `movimientos_off_cero`, `movimientos_compensados_si_off_cero` and `diferencias_compacta` across the eight event files.
 
+Lost weight movements due to rounding and compensation have precedents, for example [Revisiting BFloat16 Training (2020)](https://arxiv.org/abs/2010.06192), in a different precision regime. The interest here is the archived comparison of FP32 shadows and three integer residual formats during an 8B run, not historical priority for compensation.
+
 ### 2. What are the physical costs of long-context CPU training?
 
-Forge 13B telemetry records a four-update epoch with 70,240 physical positions per block. Block 3 records 64,292 prompt tokens, 5,000 response tokens and 948 padding positions: 69,292 active positions. The epoch took 62,187.8 seconds (about 17 h 16 min).
+Forge 13B telemetry records a four-update epoch with 70,240 physical positions per block. Block 3 records 64,292 prompt tokens, 5,000 response tokens and 948 padding positions: 69,292 active positions. The epoch took 62,187.8 seconds (about 17 h 16 min). The [archived startup](../experimentos/experimento_13/forja13b_encuentro_67168_telemetria.txt#L1-L160) declares 8,030,277,632 trainable parameters. The reference environment is a Z6 with two Xeon Platinum 8260 processors and nominally 192 GB RAM; active positions do not necessarily imply 69,292 supervised labels.
 
 **Where:** [telemetry, blocks and epoch closure](../experimentos/experimento_13/forja13b_encuentro_67168_telemetria.txt#L630-L753), [Z6 environment](../experimentos/ENTORNO_Z6.md) and [historical launch protocol](../experimentos/experimento_10/PROTOCOLO_ARRANQUE.TXT). Study generation, forward, backward and step costs without equating physical positions with active tokens or feasibility with superiority. The exact executed source identity is not established.
+
+For references in different regimes, [Extending Llama-3's Context Ten-Fold Overnight](https://arxiv.org/abs/2404.19553) documents QLoRA with eight A800 GPUs and [Training Ultra Long Context Language Model with Fully Pipelined Distributed Transformer](https://arxiv.org/abs/2408.16978) documents 8B training with four GPUs. These are not direct performance comparisons; the interest of the Z6 case is its CPU training and measured conditions, not a record claim.
 
 ### 3. What can global tensor averages hide?
 
@@ -148,6 +162,12 @@ Forge 7's AIE accumulator creates two FP32 tensors of the shape of each paramete
 At LR=1.0, Forge 8 records first- and second-update losses of 1.9415 and 12.1964 and gradient norms of 11.0775 and 82.4993, respectively. Measured displacement norms go from 11.0775 to 82.4993.
 
 **Where:** [two-step record](../experimentos/experimento_08/forja8_log_20261005.txt#L151-L178). The blocks differ; this does not demonstrate that a single factor caused deterioration or establish a universal learning-rate threshold. It makes a documented failure available for study rather than blind repetition.
+
+### 10. Can a memory configuration save time without changing the mathematical code?
+
+The historical Z6 protocol records three measurements of an FP32 training update: global THP `madvise`, 1,331.72 s; 1 MiB pages, 1,122.55 s; 2 MiB pages, 1,015.28 s. The observed difference between the first and last is 316.44 s (23.76% less time), with equal loss, gradient norm and parameter change reported in the protocol.
+
+**Where:** [measurements and limitations](../experimentos/experimento_10/PROTOCOLO_ARRANQUE.TXT#L135-L155), [Linux documentation](https://docs.kernel.org/admin-guide/mm/transhuge.html). THP is a known technique for reducing memory address translation costs. This case provides measurements under a specific workload; there was one run per configuration. Repetition, exact state equality and variability remain to be checked. It does not promise savings on another machine or prescribe changing its configuration.
 
 ### Other paths
 
