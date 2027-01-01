@@ -623,6 +623,105 @@ Con ciclos de 60, 61, 60, 59 y 600 segundos, la media es 168, mediana 60 y MAD 1
 **Límites / Limits:** guarda los valores y calcula medianas exactas; no es memoria constante. MAD=0 no demuestra ausencia de variación. No descarta datos por rareza ni establece límites de aceptación, seguridad o diagnóstico. Comparar condiciones equivalentes y estudiar el valor extremo con su contexto. / Stores values and computes exact medians, not constant memory. MAD=0 does not demonstrate absence of variability. Does not discard rare values or establish acceptance, safety or diagnostic limits. Compare equivalent conditions and investigate the extreme with its context.
 
 
+
+## 27. Inventariar un modelo local sin cargar sus pesos / Inventory a local model without loading its weights
+
+[Forja 16-7C2: acogida estática](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L1001-L1036) lee los primeros 8 bytes de cada safetensors y después su cabecera JSON, no los datos de pesos. Se pueden conocer las formas declaradas, el número de tensores y el número de elementos por tipo sin PyTorch, sin instalar safetensors y sin red. Adaptación con comprobaciones de tamaño, duplicados y offsets dentro del archivo. / Reads each safetensors file's 8-byte header-length prefix and JSON header, not its weight payload. Declared shapes, tensor count and number of elements per dtype can be obtained without PyTorch, installing safetensors or connecting to the network. Adaptation checks size, duplicates and in-file offsets.
+
+```python
+import json
+import math
+import os
+from collections import Counter
+
+def sin_duplicados(pares):
+    d = {}
+    for clave, valor in pares:
+        if clave in d:
+            raise ValueError("clave JSON duplicada")
+        d[clave] = valor
+    return d
+
+def inventario_safetensors(rutas, max_cabecera=8*1024**2):
+    rutas = list(rutas)
+    if not rutas or type(max_cabecera) is not int or max_cabecera < 1:
+        raise ValueError("sin archivos o límite inválido")
+    vistos = set()
+    elementos = Counter()
+    cabeceras = 0
+    for ruta in rutas:
+        with open(ruta, "rb") as f:
+            tam = os.fstat(f.fileno()).st_size
+            inicio = f.read(8)
+            if len(inicio) != 8:
+                raise ValueError("cabecera incompleta")
+            n = int.from_bytes(inicio, "little")
+            if not 0 < n <= min(max_cabecera, tam-8):
+                raise ValueError("longitud de cabecera inválida")
+            raw = f.read(n)
+            if len(raw) != n:
+                raise ValueError("cabecera truncada")
+            cabeceras += 8 + n
+        datos = json.loads(raw.decode("utf-8"),
+                           object_pairs_hook=sin_duplicados)
+        if not isinstance(datos, dict):
+            raise ValueError("cabecera no es objeto")
+        for nombre, v in datos.items():
+            if nombre == "__metadata__":
+                continue
+            if nombre in vistos or not isinstance(v, dict):
+                raise ValueError("entrada duplicada o inválida")
+            forma, tipo, pos = v["shape"], v["dtype"], v["data_offsets"]
+            if (not isinstance(forma, list) or not all(
+                    type(x) is int and x >= 0 for x in forma)
+                    or not isinstance(tipo, str)
+                    or not isinstance(pos, list) or len(pos) != 2
+                    or any(type(x) is not int for x in pos)
+                    or not 0 <= pos[0] <= pos[1] <= tam-8-n):
+                raise ValueError("metadatos inválidos")
+            vistos.add(nombre)
+            elementos[tipo] += math.prod(forma)
+    return dict(tensores=len(vistos), elementos=sum(elementos.values()),
+                por_dtype=dict(elementos), bytes_cabeceras=cabeceras)
+```
+
+Uso / Usage: `from pathlib import Path; print(inventario_safetensors(sorted(Path("modelo").glob("*.safetensors"))))`. Seleccionar archivos de un solo modelo; no mezclar copias, pesos de otras campañas ni adaptadores. / Select files belonging to one model; do not mix copies, other campaigns or adapters.
+
+**Comprobado / Checked:** dos archivos de ejemplo, tensor escalar, dimensiones vacías, duplicado, cabecera truncada, cota de tamaño y desplazamiento fuera del archivo. En un safetensors **sintético disperso** con 1.073.741.904 bytes lógicos (1 GiB de carga declarada), solo se leyeron los 80 bytes de cabecera y se contaron 268.435.456 elementos F32. No eran pesos reales ni se repitió entrenamiento. / Two small files, scalar tensor, empty dimensions, duplicate, truncated header, header bound and out-of-file offset. A **synthetic sparse** safetensors file of 1,073,741,904 logical bytes (1 GiB declared payload) required reading only 80 header bytes and counted 268,435,456 declared F32 elements. These were not real weights and no training was rerun.
+
+[Formato oficial / Official format](https://github.com/safetensors/safetensors#format). [Acogida archivada de Forja17](../experimentos/experimento_17/acogida%2820270101-195657%29.json) declara 291 tensores y 8.030.277.632 elementos en archivo; no hemos abierto el modelo de 8B en esta comprobación. / Archived Forge17 intake declares 291 tensors and 8,030,277,632 file elements; the 8B model was not opened for this check.
+
+**Límites / Limits:** inspección de metadatos declarados, no verificador completo del formato: no prueba tamaño de carga según dtype y forma, solapamientos, integridad de bytes, aliases, parámetros entrenables únicos ni compatibilidad del modelo. Los encabezados grandes y maliciosos requieren límites acordes al equipo; utilizar el lector oficial para validación completa. No se ejecuta código de modelo. / Declared-metadata inspection, not a full format validator: does not prove dtype/shape payload size, overlap, byte integrity, aliases, unique trainable parameters or compatibility. Large or malicious headers require appropriate resource limits; use the official reader for full validation. Does not execute model code.
+
+## 28. Buscar una frase literal en un archivo sin cargarlo entero ni conectarse / Search for literal text without loading the entire file or using the network
+
+[Forja16](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L6783-L6788) comprueba si textos supuestamente externos aparecen literalmente en el Cimiento. Su propia nota distingue ausencia literal de independencia semántica. Adaptación para archivos grandes: buscar por bloques y conservar únicamente el final necesario para detectar coincidencias que cruzan el límite entre lecturas. / Checks whether supposedly external text literally occurs in the Foundation. Its own note distinguishes literal absence from semantic independence. Adaptation for large files: search chunks and keep just enough of the previous tail to detect matches spanning read boundaries.
+
+```python
+def buscar_literal(path, patron, chunk=1024**2):
+    """First exact byte offset, or None."""
+    if not isinstance(patron, bytes) or not patron:
+        raise ValueError("patrón de bytes no vacío")
+    if type(chunk) is not int or chunk <= 0:
+        raise ValueError("chunk inválido")
+    cola = b""
+    leidos = 0
+    with open(path, "rb") as f:
+        while bloque := f.read(chunk):
+            datos = cola + bloque
+            i = datos.find(patron)
+            if i >= 0:
+                return leidos - len(cola) + i
+            leidos += len(bloque)
+            cola = datos[-(len(patron)-1):] if len(patron) > 1 else b""
+    return None
+```
+
+Uso / Usage: `buscar_literal("archivo.txt", "frase de interés".encode("utf-8"))`. Devuelve el primer desplazamiento en bytes, o `None` si no existe. Contrastado con 500 archivos/patrones pequeños frente a búsqueda completa y un caso UTF-8 cuyos caracteres y salto de línea cruzaban varios bloques de un byte. / Returns the first byte offset or None if absent. Checked against full search on 500 small file/pattern pairs and a UTF-8 example crossing one-byte reads.
+
+**Límites / Limits:** coincidencia de bytes exactos, no búsqueda semántica, normalización, ignorar mayúsculas ni traducciones; CRLF, variantes Unicode y codificaciones distintas afectan el resultado. Memoria acotada por tamaño de bloque y patrón, no por tamaño total del archivo. Leer de principio a fin si no se encuentra nada sigue teniendo coste. No autoriza abrir archivos privados o rutas arbitrarias. / Exact byte match, not semantic search, normalization, case folding or translations; CRLF, Unicode variants and encoding differences matter. Memory bounded by chunk and pattern size rather than whole file size. An absent pattern requires a full scan. Does not authorize reading private files or arbitrary paths.
+
+
 ---
 
 Los cuatro fragmentos Python de esta página se probaron con datos pequeños el 01/01/2027: archivo por fragmentos, firma estable y rechazo de NaN, lectura del pico RSS y transiciones con ID ausentes. El lector Linux se prueba con campos simulados y una muestra del sistema actual; no se repitió ningún entrenamiento. Estos instrumentos son ejemplos, no una lista completa ni dependencias obligatorias. Los fragmentos adaptados se ofrecen para inspección y prueba; no son una biblioteca certificada. Puede haber otros instrumentos aún más pequeños y útiles en el código, los registros y las anotaciones históricas que esperan ser encontrados. / The four Python excerpts on this page were checked with small fixtures on 2027-01-01: chunked file hash, stable signature and NaN rejection, peak RSS reading and transitions with missing IDs. The Linux reader is tested with fixture fields and a sample from the current system; no training was rerun. These tools are examples, not a complete list or required dependencies. Adapted snippets are offered for inspection and testing, not as a certified library. Other, even smaller or more useful instruments may await discovery in the code, logs and historical notes.
