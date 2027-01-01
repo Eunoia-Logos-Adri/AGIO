@@ -310,6 +310,83 @@ def mediana_frecuencias(pares):
 **Límites / Limits:** mediana inferior para recuentos pares; no promedio de los dos valores centrales. Ordena los pares (O(m log m) para m filas); requiere frecuencias exactas de valores observados, no puntos medios de intervalos como si fueran mediciones exactas. No estima significación ni causalidad. / Lower median for even counts, not the midpoint of the two central values. Sorts pairs (O(m log m) for m rows); needs exact observed-value frequencies, not bin midpoints treated as exact observations. No significance or causality inference.
 
 
+
+## 17. Consultar un historial grande con memoria acotada / Query large histories with bounded memory
+
+[Forja 16-7C2](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L1169-L1183) recorre JSONL de uno en uno y guarda solo las últimas coincidencias. Una adaptación admite gzip y limita realmente los bytes leídos por registro (la comprobación histórica de tamaño de `leer_fuente` se hacía después de leer una línea completa: no era un límite de lectura). Se detiene si encuentra una línea demasiado grande o inválida; no presenta resultados incompletos como íntegros. / Reads JSONL one record at a time and retains only the last matches. This adaptation also accepts gzip and bounds the bytes read per record (historical `leer_fuente` checked size after reading a whole line, not a read bound). Oversized or invalid records cause failure rather than an incomplete result presented as complete.
+
+```python
+import gzip
+import json
+from collections import deque
+
+def ultimos_eventos(path, tipo, limite=10, max_bytes=8*1024**2):
+    if type(limite) is not int or limite < 0:
+        raise ValueError("limite inválido")
+    if type(max_bytes) is not int or max_bytes < 1:
+        raise ValueError("max_bytes inválido")
+    abrir = gzip.open if str(path).endswith(".gz") else open
+    recientes = deque(maxlen=limite)
+    total = numero = 0
+    with abrir(path, "rb") as f:
+        while linea := f.readline(max_bytes + 1):
+            numero += 1
+            if len(linea) > max_bytes:
+                raise ValueError(f"registro demasiado grande: {numero}")
+            if not linea.strip():
+                continue
+            e = json.loads(linea.decode("utf-8"))
+            if not isinstance(e, dict):
+                raise ValueError(f"no es un objeto: {numero}")
+            if e.get("tipo") == tipo:
+                total += 1
+                recientes.append({k: e[k] for k in ("seq", "tipo", "update")
+                                  if k in e})
+    return total, list(recientes)
+```
+
+**Comprobado / Checked:** nueve casos de JSONL y gzip (sin coincidencias, límite cero, última coincidencia, registro demasiado grande y JSON inválido). Además, contra el original exacto de Forja17 de **294.720.060 bytes**, la consulta `ultimos_eventos(path, "UPDATE_APLICADO", 3)` devuelve 120 coincidencias y conserva solo U118, U119 y U120 (seq 2916, 2934, 2952). / Nine JSONL and gzip fixtures; also verified against the exact 294,720,060-byte original Forge17 event stream, returning 120 matches and retaining only U118–120 (seq 2916, 2934, 2952).
+
+**Límites / Limits:** lee el archivo completo en secuencia, no es un índice rápido; el límite de bytes incluye el salto de línea y no es una cota exacta de RAM del parser JSON, que necesita memoria adicional. Conserva campos seleccionados, no el registro íntegro; usa el manifiesto y la fuente original si necesitas más. No mide ni garantiza ahorro temporal. / Sequential full scan, not a fast index; byte limit includes newline and is not an exact parser RAM limit. Keeps selected fields, not complete records; use the manifest and original if more is needed. No timing saving measured or guaranteed.
+
+## 18. Resumir miles de mediciones sin guardarlas todas / Summarize thousands of measurements without keeping them all
+
+[MonitorAGIO7C2](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L4006-L4067) acumula recuento, suma, mínimo y máximo por sensor, y publica un resumen al cerrar el update. Adaptación válida para un flujo de muestras numéricas, con media incremental y recuento independiente de ausencias. / Accumulates count, sum, min and max per sensor, then publishes one summary per update. Adaptation for streams of numeric samples, using incremental mean and a separate missing-value count.
+
+```python
+from math import isfinite
+
+def resumen_flujo(valores):
+    n = ausentes = 0
+    media = 0.0
+    minimo = maximo = None
+    for x in valores:
+        if isinstance(x, bool) or not isinstance(x, (int, float)):
+            ausentes += 1
+            continue
+        try:
+            x = float(x)
+        except (ValueError, OverflowError):
+            ausentes += 1
+            continue
+        if not isfinite(x):
+            ausentes += 1
+            continue
+        n += 1
+        diferencia = x - media
+        media = (media + diferencia / n if isfinite(diferencia)
+                 else media * ((n - 1) / n) + x / n)
+        minimo = x if minimo is None else min(minimo, x)
+        maximo = x if maximo is None else max(maximo, x)
+    return dict(n=n, ausentes=ausentes, media=media if n else None,
+                minimo=minimo, maximo=maximo)
+```
+
+[Registros de Forja17](../experimentos/experimento_17/README.md): 120 eventos `MONITOR_AGIO_C2_UPDATE`, 9.719 muestras acumuladas por los resúmenes; el último declara 718,586 s de coste acumulado de lectura del monitor, cero errores de lectura. Son tiempos del lector, no una comparación con monitor apagado. El instrumento independiente se contrastó con 500 grupos pequeños (incluidos datos ausentes e inválidos), y una prueba con magnitudes extremas. / Forge17 records: 120 monitor summary events, 9,719 samples counted across summaries; the last reports 718.586 s of accumulated monitor read time and zero read errors. This is reader time, not a monitor-off comparison. Standalone tool checked against 500 small groups (including missing and invalid data) and an extreme-value fixture.
+
+**Límites / Limits:** memoria constante respecto al número de muestras (un conjunto fijo de acumuladores). Media aritmética de muestras válidas, no integral temporal si los intervalos varían. Min/max son de muestras, no límites físicos continuos; los picos entre muestras pueden escapar. No conserva una serie que permita recuperar el orden, cuantiles o anomalías intermedias. Las ausencias e inválidos no se convierten en cero. / Constant memory in the number of samples (fixed set of accumulators). Arithmetic mean of valid samples, not time-weighted if intervals vary. Min/max are sampled, not continuous physical bounds; between-sample peaks may be missed. Does not preserve a series from which to recover ordering, quantiles or intervening anomalies. Missing and invalid readings are not zero.
+
+
 ---
 
 Los cuatro fragmentos Python de esta página se probaron con datos pequeños el 01/01/2027: archivo por fragmentos, firma estable y rechazo de NaN, lectura del pico RSS y transiciones con ID ausentes. El lector Linux se prueba con campos simulados y una muestra del sistema actual; no se repitió ningún entrenamiento. Estos instrumentos son ejemplos, no una lista completa ni dependencias obligatorias. Los fragmentos adaptados se ofrecen para inspección y prueba; no son una biblioteca certificada. Puede haber otros instrumentos aún más pequeños y útiles en el código, los registros y las anotaciones históricas que esperan ser encontrados. / The four Python excerpts on this page were checked with small fixtures on 2027-01-01: chunked file hash, stable signature and NaN rejection, peak RSS reading and transitions with missing IDs. The Linux reader is tested with fixture fields and a sample from the current system; no training was rerun. These tools are examples, not a complete list or required dependencies. Adapted snippets are offered for inspection and testing, not as a certified library. Other, even smaller or more useful instruments may await discovery in the code, logs and historical notes.
