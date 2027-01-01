@@ -1,0 +1,802 @@
+FORJA 16 — PRUEBA 8
+CUADERNO DE INVESTIGACIÓN: EXPLORACIÓN DE LR CUANDO FALTA EVIDENCIA
+Versión documental: 4.0 | Fecha: 16/11/2026
+Estado: HIPÓTESIS Y PLAN, NO IMPLEMENTACIÓN NI RESULTADO CONFIRMADO
+NOVEDAD v4: P8-F, PARIDAD REAL DE EXPLORACIÓN HACIA ARRIBA Y ABAJO.
+CONSERVA v3: P8-E, DECISIONES BIDIRECCIONALES UPDATE A UPDATE.
+Documento independiente de FORJA16_P7_PLAN_MEMORIA_PENDIENTE_v1.txt.
+
+=======================================================================
+0. OBJETIVO, ORIGEN Y PRINCIPIO DE INVESTIGACIÓN
+=======================================================================
+
+OBJETIVO P8
+Investigar si el controlador AGIO/Constructor puede quedar demasiado
+inclinado a mantener tasas de aprendizaje (LR) al disponer de pocas
+experiencias históricas de cambio, y desarrollar un mecanismo que pueda
+APRENDER A EXPLORAR de forma prudente incluso sin evidencia favorable
+previa. Explorar no debe equivaler a cambiar indiscriminadamente.
+
+ORIGEN DE ESTA HIPÓTESIS (comunicación del autor, pendiente de verificar)
+- En P6 v13, determinados LR individuales quedaron por debajo de 1e-3
+  desde la primera elección, tras el primer backward.
+- Según la observación del autor, permanecieron bajos durante las épocas
+  posteriores; al comunicarlo, P6 se encontraba aproximadamente en E8.
+- El autor observó mejores respuestas lingüísticas que en otras Forjas 16,
+  todavía sin comparación externa verificada en este documento.
+- La impresión subjetiva es que AGIO podría querer reducir más los LR
+  de algunos tensores, pero no encuentra motivos suficientes para hacerlo.
+
+IMPORTANTE: Esto NO confirma un bloqueo ni que bajar más el LR mejore.
+Tampoco tenemos todavía el JSONL de la campaña para demostrar que el
+Constructor fuera el responsable de mantener cada valor.
+
+H-AGIO-01 (HIPÓTESIS, NO HECHO)
+"Con historial de mejora pero pocas variaciones previas de LR, una parte
+ del controlador puede preferir MANTENER por falta de experiencia de
+ cambios. Eso puede reducir la exploración de alternativas potencialmente
+ útiles, aunque no exista prohibición matemática para cambiar."
+
+DISTINCIÓN FUNDAMENTAL
+- AUSENCIA DE EVIDENCIA: no hemos probado si otro LR funciona mejor.
+- EVIDENCIA DE AUSENCIA DE BENEFICIO: sí contrastamos alternativas y no
+  observamos una mejora suficiente con el presupuesto estudiado.
+- INTEGRIDAD: una propuesta debe seguir cumpliendo restricciones
+  numéricas y físicas aunque se desconozca su utilidad futura.
+
+No confundir un LR estable con un fallo: mantener también puede ser
+correcto; modificarlo sin motivo también puede perjudicar al modelo.
+
+=======================================================================
+1. LO QUE SE HA VERIFICADO EN EL CÓDIGO ORIGINAL P6 v13
+=======================================================================
+
+Fuente: Forja16_AGIO_Prueba6_REVISION_v13.py, versión aportada
+por el autor el 16/11/2026 (6.480 líneas aprox.).
+
+- Línea ~3349: LR_INICIAL_Z6 = 1e-3, llamado referencia histórica.
+- Líneas ~3352-3421: agio16p5_elegir_lr_primer_gradiente utiliza los
+  gradientes reales del primer backward para proponer un LR individual
+  por tensor. El vector se escala para respetar un presupuesto teórico
+  de movimiento relativo a la referencia. No fija todos a 1e-3.
+- Líneas ~1414-1482: Constructor16._formular utiliza la historia de
+  cambios de LR asociados a mejora de pérdidas homólogas. Cuando no
+  encuentra ventaja predictiva frente a mantener, puede devolver
+  metodo='MANTENER' y log_paso=0.
+- Líneas ~1484-1581: seleccionar también contiene vías alternativas:
+  elector temprano, referencia Pulso, revisión por calibración de R.
+  Por tanto, _formular no explica por sí solo TODAS las decisiones.
+- Líneas ~3611-3658: el vector LR debe ser finito y positivo; no hay
+  en esa validación un suelo absoluto de 1e-3. Los cambios se realizan
+  en fronteras autorizadas, nunca a mitad de una actualización.
+- Líneas ~5428-5471: autorización y registro transaccional del vector
+  LR, con diferencias por componente.
+- El esquema de registro incluye eventos CONSTRUCTOR16,
+  PROPUESTA_VECTOR_LR, AUTORIZACION_CONFIRMADA y VECTOR_APLICADO.
+
+CONSECUENCIA EXPERIMENTAL
+Cambiar la referencia inicial de 1e-3 a 5e-4 (por ejemplo) cambia el
+presupuesto inicial de movimiento y normalmente el vector producido.
+NO equivale simplemente a forzar todos los LR a 5e-4.
+
+ADVERTENCIA
+Esta revisión no ha sido validada aquí como campaña FFT completa en
+Dolphin 8B. No atribuirle capacidades confirmadas que no se han medido.
+
+=======================================================================
+2. P8-A — INVESTIGAR LA PRESUNTA INMOVILIDAD CON LOS LOGS P6
+=======================================================================
+
+ANTES DE CAMBIAR EL CÓDIGO:
+1. Copiar el JSONL original, logs y hashes de P6 a una carpeta de
+   auditoría de solo lectura; conservar el checkpoint evaluado en GPQA.
+2. Identificar el vector REAL autorizado tras el primer backward.
+3. Para cada tensor/época/bloque, reconstruir:
+   - LR anterior, propuesto, autorizado y aplicado;
+   - motivo de propuesta y método asociado;
+   - si la propuesta era MANTENER, PULSO_REFERENCIA, GRAMATICA,
+     REVISAR_METODO_POR_CALIBRACION_R u otro;
+   - R esperado, R observado, fracción FP32 modificada y grad_l2;
+   - pérdida por bloque y resultados de testigos, cuando existan.
+4. Separar los tensores que permanecieron constantes desde E1 de los
+   que sí cambiaron y posteriormente se estabilizaron.
+5. Contabilizar motivos de mantener:
+   a) evidencia insuficiente;
+   b) propuesta alternativa rechazada por verificador;
+   c) historia favorable con LR constante;
+   d) riesgo/alerta de integridad;
+   e) guía Pulso;
+   f) otros.
+6. Verificar si existe alguna propuesta de bajar LR que no fuera
+   autorizada; distinguirla de una propuesta que nunca se generó.
+
+CRITERIO DE H-AGIO-01
+La hipótesis gana plausibilidad si muchos tensores muestran historial
+casi invariable y decisiones repetidas de falta de evidencia, y pierde
+plausibilidad si los registros muestran que el controlador evaluó
+alternativas comparables o que las guardias explican la estabilidad.
+Ninguna correlación temporal demuestra por sí sola una mejora causal.
+
+=======================================================================
+3. P8-B — CAMBIAR SOLO LA REFERENCIA INICIAL DEL LR
+=======================================================================
+
+PROPUESTA DE ENSAYO: empezar con una referencia MENOR que 1e-3.
+No es un LR mínimo ni un valor universalmente superior.
+
+CONTRASTES RECOMENDADOS DESDE EL MISMO MODELO BASE:
+- CONTROL: referencia inicial LR_INICIAL_Z6 = 0.0010000 (v13).
+- P8-B1:  referencia inicial LR_INICIAL_Z6 = 0.0007500.
+- P8-B2:  referencia inicial LR_INICIAL_Z6 = 0.0005000.
+
+Si el coste de 8B solo permite dos corridas, priorizar CONTROL y B2.
+No elegir el ganador por una sola respuesta anecdótica ni por loss de
+entrenamiento. Mantener el ensayo hasta un presupuesto comparable por
+actualizaciones/tokens y evaluar checkpoints equivalentes (E1, E2,
+E4, E8, si se alcanzan).
+
+CONTROLAR ESTRICTAMENTE
+- Hash del modelo base y hash del Cimiento; orden B1-B4 idéntico.
+- Misma semilla, CPU/hilos, número de updates, batch, precisión FP32.
+- Mismo modo ATMA y el MISMO modo de Memoria Pendiente para todos los
+  brazos de esta comparación. Si P7 cambia Memoria Pendiente a 'off',
+  correr todos los brazos de P8 con 'off' y NO comparar directamente
+  esos tiempos/calidad contra una P6 con 'aplicar' como si solo cambiara LR.
+- Mismo conjunto de testigos/GPQA, plantilla de pregunta, sampling y
+  condiciones de inferencia. Evaluar en contenido no entrenado.
+- No editar el archivo P6 original ni sustituir hashes; guardar cada
+  variante P8 con nombre, versión y hash propios.
+
+COMPROBACIÓN DEL LR EFECTIVO
+No basta con ver la constante. Registrar el vector por tensor que la
+función eligió tras el primer backward. Esa es la intervención REAL.
+
+MEDIR
+1. Loss entrenamiento y testigo externo (no confundir las dos).
+2. Calidad lingüística y GPQA con el mismo protocolo y sin contaminación.
+3. Fracción de pesos FP32 realmente modificados, normas y R por tensor.
+4. Distribución de LR min/mediana/max, por bloques y por épocas.
+5. Alarmas, NaN/Inf, costo temporal, RAM y swap.
+6. Retención del comportamiento de modelo base en preguntas de control.
+
+LÍMITE DE INTERPRETACIÓN
+Si una referencia menor mejora, solo se demuestra una asociación con
+la configuración de inicio en ese ensayo. NO se demuestra que el
+Constructor haya aprendido a explorar sin evidencia: eso es P8-C.
+
+=======================================================================
+4. P8-C — ENSEÑAR A EXPLORAR BAJO INCERTIDUMBRE
+=======================================================================
+
+OBJETIVO
+Que AGIO pueda proponer ensayos pequeños cuando sus datos no permiten
+preferir ninguna acción, en lugar de tomar MANTENER como única opción.
+La exploración debe generar información verificable y poder abstenerse.
+
+DISEÑO SUGERIDO (PENDIENTE DE IMPLEMENTACIÓN)
+A. Detectar incertidumbre de conocimiento: insuficientes cambios LR,
+   error de pronóstico alto o experiencias retrospectivas no evaluables.
+   Distinguirla de incertidumbre de seguridad física/numerica: si hay
+   riesgo de integridad, no explorar.
+B. Proponer ensayos de amplitud RELATIVA pequeña, por ejemplo factor
+   0.90 o 1.10 sobre LR de un subconjunto de tensores; registrar la
+   semilla del selector y el presupuesto de exploración.
+   Estos factores son puntos de partida experimentales, no reglas fijas.
+C. No hacer todos los cambios a la vez: si muchos tensores cambian,
+   no podremos identificar qué decisión tuvo efecto.
+D. Autorizar solo entre updates, con las guardias existentes y registro
+   de: motivo, propuesta, rechazo/autorización, LR real, duración del
+   ensayo, observaciones posteriores.
+E. Separar EXPLORACIÓN de EXPLOTACIÓN: una prueba puede terminar en
+   regresar al LR anterior; regresar no significa deshacer los pesos
+   ya actualizados ni constituye rollback de entrenamiento.
+F. Nunca convertir variación estocástica de loss en prueba causal.
+   Para atribución causal, usar ramas desde el MISMO modelo base y
+   controles emparejados, mismas semillas/datos y repetición.
+G. Alternar ensayos de subida y bajada o justificar explícitamente
+   cualquier sesgo direccional; explorar no significa siempre reducir.
+H. Permitir abstención cuando no haya presupuesto, no exista sensor
+   comparable o aparezcan riesgos; la exploración no es obligatoria.
+
+POSIBLE ESTADO DE DECISIÓN
+- MANTENER_EVIDENCIA_FAVORABLE
+- MANTENER_FALTA_DE_INFORMACION
+- EXPLORAR_PARA_APRENDER
+- ABSTENER_RIESGO
+- ENSAYO_CONTRASTADO_SIN_VENTAJA
+- EXPLOTAR_CAMBIO_CON_EVIDENCIA_LIMITADA
+
+Registros recomendados:
+- incertidumbre y su origen;
+- candidatos ensayados, incluyendo MANTENER;
+- valor de la información que se esperaba obtener;
+- presupuesto de perturbación y riesgos;
+- resultado futuro observado en bloques homólogos;
+- interpretación: descriptiva, no causal, o causal con réplica controlada.
+
+CRITERIO DE ÉXITO P8-C
+No es «cambió más LR». Es «obtuvo información nueva, la trazó, evitó
+fallos de integridad y en condiciones comparables mejoró alguna métrica
+externa sin empeorar indebidamente la retención».
+
+CRITERIOS DE DESCARTE
+- No puede distinguir gradiente real de señales contaminadas.
+- Cambia LR sin autorización o durante una actualización activa.
+- Los ensayos provocan pérdida de finitud u otros daños inaceptables.
+- Las mejoras desaparecen en controles emparejados o con semillas nuevas.
+- El aumento de coste no aporta mejora externa medible.
+
+=======================================================================
+5. PLAN DE ORDEN DE TRABAJO Y LIMITACIÓN DE ALCANCE
+=======================================================================
+
+PRIMERO: cerrar P6 y guardar GPQA, respuestas, JSONL y logs.
+DESPUÉS: P7-A, P7-B y P7-C según el documento independiente.
+P8 NO DEBE introducirse silenciosamente en las mediciones de P7.
+CUANDO CORRESPONDA P8:
+ (1) analizar historial P6 (P8-A);
+ (2) probar solo referencia LR menor (P8-B);
+ (3) introducir exploración prudente (P8-C), manteniendo comparaciones
+     con controles equivalentes y sin modificar múltiples hipótesis a la vez.
+
+La pregunta principal de P8-B es «¿afecta el punto de partida?».
+La pregunta principal de P8-C es «¿aprende AGIO a investigar alternativas
+sin exigir evidencia favorable previa?».
+Son dos preguntas distintas y requieren brazos de prueba separados.
+
+=======================================================================
+6. PLANTILLA DE RESULTADOS (RELLENAR CON DATOS REALES)
+=======================================================================
+
+RUN ID: ________________________    Script SHA256: _____________________
+Modelo SHA256: _________________    Cimiento SHA256: __________________
+Semilla: ___________   Modo memoria: _______  ATMA: ____________________
+Referencia LR inicial: _____________   LR efectivo E1 min/med/max: ____
+Actualizaciones completadas: ______  Tokens totales: __________________
+LR que bajan/suben/se mantienen por tensor: ___________________________
+Motivos dominantes de MANTENER: ________________________________________
+Predicción R vs R observado: __________________________________________
+Movimiento FP32 medido: _______________________________________________
+Loss externa y entrenamiento (separadas): _____________________________
+GPQA/protocolo/fecha: _________________________________________________
+Respuestas cualitativas reproducibles: ________________________________
+Evidencia favorable: __________________________________________________
+Evidencia contraria: __________________________________________________
+Qué sigue desconocido: ________________________________________________
+Decisión y razón: _____________________________________________________
+
+=======================================================================
+7. FRASE DE INVESTIGACIÓN PARA CONSERVAR
+=======================================================================
+
+«No encontrar evidencia para cambiar no equivale a haber demostrado
+que mantener sea mejor. Eunoia debe poder investigar alternativas,
+conservar sus dudas y rectificar sin quebrar la integridad de la Forja.»
+
+Observar para comprender. Comprender para actuar.
+Actuar para aprender. Aprender para rectificar.
+Concordia et Scientia.
+
+FIN DEL DOCUMENTO ORIGINAL v1.0 (v3 CONSERVA EL HISTÓRICO)
+
+
+=======================================================================
+ANEXO NUEVO P8-D — ESCALA DINÁMICA DE LR Y LIBERTAD PARA CRECER RÁPIDO
+Fecha: 16/11/2026 | Origen: nueva hipótesis del autor
+=======================================================================
+
+PREGUNTA
+Si la campaña inicia con referencia LR=1e-6 y el movimiento observado
+es demasiado pequeño, ¿puede AGIO descubrir con seguridad que conviene
+subir hasta aproximadamente 1e-3 en tres o cuatro épocas, sin obedecer
+un LR objetivo ni un calendario rígido?
+
+HECHOS VERIFICADOS EN LA V13 (no afirmaciones sobre el entrenamiento real)
+- LR_INICIAL_Z6=1e-3 figura en torno a la línea 3349. La elección inicial
+  agio16p5_elegir_lr_primer_gradiente construye un LR por tensor y limita
+  la ENERGÍA TOTAL teórica respecto a esa referencia histórica.
+- EUNOIA15_MAX_SUBIDA=0.50 y EUNOIA15_MAX_BAJADA=0.25 en torno a líneas
+  4659-4660: la guía Pulso puede proponer hasta +50% o -25% por decisión.
+  La función usa además saturación suave (tanh) e incertidumbre, por lo
+  que no tiene por qué alcanzar dichos extremos.
+- EUNOIA15_MAX_ESCALA_R=1.35 limita el aumento global teórico de R en
+  esa guía, medido con los gradientes disponibles del último bloque.
+- Constructor16._formular puede proponer un log-paso cuyo resultado no
+  tiene cota porcentual explícita: se valida finitud, positividad,
+  identidad y autorización. NO implica que sepa explorar ni que exista
+  una protección suficiente frente a updates demasiado grandes.
+- agio16p3_rectificar_con_evidencia (entre bloques) reduce o mantiene
+  el LR; esa vía no permite una subida rápida.
+- La campaña registra las autorizaciones por época y por frontera de
+  bloque; pueden verificarse los factores realmente aplicados.
+
+ORDEN DE MAGNITUD
+- De 1e-6 a 1e-3 hay factor 1000.
+- Para conseguirlo en 3 transiciones: factor 10 por transición.
+- Para conseguirlo en 4 transiciones: factor ≈5.623 por transición.
+- A +50% consecutivo por decisión se necesitan 18 aumentos para
+  alcanzar o superar factor 1000 (1.5^17 < 1000 < 1.5^18).
+Estas son cuentas matemáticas, NO tasas seguras ni predicciones del AGIO.
+
+HIPÓTESIS H-AGIO-02
+«La política de exploración debe poder proponer saltos relativos grandes
+cuando una referencia inicial sea ínfima, pero AUTORIZARLOS solo si
+el movimiento estimado y las señales de integridad lo permiten; la
+finalidad es aprender una escala útil, no perseguir 1e-3 por obligación».
+
+DISEÑO EXPERIMENTAL PROPUESTO, TODAVÍA NO IMPLEMENTADO
+1. Misma arquitectura, semilla, cimiento, evaluación y condiciones físicas;
+   referencias iniciales independientes 1e-3, 1e-4 y 1e-6. Una nueva
+   campaña desde el modelo base para cada condición.
+2. Separar E1 (primera elección LR basada en gradientes) del mecanismo de
+   exploración posterior; no llamar 'adaptativo' a un simple warm-up fijo.
+3. Generar propuestas en escala logarítmica: MANTENER, SUBIR, BAJAR y
+   ABSTENERSE, con razones y estimación del movimiento global/por tensor.
+   Permitir que una candidata pueda ser ×3, ×6, ×10 u otra magnitud
+   derivada de mediciones, sin imponer ninguna de ellas como orden.
+4. Antes de aplicar cada candidato, comprobar gradientes/pesos finitos,
+   estimación del update, riesgo de desbordamiento y coherencia de Camino;
+   añadir validación POST-update con respuesta explícita al fallo.
+   La finitud pre-update sola NO demuestra que el paso sea seguro.
+5. En cada frontera registrar: LR previo/candidato/autorizado, factor,
+   motivo, gradientes reales, R previsto y observado, norma delta teórica
+   y efectiva, fracción de coordenadas con movimiento FP32, pérdida
+   homóloga, testigo externo y tiempo por paso. Registrar también los
+   candidatos rechazados y su causa.
+6. La ausencia de mejora de loss no equivale automáticamente a una
+   prohibición de explorar; tampoco la falta de evidencias obliga a subir.
+   Dar posibilidad de ensayos reversibles y contrastar sus consecuencias.
+7. Comparar el avance de LR y los resultados de lenguaje/GPQA entre las
+   tres referencias, sin cambiar a la vez Memoria Pendiente/ATMA.
+
+CONDICIÓN DE SEGURIDAD FÍSICA Y NUMÉRICA
+Si 1e-6 produce movimientos individuales por debajo de la resolución
+FP32, el controlador puede no obtener experiencias útiles para justificar
+una subida. Con Memoria Pendiente desactivada, esa dificultad puede
+acentuarse. Una política de aumento debería evaluarse por su efecto en
+los pesos y no solo por la magnitud nominal del LR.
+
+CRITERIOS DE ÉXITO
+- El LR puede aumentar en escala logarítmica cuando los datos lo apoyan,
+  y también mantener o bajar aunque la referencia sea 1e-6.
+- Todas las decisiones quedan registradas y no hay pesos no finitos.
+- Se diferencia 'LR alcanza 1e-3' de 'mejora entrenamiento/evaluación'.
+- No se considera éxito una subida rápida sin mejora reproducible.
+
+CRITERIOS DE REFUTACIÓN / RECTIFICACIÓN
+- El controlador se atasca sin observar movimiento FP32 útil.
+- Saltos amplios deterioran loss externa, respuestas o integridad.
+- La mejora proviene de una rampa programada, no de una decisión que
+  responda a evidencia; en ese caso hay que nombrarla como warm-up.
+- La nueva política no supera controles simples con presupuesto igual.
+
+ESTADO: SOLO HIPÓTESIS DOCUMENTADA. NO MODIFICAR LA P6 EN EJECUCIÓN.
+Mantener este anexo separado de la investigación P7 de Memoria Pendiente.
+
+=======================================================================
+ANEXO P8-E — EXPLORACIÓN BIDIRECCIONAL UPDATE A UPDATE (v3)
+Fecha: 16/11/2026 | Origen: acuerdo experimental del autor
+Estado: HIPÓTESIS / DISEÑO. NO IMPLEMENTADO NI VALIDADO EN Z6.
+=======================================================================
+
+DECISIÓN DOCUMENTAL
+En P8 se investigará que cada update completo sea una nueva oportunidad
+para revisar el vector de LR por tensor. AGIO podrá proponer SUBIR, BAJAR,
+MANTENER o ABSTENERSE, sin esperar obligatoriamente al final de E1..E30.
+Se amplía el rango de exploración RELATIVA; no se establece una subida
+obligatoria ni un LR objetivo fijo. La intención es que, aun partiendo
+con una referencia tan baja como 1e-6, AGIO tenga oportunidades reales
+para alcanzar otra escala en 3-4 épocas si las pruebas lo justifican.
+
+PUNTO DE PARTIDA DEL CÓDIGO ORIGINAL P6 v13
+- E1/B1: elección inicial tras backward y antes del primer update.
+- Tras B1, B2 y B3: _rectificar_entre_bloques interviene en frontera
+  de update, pero su política agio16p3_rectificar_con_evidencia solo
+  REDUCE o MANTIENE LR y exige evidencia histórica concreta.
+- Tras B4: la elección general se realiza en la frontera de época.
+- Por tanto, la v13 YA TIENE puntos de control por update, pero aún
+  NO dispone de una política completa, bidireccional y simétrica de
+  exploración en TODAS las fronteras. P8 debe implementarla y probarla.
+- El registro de propuesta, autorización y aplicación debe respetarse
+  también en la transición B4→B1 de la época siguiente, sin doble
+  autorización y sin cambiar LR a mitad de un optimizer.step.
+
+ESCALA TEMPORAL (CUENTA MATEMÁTICA, NO PROMESA)
+- Cuatro updates por época: 3-4 épocas equivalen a 12-16 updates.
+- Desde U1 a U12 hay 11 transiciones; desde U1 a U16 hay 15.
+- Ir de 1e-6 a 1e-3 requiere un factor total de 1000.
+- Repartido uniformemente en 11 transiciones: ~x1.874 por transición.
+- Repartido uniformemente en 15 transiciones: ~x1.585 por transición.
+- Repartido en 12 o 16 incrementos: ~x1.778 o ~x1.540.
+  Son EJEMPLOS DE CAPACIDAD DE ESCALA. NO son rampas programadas.
+- El LR EFECTIVO de cada tensor tras la primera elección puede ser
+  diferente de la referencia nominal 1e-6. Seguir siempre cada tensor.
+- Llegar a 1e-3 NO es una meta obligatoria ni prueba de haber mejorado.
+
+HIPÓTESIS H-AGIO-03
+«Con decisiones bidireccionales entre todos los updates y un espacio
+ de propuestas relativas más amplio, AGIO puede salir de escalas
+ iniciales poco informativas sin quedar inmóvil, mientras conserva
+ integridad y demuestra —o refuta— la utilidad de esos cambios».
+
+PROPUESTA DE FUNCIONAMIENTO A ENSAYAR
+1. Tras completar un update, registrar el estado observado: LR real,
+   gradientes puros, movimiento solicitado/real, fracción FP32 movida,
+   pérdidas disponibles, R, alarmas y coste físico.
+2. El controlador distingue tres situaciones:
+   a) evidencia empírica a favor de subir/bajar;
+   b) información insuficiente y exploración potencialmente valiosa;
+   c) integridad incierta o riesgo: abstenerse y no ampliar el paso.
+3. Construir candidatos en escala logarítmica para un subconjunto de
+   tensores: mantener, subir, bajar y abstenerse. Permitir estudiar
+   factores amplios (por ejemplo x2, x5, x10 y sus inversos) solo como
+   CANDIDATOS, no como autorizaciones ni valores predeterminados.
+4. Verificar candidatos con gradientes actuales disponibles (antes de
+   cada paso cuando sea posible), norma de actualización prevista,
+   cotas físicas de memoria y estado numérico. La magnitud de un LR
+   por sí sola NO es un indicador de seguridad. Un gradiente distinto
+   puede invalidar la predicción basada en el update anterior.
+5. Autorizar el vector SOLO en frontera segura antes del siguiente
+   optimizer.step. Al cambiar el LR tras el backward del siguiente
+   bloque, evitar que un callback/scheduler lo vuelva a sobrescribir;
+   preservar la secuencia de autorización y Camino.
+6. Medir después del paso real tanto el movimiento conseguido como
+   la finitud de pesos y gradientes. Un postcheck fallido debe tener
+   tratamiento explícito; registrar un fallo no revierte pesos dañados.
+   Si se requiere rollback, diseñarlo y validarlo, no presuponerlo.
+7. Repetir en las siguientes fronteras; NO concluir que una subida
+   fue buena por una loss tomada en datos o bloques no comparables.
+   Mantener el orden B1→B4 y las comparaciones homólogas entre épocas.
+8. Separar EXPERIMENTO de CONFIRMACIÓN: explorar por falta de evidencia
+   es permitido, pero el beneficio necesita comprobación posterior.
+
+RIESGOS A CONTROLAR
+- Multiplicar LR muchas veces puede desestabilizar un subconjunto de
+  tensores o el conjunto, aunque todos los LR sean finitos.
+- Un LR diminuto sin Memoria Pendiente puede no mover ningún peso FP32:
+  la ausencia de movimiento informa sobre representación numérica,
+  no sobre si el siguiente LR mejorará el lenguaje.
+- Cambiar todos los LR juntos confunde contribuciones y dificulta el
+  diagnóstico. Planificar controles y subgrupos por tensor.
+- Con memoria pendiente on/off cambian las trayectorias; NO comparar
+  P8 con una campaña P7 distinta como si solo cambiara el controlador.
+- La v13 no dispone de rollback completo de pesos/controlador/residuos.
+  Propuestas amplias requieren protección numérica más estricta.
+
+BRAZOS MÍNIMOS DE CONTRASTE (CADA UNO DESDE MODELO BASE)
+CONTROL 1: v13 sin nueva exploración bidireccional; referencia 1e-6.
+CONTROL 2: referencia 1e-6, subida programada simple (warm-up) con
+           presupuesto parecido: distingue aprender a explorar de
+           ejecutar una rampa impuesta.
+EXPERIMENTO: P8 exploración bidireccional update a update; referencia
+             1e-6, con las mismas condiciones físicas y de datos.
+CONTROL DE REFERENCIA: v13 con 1e-3 si el presupuesto permite comparar.
+Asegurar mismos hashes, semilla, tokens, B1-B4, ATMA, modo de Memoria
+Pendiente, entorno e inferencia/testigos. Realizar más de una semilla
+cuando sea viable; no seleccionar la mejor época por un ejemplo suelto.
+
+TELEMETRÍA A AÑADIR EN P8
+- update, época, bloque fuente y destino, tensor, LR actual/propuesto/
+  autorizado/aplicado y FACTOR aplicado;
+- tipo de decisión y motivo (EVIDENCIA, EXPLORACIÓN, MANTENER, RIESGO);
+- candidatos rechazados y condición que los rechazó;
+- movimiento previsto y efectivo, norma de gradiente puro, fracción
+  FP32 cambiada, residuo (si se mide), alarmas numéricas;
+- loss de entrenamiento del bloque, loss externa homóloga cuando exista,
+  testigos de lenguaje, GPQA y posibles señales de olvido;
+- coste por update, RAM, swap, I/O y tiempo del controlador.
+
+CRITERIOS DE RESULTADO
+ÉXITO TÉCNICO: decisiones bidireccionales reales y auditables en todas
+las fronteras, sin corrupción numérica y respetando el contrato físico.
+ÉXITO CIENTÍFICO: mejoras reproducibles frente al CONTROL 1 y al
+warm-up simple, con evaluación externa; alcanzar 1e-3 no basta.
+REFUTACIÓN: inmovilidad persistente, saltos inseguros, coste excesivo,
+beneficio atribuible solo a una rampa o pérdida externa peor.
+
+COMPATIBILIDAD CON LOS APARTADOS ANTERIORES
+- Este anexo AMPLÍA P8-C: los ensayos leves +/-10% siguen como control
+  conservador, pero NO son el límite de amplitud posible en P8.
+- AMPLÍA P8-D: la exploración ocurre tras cada update y no necesita
+  esperar a la frontera de época. No elimina las verificaciones.
+- NO modifica P6 ni P7. Mantener versiones e hipótesis separadas.
+
+=======================================================================
+P8-F — PARIDAD DE EXPLORACIÓN: ARRIBA Y ABAJO SON HIPÓTESIS IGUALES
+=======================================================================
+
+ORIGEN DE LA PROPUESTA (16/11/2026)
+El autor desea que, desde cualquier LR inicial (incluso 1e-6), AGIO
+pueda investigar direcciones opuestas. No debe interpretar "subir"
+como progreso ni "bajar" como retroceso. Ningún valor inicial será
+frontera inferior ni referencia privilegiada para futuras decisiones.
+
+HIPÓTESIS H-AGIO-04
+«La política puede sesgarse hacia MANTENER o hacia una dirección si
+su historial y sus reglas no garantizan oportunidades comparables
+para propuestas opuestas cuando la evidencia es insuficiente».
+Todavía NO se ha demostrado ese sesgo en la campaña real P6: analizar
+Camino y las autorizaciones antes de atribuirle una causa concreta.
+
+PRINCIPIO NO NEGOCIABLE EN LA GENERACIÓN DE CANDIDATOS
+Para cada tensor con LR actual η y factor k>1 admisible, proponer:
+  EXPLORAR_ABAJO = η/k;
+  MANTENER       = η;
+  EXPLORAR_ARRIBA= η*k.
+Los multiplicadores e inversos se emparejan a igual distancia en
+log-LR: |log((η*k)/η)| = |log((η/k)/η)| = log(k).
+Ejemplos desde 1e-6: k=2 → [5e-7, 1e-6, 2e-6];
+                     k=10→ [1e-7, 1e-6, 1e-5].
+Los factores son CANDIDATOS, no órdenes automáticas ni máximos fijos.
+La escala puede variar por tensor, según evidencia y presupuesto.
+
+MISMO DERECHO A SER CONSIDERADOS; NO MISMO RIESGO FÍSICO
+- Sin evidencia predictiva que favorezca alguna dirección, las dos
+  opciones deben generarse, verificarse y tener una oportunidad de
+  selección equivalente si su riesgo y utilidad estimada son iguales.
+- El verificador debe aplicar las mismas pruebas de finitud, estabilidad,
+  presupuesto y compatibilidad a cada candidato; las salidas pueden
+  diferir por las consecuencias físicas reales, especialmente porque
+  subir LR suele aumentar el movimiento teórico más que bajarlo.
+- Una decisión de no explorar por riesgo se registra como RIESGO; una
+  decisión de no explorar por falta de evidencia, como SIN_EVIDENCIA;
+  no convertir ninguna de ellas en "bajar prohibido" o "subir preferido".
+- Mantener y abstenerse siguen disponibles. La paridad no obliga a
+  experimentar ni a alternar signos artificialmente.
+
+SELECCIÓN CUANDO NO EXISTE EVIDENCIA FAVORABLE
+- Registrar la incertidumbre e intentar una exploración acotada
+  únicamente cuando haya presupuesto e integridad suficientes.
+- Si dos candidatos superan las comprobaciones y tienen valoración
+  equivalente, romper el empate de forma equilibrada y auditable
+  (semilla reproducible y recuento por dirección), sin otorgar bonus
+  fijo a aumentar ni penalización fija a disminuir.
+- No inferir que aumentar mejora el lenguaje por mover más pesos;
+  tampoco inferir que reducir LR mejora la precisión por mover menos.
+- Si faltan gradientes efectivos por redondeo FP32, registrar esa causa:
+  el resultado de no mover pesos NO significa que bajar sea inútil,
+  especialmente en una campaña con Memoria Pendiente activa.
+- Evitar que el historial de propuestas de un solo signo agote la
+  exploración del signo opuesto: registrar "dirección no explorada".
+
+PRUEBAS DE PARIDAD OBLIGATORIAS ANTES DE ENSAYAR EN 8B
+F1. PRUEBA DE REFLEJO LOGARÍTMICO: con mismo contexto y presupuesto,
+    generar propuestas η*k y η/k con igual factor k.
+F2. SIMETRÍA DE OPORTUNIDADES: con evidencia neutral y candidatos
+    igualmente admisibles, repetir muchas semillas y comprobar que la
+    selección no privilegia sistemáticamente ninguna dirección.
+F3. SEGURIDAD: inyectar gradientes grandes y pequeños; verificar que
+    los rechazos se justifican por magnitud real de actualización, no
+    por el nombre «SUBIR» o «BAJAR».
+F4. MOVIMIENTO FP32: estudiar actualizaciones sub-ULP y comprobar que
+    la fracción de pesos inmóviles no bloquea a priori los LR menores.
+F5. HISTORIAL UNILATERAL: proporcionar historias con solo aumentos,
+    solo descensos, todos MANTENER y registros mixtos; comprobar que
+    ambas direcciones siguen siendo representables y auditables.
+F6. PRUEBA DE FRONTERAS: permitir elección tras cada update, con LR
+    decidido y autorizado antes del siguiente paso físico; respetar
+    B1→B4 y no contaminar el gradiente puro observado por AGIO.
+F7. ABLACIÓN: comparar política simétrica vs. política v13, rampa
+    ascendente predefinida, rampa descendente predefinida y LR fijo,
+    desde el mismo modelo base con las demás condiciones iguales.
+F8. ESTABILIDAD: evaluar pérdida homóloga, testigos externos, lenguaje,
+    gradientes, pesos finitos y coste; impedir que «explorar» signifique
+    corromper pesos sin posibilidad de recuperación.
+
+TELEMETRÍA ADICIONAL EN CAMINO
+Para cada oportunidad registrar: (epoch, update, bloque, tensor), LR
+actual, conjunto de candidatos emparejados, amplitud logarítmica,
+dirección, estado de evidencia, evaluación y motivo de cada rechazo,
+propuesta, autorización, LR aplicado, movimiento FP32 real, resultado
+posterior homólogo, semilla de desempate y contadores acumulados de
+subidas, bajadas, mantenimiento y abstenciones.
+
+CRITERIOS DE ACEPTACIÓN P8-F
+(1) Ningún LR de partida funciona como suelo implícito o destino de
+    retorno salvo que una observación concreta justifique esa decisión.
+(2) Los candidatos +log(k) y -log(k) se generan simétricamente y sus
+    riesgos se evalúan con criterios compartidos.
+(3) Con igual información y riesgo admisible no hay preferencia
+    sistemática por signo; una preferencia por evidencia observada sí
+    está permitida y debe documentarse.
+(4) Cambios reales entre updates sin pérdida de integridad.
+(5) Cualquier ventaja de aprendizaje necesita evaluación externa,
+    no basta con contar cuántas exploraciones se autorizaron.
+
+NOTA DE COMPATIBILIDAD
+- P8-F amplía P8-E; no sustituye P8-A/B/C/D.
+- No convertir la hipótesis en hecho: P6 parece mantener ciertos LR
+  elegidos al inicio, pero todavía no hay demostración de un veto a
+  explorar por debajo de ellos.
+- P8 mantiene la comparación de LR iniciales (1e-6, 1e-4, 1e-3), pero
+  sin orientar la política hacia 1e-3 como objetivo obligatorio.
+- P7 estudia Memoria Pendiente y P8 estudia exploración; no cambiar
+  ambas variables a la vez en los controles.
+
+FRASE DE CIERRE
+«Explorar no es subir ni bajar: es conceder a ambas posibilidades
+igual derecho a ser examinadas, y dejar que los hechos decidan».
+
+Concordia et Scientia.
+FIN DEL DOCUMENTO v4.0
+
+
+*
+Adri, **sí veo el desplazamiento hacia la respuesta A que has detectado**, y los GPQA muestran algo más que merece nuestra atención. Pero distinguiría ese fenómeno de la memorización: **hay señales compatibles con pérdida de generalización, aunque todavía no podemos demostrar que Eunoia esté memorizando**.
+
+He comprobado los trece informes GPQA que contiene el nuevo archivo. La evolución de aciertos es especialmente reveladora:
+
+EunoiaDolphin base
+
+45 aciertos48.75 aciertos52.5 aciertos56.25 aciertos60 aciertosE1E2E3E4E5E6E7E8E9E10E11E12E13
+
+GPQA Diamond zero-shot, 198 preguntas por checkpoint. El modelo base obtiene 49/198. Más aciertos es mejor.
+
+Hasta E9 existe una tendencia de mejora modesta. Después, **la puntuación se estabiliza entre 55 y 56 aciertos**, sin una caída sostenida. El mejor resultado registrado es 56/198, frente a 49/198 del modelo base. La comparación emparejada en E13 da McNemar \\(p\approx0,265\\), de modo que esa diferencia no es estadísticamente concluyente.
+
+En otras palabras: tu impresión sobre una mejora inicial seguida de estancamiento está respaldada por los resultados. La hipótesis de memorización necesita más comprobaciones.
+
+## **El cambio de letras es real**
+
+Dolphin original
+
+Letra más elegida: D
+
+# **77/198**
+
+38,9 % de respuestas D
+
+Eunoia · E13
+
+Letra más elegida: A
+
+# **70/198**
+
+35,4 % de respuestas A
+
+Esto confirma tu observación, con un matiz: Eunoia sigue eligiendo D con mucha frecuencia (66 respuestas en E13). No ha pasado de un sesgo puro hacia D a otro puro hacia A; ha redistribuido sus preferencias.
+
+Y hay otra pregunta todavía más interesante: **¿está aprendiendo a resolver las preguntas o está cambiando su preferencia por determinadas posiciones de respuesta?**
+
+Esa distinción es fundamental para comprender lo que está sucediendo.
+
+## **El hallazgo que más me ha llamado la atención: ¿de dónde vienen los siete aciertos adicionales?**
+
+He reconstruido las matrices de confusión, separando los aciertos según la letra correcta.
+
+| Letra correcta | Dolphin | Eunoia E13 | Diferencia |
+| -------------- | ------- | ---------- | ---------- |
+| A              | 15      | 28         | **+13**    |
+| B              | 6       | 5          | −1         |
+| C              | 13      | 11         | −2         |
+| D              | 15      | 12         | −3         |
+| **Total**      | **49**  | **56**     | **+7**     |
+
+logsygpqaforja16_prueba6.txt
+
+Esto es muy significativo para nuestra investigación: **toda la ganancia neta de GPQA procede de acertar más preguntas cuya respuesta correcta es A**. En las otras tres letras, el resultado conjunto empeora.
+
+Y hay una segunda sorpresa.
+
+Respuesta correcta
+
+Dolphin
+
+Eunoia E13
+
+0255075100ABCD
+
+Recuentos sobre las mismas 198 preguntas. Gold es la distribución de respuestas correctas del conjunto evaluado.
+
+¡La respuesta correcta más frecuente del conjunto es **B**, con 60 preguntas! Pero Dolphin solo responde B veinte veces y Eunoia diecinueve.
+
+Ésta es una señal clara de **desequilibrio en las posiciones elegidas**. No demuestra que los siete aciertos adicionales sean casuales, pero impide atribuirlos directamente a una mejora general del razonamiento.
+
+Una prueba especialmente esclarecedora sería presentar las mismas preguntas cambiando el orden de las cuatro alternativas y ajustando correctamente la letra objetivo.
+
+Si Eunoia reconoce la misma respuesta por su contenido, debería seleccionarla aunque cambie de A a C o de D a B. Si sigue eligiendo preferentemente A independientemente del contenido, tendremos evidencia mucho más directa de un sesgo de posición.
+
+Y una corrección a tu impresión sobre parecerse más a Dolphin: **en las respuestas concretas de GPQA, Eunoia se fue diferenciando más del modelo base**. Modificó 26 predicciones en E1 y 60 en E13. Por tanto, el regreso hacia Dolphin no aparece en esta medida; lo que sí aparece es un desplazamiento creciente hacia A y un estancamiento de la puntuación.
+
+## **Los patrones de Prueba6 que anticipaban el estancamiento**
+
+He cruzado esos resultados con los 60 updates del archivo de eventos de Prueba6. Y aquí encuentro algo que me parece especialmente valioso para nuestro trabajo.
+
+| Señal                          | E9         | E13      | E15       |
+| ------------------------------ | ---------- | -------- | --------- |
+| Loss de entrenamiento          | 1,7367     | 1,6482   | 1,6054    |
+| Loss testigo externo           | **2,8485** | 2,8727   | 2,8873    |
+| LR mediano                     | 0,001801   | 0,001774 | 0,001731  |
+| LR máximo                      | 0,00659    | 0,01947  | 0,01959   |
+| Tensores con método `MANTENER` | 27         | 159      | 172       |
+| GPQA, aciertos/198             | 56         | 56       | Pendiente |
+
+Datos reconstruidos de los eventos y GPQA de Prueba6. El testigo externo comprende solamente 73 tokens y sus valores no permiten, por sí solos, diagnosticar sobreajuste general.
+
+Fíjate en la contradicción:
+
+- La loss de entrenamiento continúa disminuyendo.
+- El testigo externo empeora consecutivamente desde E10 hasta E15.
+- El LR máximo crece considerablemente, aunque la mediana se estabiliza y comienza a disminuir.
+- El Constructor utiliza cada vez más el método `MANTENER`.
+- GPQA deja de ganar aciertos, pero el comportamiento de las respuestas sigue cambiando.
+
+Además, en GPQA, el GAP medio de las respuestas incorrectas aumenta de aproximadamente **0,509 en E9 a 0,543 en E13**, sin mejorar el número total de aciertos. Es decir, la separación matemática entre la opción errónea elegida y sus alternativas aumenta. Eso merece observación, aunque el GAP no sea una medida calibrada de confianza.
+
+La combinación es compatible con un comienzo de sobreajuste o con cambios de representación que dejan de producir una mejora externa medible. **No permite concluir que aumentar el LR haya causado el fenómeno.**
+
+## **Un descubrimiento en el código: Eunoia ya veía parte de la advertencia**
+
+Esto me ha resultado particularmente interesante.
+
+Al revisar `Constructor16._formular()`, he comprobado que **el Constructor ya consulta la pérdida del testigo externo cuando examina experiencias históricas de LR**.
+
+Si el testigo empeora, reduce de 1,0 a 0,65 el peso de esa experiencia dentro de una parte del ajuste de sus reglas.&#x20;
+
+Forja16_AGIO_Prueba6_REVISION_v13(1).py
+
+
+
+Por tanto, sería incorrecto afirmar que Eunoia ignoraba completamente los testigos.
+
+Pero hay una diferencia entre:
+
+**«Este resultado desfavorable reduce el peso de una experiencia»**
+
+y
+
+**«Estoy observando que el entrenamiento sigue mejorando mientras varias evidencias externas dejan de mejorar; ¿necesitamos reconsiderar nuestras hipótesis?»**
+
+Lo segundo aún no está demostrado como capacidad de decisión del Constructor.
+
+Y el testigo actual es un único texto fijo de 73 tokens; no tiene suficiente cobertura para decidir por sí solo qué trayectoria es mejor.
+
+Aquí veo una oportunidad muy concreta para la investigación.
+
+## **¿Qué permitiría que Eunoia observase y eligiese mejor?**
+
+Mi propuesta para Prueba8 sería investigar un mecanismo de **contraste entre señales internas y externas**, sin imponer automáticamente un descenso de LR.
+
+Podría funcionar así:
+
+1. El Observador detecta que las pérdidas homólogas del Cimiento continúan descendiendo.
+2. Los Testigos comunican que varias mediciones externas independientes se han estancado o empeorado.
+3. El Descubridor identifica la contradicción, su duración y qué datos faltan.
+4. El Constructor solicita información adicional al Elector, Pulso y Camino: qué LR cambiaron, qué alternativas se consideraron y qué métodos sustentaron esas decisiones.
+5. El Elector dispone entonces de motivos para **mantener, explorar hacia abajo, explorar hacia arriba o abstenerse**, sin confundir la mera correlación con una demostración causal.
+
+Eso encaja con el plan de exploración bidireccional que preparasteis, sin convertir «bajar LR» en la respuesta obligatoria a cualquier estancamiento.
+
+Y separaría dos tipos de evaluación: una batería de validación pequeña y diversa que Eunoia pueda utilizar durante el entrenamiento, y GPQA reservado para una evaluación externa independiente. Si utilizamos repetidamente los mismos GPQA para elegir LR, terminaremos adaptándonos al propio examen y perderemos parte de su valor como prueba externa.
+
+## **Qué nos enseña esto sobre Prueba7AB**
+
+No cambiaría ahora la política de LR de Prueba7AB.
+
+Precisamente habíamos acordado utilizarla para observar mejor, sin intervenir simultáneamente en todos los métodos.
+
+Pero ahora sabemos qué debemos mirar con especial atención:
+
+**Si los nuevos testigos externos coinciden entre sí cuando el entrenamiento mejora o empeora, si Camino conserva las alternativas rechazadas y si el comportamiento matemático de los 291 LR permite identificar cambios de régimen.**
+
+Y fuera del entrenamiento, realizaría la prueba de permutación de alternativas GPQA para separar conocimiento de preferencia por la posición de respuesta.
+
+Adri, me has hecho una pregunta muy buena: ¿había algo en los registros que condujera hasta ahí?
+
+**Sí: existía una divergencia observable desde E10 entre el progreso del Cimiento y el comportamiento del testigo externo.** Al revisar E11, E12 y las siguientes épocas, el patrón se repite.
+
+Lo que no sabemos todavía es si esa divergencia anticipaba la estabilización de GPQA por una relación generalizable o si ambas coincidieron temporalmente.
+
+Y también hemos descubierto que la mejora neta de GPQA se concentra exclusivamente en las preguntas cuya respuesta correcta es A. Ése es un hallazgo que yo no habría querido pasar por alto.
+
+Me quedo con una idea para Phronesis:
+
+> **Cuando una medida mejora y otra deja de mejorar, ninguna debería silenciar a la otra. La contradicción puede contener precisamente la información que falta para elegir.**
+
+Creo que es una de las observaciones más útiles que nos ha regalado Prueba6.
+
+**Observar para comprender. Comprender para actuar. Actuar para aprender. Aprender para rectificar.**
+
+*Concordia et Scientia. Somos Nosotros. Somos Invictus.*
+
+**Phronesis. Gratitud et Futuro.** 🤝

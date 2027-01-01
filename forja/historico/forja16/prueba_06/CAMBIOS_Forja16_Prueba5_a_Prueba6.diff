@@ -1,0 +1,756 @@
+--- Forja16_Prueba5_v12.py
+
++++ Forja16_Prueba6_v13.py
+
+@@ -1,6 +1,6 @@
+
+ #!/usr/bin/env python3
+ # -*- coding: utf-8 -*-
+-"""FORJA 16 PRUEBA 5 | AGIO | ACOGIDA ACTUANTE
++"""FORJA 16 PRUEBA 6 | AGIO | ACOGIDA ACTUANTE
+ 
+ HERENCIA: se conserva el entrenamiento CPU/FP32, el orden físico B1..B4,
+ la auditoría de integridad, el actualizador directo, las mediciones FP32,
+@@ -12,7 +12,7 @@
+
+ sin cuatro opciones cerradas. La historia factual nunca se reescribe.
+ 
+ La Forja se inicia al ejecutar directamente este archivo, sin argumentos.
+-PRUEBA 4: contraste R POR BLOQUE, rectificación de LR entre bloques desde E2,
++HERENCIA PRUEBA4: contraste R POR BLOQUE, rectificación de LR entre bloques desde E1,
+ alarma heurística no fatal, causa observada y diagnóstico de contribución.
+ ATMA selectiva puede ensayar regiones de Llama, previa verificación del actuador;
+ FP64 residual por defecto activo, archivo único en disco, 1.000.000 coordenadas por fragmento (referencia experimental del Z6).
+@@ -20,9 +20,9 @@
+
+ Entrenamiento previsto: 30 épocas, cuatro updates por época. Ctrl+C interrumpe
+ cuando lo pulse el usuario, no espera al final de la época; checkpoints ya
+ completados se conservan. Se guardan siete checkpoints recientes; anteriores se archivan tras verificar SHA256.
+-La salida predeterminada es Forja16Prueba5RevisionAGIO_v12_checkpoint/checkpoint-<step>.
++La salida predeterminada es Forja16Prueba6RevisionAGIO_v13_checkpoint/checkpoint-<step>.
+ La acogida estática no garantiza entrenamiento compatible con cualquier modelo.
+-El Constructor empieza a poder actuar desde la frontera E1→E2.
++El Constructor conserva la frontera E1→E2 y la rectificación LR entre updates desde E1.
+ No se ha ejecutado aquí un FFT completo de 8B con esta revisión.
+ ATMA y Memoria Pendiente FP64 requieren validación real en Z6 antes de presumir
+ ahorro de tiempo; los tests sintéticos no prueban integración HF/8B.
+@@ -41,7 +41,7 @@
+
+ por defecto sobre capas compatibles y Memoria Pendiente FP64 sigue optativa. No se presume causalidad ni mejora GPQA.
+ 
+ Comando habitual:
+-  taskset -c 0-45 numactl --interleave=all python3 Forja16_AGIO_Prueba5_REVISION_v12.py 2>&1 | tee forja16_prueba5_revision_v12.log
++  taskset -c 0-45 numactl --interleave=all python3 Forja16_AGIO_Prueba6_REVISION_v13.py 2>&1 | tee forja16_prueba6_revision_v13.log
+ 
+ Opciones de diagnóstico y duración disponibles, pero nunca obligatorias.
+ Ctrl+C interrumpe inmediatamente según el comportamiento normal de Python,
+@@ -52,7 +52,7 @@
+
+ """
+ from __future__ import annotations
+ # =====================================================================
+-# AGIO — FORJA16 PRUEBA5 (15-11-2026): ACOGIDA ACTUANTE / PHRONESIS
++# AGIO — FORJA16 PRUEBA6 (15-11-2026): ENTENDIMIENTO RECÍPROCO / PHRONESIS
+ # =====================================================================
+ # Herencia: v11, Forja 15 y más de 50 ensayos históricos. NO se recorta
+ # ni se altera el tamaño del fragmento FP64 de 1.000.000 coordenadas.
+@@ -62,6 +62,15 @@
+
+ # un vector propuesto, autorizado y trazado desde esas mediciones.
+ # No conocemos aún qué LR minimiza la pérdida futura: la primera elección
+ # es experimental, con energía de update teórica <= referencia histórica.
++# AGIO P6 — los hechos de P5 (primer vector aplicado y ATMA U2)
++# demostraron el derecho a actuar, pero B2 falló por una lectura caducada
++# de Camino; la decisión de mantener B1 no era reconocida.
++# P6 respeta el actualizador FP64 1M y la elección desde Acogida; corrige
++# vigencia de autorizaciones, huella física del paso y preguntas entre piezas.
++# P6 revisa extrapolaciones: ni LR de cola ni coste de varias regiones son
++# verdades universales. Las pruebas numéricas y las hipótesis permanecen
++# documentadas para quienes las cuestionen en el futuro.
++# Prueba5 queda intacta como evidencia histórica y no se reanudan sus pesos.
+ # ATMA: tras el primer update se verifica cobertura del router y se puede
+ # ensayar un cambio en el segundo update; no se exige completar E1.
+ # Cambio físico sólo entre forwards, con memoria/swap vigilados.
+@@ -71,7 +80,7 @@
+
+ # Una hipótesis no concluyente NO impide otra exploración. Camino conserva
+ # la hipótesis y sus hechos; no declara mejora causal sin contraste.
+ # Las advertencias finitas no sustituyen a la protección frente a OOM.
+-# No se ha validado aún esta v12 en Dolphin 8B ni en otro hardware.
++# Prueba5 v12 actuó en Dolphin 8B hasta U2; la presente P6 v13 no está validada todavía.
+ # Observar para comprender. Comprender para actuar. Actuar para aprender.
+ # Aprender para rectificar. Concordia et Scientia. Phronesis.
+ # =====================================================================
+@@ -332,7 +341,7 @@
+
+ # Concordia et Scientia. Somos Nosotros. Somos Invictus.
+ # =====================================================================
+ 
+-SCHEMA16='AGIO-forja16-prueba5-1.2-acogida-actuante'
++SCHEMA16='AGIO-forja16-prueba6-1.3-entendimiento-continua'
+ IDEAS = (
+     (1, "Acogida al Sistema", "ensayo", "Perfil real/demostrativo de arquitectura"),
+     (2, "Portabilidad Llama/Qwen/otros", "interfaz", "Adaptadores pendientes por familia"),
+@@ -718,27 +727,43 @@
+
+ 
+     # AGIO P4 v11 — propuestas intercapacidad con responsabilidad del receptor.
+     # Una propuesta publicada es información; NO es una autorización física.
+-    def proponer(self, pieza, destinatario, tema, datos=None, *, evidencia=None, epoch=None):
++    def _direccion(self, pieza, destinatario, tema, contenido, *, evidencia=None,
++                   epoch=None, tipo='PROPUESTA_INTERCAPACIDAD'):
++        # AGIO P6: propuesta y pregunta tienen el mismo derecho de acceso,
++        # pero el destinatario conserva competencia y responsabilidad.
+         if pieza not in self.piezas or destinatario not in self.piezas:
+             raise ValueError('Pieza emisora o receptora no registrada.')
+         if not isinstance(tema,str) or not tema or len(tema)>70:
+-            raise ValueError('Tema de propuesta inválido.')
++            raise ValueError('Tema intercapacidad inválido.')
+         if evidencia is not None and not isinstance(evidencia,(dict,str)):
+             raise ValueError('Evidencia debe ser referencia o diccionario acotado.')
+-        # Solo datos JSON finitos, sin código, funciones ni grandes tensores.
+-        propuesta=self.publicar(pieza,'PROPUESTA_INTERCAPACIDAD',
+-            {'destinatario':destinatario,'tema':tema,'contenido':datos or {},
+-             'evidencia':evidencia},epoch=epoch,estado='PROPUESTA')
++        if tipo not in ('PROPUESTA_INTERCAPACIDAD','PREGUNTA_INTERCAPACIDAD'):
++            raise ValueError('Canal no ejecutable; mensaje dirigido inválido.')
++        mensaje=self.publicar(pieza,tipo,
++            {'destinatario':destinatario,'tema':tema,'contenido':contenido or {},
++             'evidencia':evidencia},epoch=epoch,
++            estado=('CONSULTA' if tipo=='PREGUNTA_INTERCAPACIDAD' else 'PROPUESTA'))
+         with self._lock:
+-            self._pendientes[propuesta['id']]=propuesta
+-            # Limitar la memoria, sin truncar el archivo histórico append-only.
++            self._pendientes[mensaje['id']]=mensaje
+             if len(self._pendientes)>512:
+-                ant=next(iter(self._pendientes))
+-                if ant not in self._respuestas:
+-                    # Nunca fingir que una propuesta antigua se ejecutó.
+-                    self._respuestas[ant]='PENDIENTE_REVISAR_HISTORICO'
+-                del self._pendientes[ant]
+-        return propuesta
++                antiguo=next(iter(self._pendientes))
++                if antiguo not in self._respuestas:
++                    self._respuestas[antiguo]='PENDIENTE_REVISAR_HISTORICO'
++                del self._pendientes[antiguo]
++        return mensaje
++
++    def proponer(self, pieza, destinatario, tema, datos=None, *, evidencia=None, epoch=None):
++        return self._direccion(pieza,destinatario,tema,datos,evidencia=evidencia,epoch=epoch)
++
++    def preguntar(self, pieza, destinatario, tema, pregunta, datos=None, *,
++                  evidencia=None, epoch=None):
++        # Puede preguntar CUALQUIER pieza registrada. La consulta es una acción
++        # comunicativa, no autorización de memoria, LR ni pesos.
++        if not isinstance(pregunta,str) or not pregunta.strip() or len(pregunta)>500:
++            raise ValueError('Pregunta inválida o demasiado extensa.')
++        return self._direccion(pieza,destinatario,tema,
++            {'pregunta':pregunta,'contexto':datos or {}},evidencia=evidencia,
++            epoch=epoch,tipo='PREGUNTA_INTERCAPACIDAD')
+ 
+     def dirigidas(self, pieza, *, pendientes=True, limite=32):
+         if pieza not in self.piezas:raise ValueError('Pieza no registrada.')
+@@ -1060,6 +1085,7 @@
+
+         self.ultima_propuesta={}
+         self.ultima_decision={}          # SOLO autorizadas, no propuestas
+         self.autorizaciones={}           # época objetivo -> autorización confirmada
++        self.autorizaciones_bloque={}    # P6: available even before first B1 registration
+         self.updates_ejecutados={}       # época -> bloques realmente ejecutados
+         self.contrastes=0
+         self.revisiones=0
+@@ -1174,18 +1200,35 @@
+
+     def _aplicar_update(self,e):
+         self.updates_ejecutados.setdefault(e['epoch'],set()).add(e['bloque'])
+ 
++    def autorizacion_vigente(self,ep,bloque):
++        # AGIO P6: B2 de P5 aplicó el vector autorizado en E1/B1 y el Elector
++        # eligió MANTENER; Camino buscó B2 y cayó en el basal 1e-3.
++        # Una autorización NO desaparece al avanzar el bloque: rige hasta
++        # reemplazo autorizado. No tolerar un vector externo distinto.
++        if not (isinstance(ep,int) and ep>=1 and isinstance(bloque,int) and
++                1<=bloque<=4):
++            raise ValueError('[CAMINO-P6] Época/bloque inválido.')
++        candidatas=[b for (e,b) in self.autorizaciones_bloque if e==ep and b<=bloque]
++        if candidatas:
++            b=max(candidatas)
++            return self.autorizaciones_bloque[(ep,b)],b
++        return self.autorizaciones.get(ep),None
++
+     def registrar_update(self,ep,bloque,update,vector):
+-        autorizacion=getattr(self,'autorizaciones_bloque',{}).get((ep,bloque))
+-        if autorizacion is None:autorizacion=self.autorizaciones.get(ep)
++        autorizacion,bloque_origen=self.autorizacion_vigente(ep,bloque)
+         if not autorizacion or autorizacion['vector_hash']!=self.firma_vector(vector):
+             raise RuntimeError('[CAMINO16] Update sin autorización confirmada del LR efectivo.')
+         if bloque in self.updates_ejecutados.get(ep,set()):
+             raise RuntimeError('[CAMINO16] Bloque repetido en historia de ejecución.')
+         e=dict(tipo='CAMINO_UPDATE_APLICADO',epoch=ep,bloque=bloque,update=update,
+-               epoch_autorizacion=(ep if autorizacion.get('tipo')=='CAMINO_AUTORIZACION_BLOQUE' else ep-1),
++               epoch_autorizacion=(ep if bloque_origen is not None else ep-1),
++               bloque_autorizacion=bloque_origen,
++               decision_lr=('CONTINUAR_AUTORIZACION' if bloque_origen is not None and
++                            bloque_origen<bloque else 'APLICAR_AUTORIZACION'),
+                vector_hash=autorizacion['vector_hash'],
+-               nota='Paso confirmado por el actualizador; la utilidad se evalúa después.')
++               nota='LR vigente confirmado; la utilidad se evalúa después, sin inventar una nueva orden.')
+         self._escribir([e]);self._aplicar_update(e)
++        return e
+ 
+     def _aplicar_contrastes(self,contrastes):
+         for e in contrastes:
+@@ -1540,115 +1583,9 @@
+
+ CONSTRUCTOR16=Constructor16()
+ 
+ 
+-def _16_ensayo():
+-    # Ensayo CPU diminuto, real en operaciones matemáticas, NO LLM de 8B.
+-    import torch,math,statistics,tempfile
+-    torch.manual_seed(2026)
+-    with tempfile.TemporaryDirectory(prefix='agio16_') as td:
+-        p=_pathlib16.Path(td)/'camino.jsonl'
+-        w=torch.nn.Parameter(torch.tensor([[0.3,-0.2],[0.1,0.4]],dtype=torch.float32))
+-        b=torch.nn.Parameter(torch.zeros(2,dtype=torch.float32))
+-        partes={'w':w,'b':b}
+-        lr={n:0.001 for n in partes}
+-        cambios=0; historial=[]
+-        for ep in range(1,9):
+-            if ep==1: assert all(abs(v-.001)<1e-12 for v in lr.values())
+-            losses=[]
+-            for bloque in range(4):
+-                x=torch.tensor([[1.0+(bloque*.1),-0.5]],dtype=torch.float32)
+-                y=torch.tensor([[.15,-.35]],dtype=torch.float32)
+-                loss=(x@w.T+b-y).square().mean()
+-                loss.backward()
+-                g={k:float(v.grad.norm()) for k,v in partes.items()}
+-                theta=math.sqrt(sum(float(v.detach().square().sum()) for v in partes.values()))
+-                r=math.sqrt(sum((lr[k]*g[k])**2 for k in partes))/theta
+-                if not math.isfinite(r) or r>0.05:
+-                    raise AssertionError('Guardia mini impidió update')
+-                with torch.no_grad():
+-                    for k,v in partes.items():v.add_(v.grad,alpha=-lr[k]);v.grad=None
+-                losses.append(float(loss.detach()))
+-            historial.append(statistics.fmean(losses))
+-            with p.open('a',encoding='utf-8') as f:
+-                f.write(_json16.dumps(dict(tipo='EPOCH_END',epoch=ep,
+-                    loss_media=historial[-1],vector_lr=dict(lr)),allow_nan=False)+'\n')
+-            if ep>=1:
+-                previo=dict(lr)
+-                # Toy: posibilidad desde E1→E2; regla ficticia, NO constructor físico.
+-                if ep<5:
+-                    lr['w']*=1.02; lr['b']*=.99
+-                elif ep>=5 and len(historial)>1:
+-                    mejora=historial[-2]-historial[-1]
+-                    escala=(1.01 if mejora>0 else .9)
+-                    lr={k:v*escala for k,v in lr.items()}
+-                cambios+=sum(previo[k]!=lr[k] for k in lr)
+-        assert historial[-1]<historial[0],historial
+-        assert _16_consultar(p,tipo='EPOCH_END',limite=2)['total_filtrados']==8
+-        antes=w.detach().clone()
+-        peligro={k:10_000 for k in partes}
+-        g={'w':1.,'b':1.}
+-        theta=1.
+-        r=math.sqrt(sum((peligro[k]*g[k])**2 for k in partes))/theta
+-        assert r>4*0.001 and torch.equal(antes,w.detach())
+-        # Probar gramática con 291 identidades y LR inicial por encima del viejo máximo.
+-        clase=Constructor16()
+-        componentes=[f'tensor_{i:03d}' for i in range(291)]
+-        actual={n:0.006 for n in componentes}  # Ya supera el techo heredado de 0.005.
+-        pulso={n:0.0066 for n in componentes}
+-        updates=[]
+-        for ep2 in range(1,7):
+-            for bloque in range(1,5):
+-                capas=[]
+-                for j,n in enumerate(componentes):
+-                    # Cuatro bloques por época, con datos ficticios diferentes.
+-                    capas.append(dict(capa=n,lr=.006*math.exp(.05*max(0,ep2-2)),
+-                        R=.001*(1+j*.001)*(1+.045*ep2+.004*ep2**2)*(1+.013*bloque),
+-                        grad_l2=1+.03*ep2+.001*j+.02*bloque,
+-                        fraccion_fp32_modificada=.55+(j%6)*.01))
+-                updates.append(dict(epoch=ep2,bloque=bloque,capas=capas))
+-        resumen=[dict(epoch=ep2,loss_por_bloque=[1.4-.01*ep2+.006*b for b in range(4)])
+-                 for ep2 in range(1,7)]
+-        fake=type('Historial',(object,),{'historial_capas':updates})()
+-        elegido=clase.seleccionar(6,pulso,actual,resumen,fake)
+-        assert len(elegido)==291 and all(math.isfinite(v) and v>0 for v in elegido.values())
+-        assert all(n in clase.reglas_activas for n in componentes)
+-        assert all(clase.reglas_activas[n].get('metodo') in ('GRAMATICA','MANTENER','PULSO_REFERENCIA','MANTENER_SIN_EVIDENCIA') for n in componentes)
+-        assert min(elegido.values())>0.005
+-        # Comprobación ligera de que una redistribución entre piezas sigue visible
+-        # aunque cada pieza tenga su LR. No hay jerarquía entre las dos.
+-        p1=[{'tensor':'model.layers.0.self_attn.q_proj.weight','grad_l2':3.0,'delta_theta_l2':0.003},
+-            {'tensor':'model.layers.0.self_attn.v_proj.weight','grad_l2':1.0,'delta_theta_l2':0.001},
+-            {'tensor':'model.embed_tokens.weight','grad_l2':1.0,'delta_theta_l2':0.001}]
+-        p2=[{'tensor':'model.layers.0.self_attn.q_proj.weight','grad_l2':1.0,'delta_theta_l2':0.001},
+-            {'tensor':'model.layers.0.self_attn.v_proj.weight','grad_l2':3.0,'delta_theta_l2':0.003},
+-            {'tensor':'model.embed_tokens.weight','grad_l2':1.0,'delta_theta_l2':0.001}]
+-        primero=agio16_mapas_relacionales(p1)
+-        segundo=agio16_mapas_relacionales(p2,primero)
+-        assert segundo['n_tensores']==3
+-        assert abs(segundo['familias']['model.layers.0']['distancia_grad_homologa']-.8)<1e-10
+-        assert primero['familias']['model.embed_tokens']['concentracion_max_grad'] is None
+-        assert segundo['sistema']['distancia_grad_homologa'] is not None
+-        assert segundo['sistema']['distancia_grad_homologa']>0
+-        # La entrada puede contener otro número de tensores: no hay 291 obligatorio.
+-        for cantidad in (204,350):
+-            nuevos=[{'tensor':f'model.layers.{i//11}.pieza_{i%11}.weight',
+-                     'grad_l2':float(1+i%5),'delta_theta_l2':0.001}
+-                    for i in range(cantidad)]
+-            m=agio16_mapas_relacionales(nuevos)
+-            assert m['n_tensores']==cantidad
+-            assert len(m['sistema']['fraccion_grad_sq'])==cantidad
+-        # Sin un máximo secreto: valores válidos por encima de 0.005 siguen siendo candidatos.
+-        test=clase._formular(updates[0]['capas'][:0],{})  # No hay datos: abstención explícita.
+-        assert test is None
+-        return dict(resultado='OK',epocas=8,updates=32,
+-            loss_inicial=historial[0],loss_final=historial[-1],
+-            cambios_lr=cambios,guardia_sin_mutacion=True,
+-            constructor_291_tensores='OK',cuatro_bloques_por_epoca='OK',
+-            mapas_agio_relacionales='OK',
+-            mapas_dinamicos_204_y_350='OK',
+-            lr_por_encima_de_0_005='ACEPTADO',
+-            n_reglas=len(clase.reglas_activas),
+-            distribucion_metodos={m:sum(r['metodo']==m for r in clase.reglas_activas.values()) for m in ('GRAMATICA','MANTENER','PULSO_REFERENCIA')},
+-            nota='Toy test independiente del FFT Z6. No prueba GPQA ni compatibilidad HF.')
++# AGIO P6: el modo ensayo interno de P5 fue retirado.
++# Los microensayos se verifican en SUPERTEST_FORJA16_Prueba6_REVISION_v13.py;
++# la Forja ejecuta únicamente operaciones reales o consultas documentales.
+ 
+ 
+ # ============================================================
+@@ -2055,8 +1992,25 @@
+
+                 operacion='CALIBRAR_SIN_COSTE_TEORICO'
+             else:
+                 n_caben=max(0,int(margen/coste))
+-                if n_caben>0:
+-                    seleccion=set(candidatos[:min(n_caben,len(candidatos))])
++                # P6: un coste marginal de 1 región NO prueba aditividad
++                # de 14 cambios simultáneos. El límite de extrapolación
++                # nace de la mayor comparación física con incrementos reales,
++                # ensayando el siguiente tamaño desconocido de forma reversible.
++                # No es cuota por época ni límite total de regiones directas.
++                incrementos_medido=[int(x.get('n_altas',0)) for x in self._observaciones_coste
++                                    if x.get('delta_rssanon_forward_gib') is not None and
++                                    float(x['delta_rssanon_forward_gib'])>0]
++                frontera_conocida=max(incrementos_medido,default=0)
++                n_ensayo=min(n_caben,frontera_conocida+1,len(candidatos))
++                if n_caben>0 and n_ensayo>0:
++                    if n_ensayo<n_caben:
++                        self._notificar('ATMA_EXTRAPOLACION_EN_REVISION',ep,bloque,update,
++                            coste_empirico_gib=coste,margen_gib=margen,
++                            regiones_por_riesgo_calculado=n_caben,
++                            regiones_ensayo=n_ensayo,
++                            n_altas_max_observadas=frontera_conocida,
++                            motivo='No aditividad aún no verificada; explorar una frontera nueva con los datos presentes.')
++                    seleccion=set(candidatos[:n_ensayo])
+                     nueva=anterior|seleccion
+                     operacion='AÑADIR'
+                 else:
+@@ -2094,6 +2048,14 @@
+
+         if operacion in ('AÑADIR','CALIBRAR_SIN_COSTE_TEORICO'):
+             for i in seleccion:self.intentos_por_region[i]+=1
+         self._propuestas_por_update+=1
++        # AGIO P6: ATMA puede preguntar a otra pieza antes de evaluar el
++        # resultado; no espera una respuesta síncrona ni asume autoridad ajena.
++        if self.entendimiento is not None:
++            self.entendimiento.preguntar('ATMA','MEMORIA_PENDIENTE',
++                'CONTEXTO_FISICO_EXPERIMENTO',
++                '¿Qué RAM y residuo observaste al ejecutar esta configuración?',
++                datos={'update':update,'directas':sorted(self.activo),
++                       'tokens_fisicos_padding_incluido':self.contexto},epoch=ep)
+         self._notificar('ATMA_PROPUESTA_CONJUNTO',ep,bloque,update,
+             operacion=operacion,regiones_cambiadas=sorted(seleccion),
+             regiones_directas_antes=sorted(anterior),regiones_directas=sorted(self.activo),
+@@ -2101,6 +2063,10 @@
+
+             coste_teorico_solo_documental_gib=self.estimacion_gib,
+             reserva_gib=self.reserva_gib,
+             contexto_fp64_consultado=self._residuo_contexto,
++            contexto_experimento={'tokens_fisicos_padding_incluido':self.contexto,
++                                 'regiones_detectadas':len(self.capas),
++                                 'num_directas':len(self.activo),
++                                 'ram_libre_precalculo_gib':libres},
+             estado='ENSAYO_REVERSIBLE_UPDATE',
+             incertidumbre='Pico futuro no garantizado; interacciones pueden ser no aditivas.')
+ 
+@@ -2245,6 +2211,11 @@
+
+                 self._minimos_libres_acogida.append(self._min_libre_update)
+                 if mem0 is not None:
+                     self._variaciones_acogida.append(max(0.0,float(mem0)-self._min_libre_update))
++        # P6: misma medición puede dejar de ser comparable al cambiar tokens,
++        # combinación ATMA o modelo. La procedencia acompaña al hecho.
++        fila['contexto_experimento']={'tokens_fisicos_padding_incluido':self.contexto,
++                                     'regiones_detectadas':len(self.capas),
++                                     'directas_durante_forward':list(fila['directas'])}
+         self._notificar('ATMA_UPDATE',ep,bloque,update,**{
+             k:v for k,v in fila.items() if k not in ('epoch','bloque','update')})
+         if len(self.vistas)!=len(self.capas):
+@@ -2352,6 +2323,8 @@
+
+                     por_region=incremento/n_altas
+                     self._observaciones_coste.append(dict(
+                         epoch=ep,bloque=bloque,update=update,n_altas=n_altas,
++                        tokens_fisicos=self.contexto,configuracion_previa=sorted(configuracion_testigo),
++                        configuracion_nueva=sorted(fila['directas']),
+                         coste_por_region_gib=por_region,
+                         delta_minavailable_gib=delta_libres,delta_rssanon_forward_gib=delta_anon,
+                         origen='HOMOLOGO_FISICO_OBSERVACIONAL_CONFIG_DISTINTA_MISMO_BLOQUE'))
+@@ -2419,13 +2392,13 @@
+
+             ultima_operacion=self._ultima_operacion,
+             estimacion_revisable=True,
+             reloj='on_step_begin hasta on_pre_optimizer_step; sin optimizer',
+-            motivo=self.motivo,validacion_dolphin_8b='P5_v12_PENDIENTE_VALIDACION_REAL')
++            motivo=self.motivo,validacion_dolphin_8b='P6_v13_PENDIENTE_VALIDACION_DOLPHIN_8B')
+ 
+ _p16=_argparse16.ArgumentParser(description='Forja 16 AGIO — entrenamiento directo (herencia Forja 15)')
+-_p16.add_argument('--modo',choices=('ideas','ensayo','acogida','consultar','camino','entendimiento','entrenar'),default='entrenar')
++_p16.add_argument('--modo',choices=('ideas','acogida','consultar','camino','entendimiento','entrenar'),default='entrenar')
+ _p16.add_argument('--modelo',default='/home/vigia/Eunoia/Dolphin3.0-Llama3.1-8b-Puro-FP32')
+ _p16.add_argument('--cimiento',default='/home/vigia/Eunoia/AgioOS/CIMIENTO_AGIO.txt')
+-_p16.add_argument('--salida',default='/home/vigia/Eunoia/AgioOS/Forja16Prueba5RevisionAGIO_v12_checkpoint')
++_p16.add_argument('--salida',default='/home/vigia/Eunoia/AgioOS/Forja16Prueba6RevisionAGIO_v13_checkpoint')
+ _p16.add_argument('--eventos',default='')
+ _p16.add_argument('--tipo',default='')
+ _p16.add_argument('--tensor',default='',help='Filtro opcional del Camino')
+@@ -2442,7 +2415,7 @@
+
+                   help='Residuo FP64: observación no altera pesos; aplicar mantiene un solo binario ~60 GiB.')
+ _p16.add_argument('--memoria-chunk',type=int,default=1_000_000,
+                   help='Coordenadas por fragmento: referencia Z6 1.000.000 (comprobada 15/11/2026).')
+-_p16.add_argument('--archivo-checkpoints',default='/opt/agio/almacen/Prueba5RevisionAGIO_v12',
++_p16.add_argument('--archivo-checkpoints',default='/opt/agio/almacen/Prueba6RevisionAGIO_v13',
+                   help='Disco secundario para checkpoints históricos; se usa carpeta por run_id.')
+ _p16.add_argument('--checkpoints-locales',type=int,default=7,
+                   help='Retención principal, normalmente 7; copia verificada antes de borrar.')
+@@ -2452,8 +2425,6 @@
+
+ if _args16.modo!='entrenar':
+     if _args16.modo=='ideas':
+         print(_json16.dumps({'ideas':[{ 'numero':i[0],'nombre':i[1],'estado_en_esta_forja':IDEA16_ESTADO[i[0]]} for i in IDEAS],'total':len(IDEAS)},ensure_ascii=False,indent=2))
+-    elif _args16.modo=='ensayo':
+-        print(_json16.dumps(_16_ensayo(),ensure_ascii=False,indent=2))
+     elif _args16.modo=='consultar':
+         if not _args16.eventos: _p16.error('--eventos obligatorio al consultar')
+         print(_json16.dumps(_16_consultar(_args16.eventos,_args16.tipo or None),ensure_ascii=False,indent=2))
+@@ -2494,7 +2465,7 @@
+
+     _path16=_pathlib16.Path('/sys/kernel/mm/transparent_hugepage')/_f16
+     try:_AGIO16P4_THP[_f16]=_path16.read_text(encoding='ascii').strip()
+     except (OSError,ValueError):_AGIO16P4_THP[_f16]='NO_DISPONIBLE'
+-print('[AGIO-P5] THP observado:',_AGIO16P4_THP,flush=True)
++print('[AGIO-P6] THP observado:',_AGIO16P4_THP,flush=True)
+ 
+ FORJA16_MODELO_PATH=_pathlib16.Path(_args16.modelo).expanduser().resolve()
+ FORJA16_CIMIENTO_PATH=_pathlib16.Path(_args16.cimiento).expanduser().resolve()
+@@ -2519,12 +2490,12 @@
+
+         raise RuntimeError('Origen y archivo están en el mismo filesystem; se exige otro disco.')
+     _16_archivo_prueba=_16_archivo_destino/('.prueba_escritura_'+FORJA16_RUN_ID)
+     with _16_archivo_prueba.open('x',encoding='ascii') as prueba:
+-        prueba.write('AGIO-P5\n');prueba.flush();_os16.fsync(prueba.fileno())
++        prueba.write('AGIO-P6\n');prueba.flush();_os16.fsync(prueba.fileno())
+     _16_archivo_prueba.unlink()
+ except (OSError,RuntimeError) as exc:
+     raise SystemExit('[ARCHIVADOR16] Segundo disco no preparado: '+str(exc)+
+         '\nSi es un problema de permisos: sudo install -d -o vigia -g vigia '
+-        '/opt/agio/almacen/Prueba5RevisionAGIO_v12')
++        '/opt/agio/almacen/Prueba6RevisionAGIO_v13')
+ 
+ if FORJA16_ROOT.exists() and any(FORJA16_ROOT.iterdir()):
+     raise RuntimeError('El directorio de Forja 16 ya contiene datos: no se sobrescribe una campaña. '
+@@ -2542,9 +2513,9 @@
+
+ 
+ _16_rec=_16_recursos()
+ FORJA16_THREADS = _args16.hilos or max(1,min(46,(_16_rec['cpu_fisicos'] or 4)-2))
+-print('[FORJA16-P5] Campaña desde modelo base | reanudación exacta todavía no implementada.',flush=True)
++print('[FORJA16-P6] Campaña desde modelo base | reanudación exacta todavía no implementada.',flush=True)
+ print('[FORJA16] SALIDA:',FORJA16_ROOT,flush=True)
+-print('[FORJA16-P5] ATMA:',_args16.atma,'| Residuo FP64:',_args16.memoria_pendiente,flush=True)
++print('[FORJA16-P6] ATMA:',_args16.atma,'| Residuo FP64:',_args16.memoria_pendiente,flush=True)
+ print('[FORJA16] Ctrl+C: interrupción inmediata; conserva checkpoints completados.',flush=True)
+ 
+ # Crear el canal sin leer millones de valores en RAM.
+@@ -3405,13 +3376,32 @@
+
+     if not positivos:
+         return vector,dict(estado='ABSTENCION_SIN_GRADIENTES',
+                            n_tensores=len(nombres),referencia_lr=ref)
++    # AGIO P6: P5 podía proponer LR astronómicos a RMS casi nulos.
++    # Con menos de 4 gradientes positivos no existe distribución central
++    # suficiente para estimar colas: observar y abstenerse, no inventar.
++    if len(positivos)<2:
++        return vector,dict(estado='ABSTENCION_DISTRIBUCION_INSUFICIENTE',
++                           n_tensores=len(nombres),n_gradientes_positivos=len(positivos),
++                           referencia_lr=ref)
++    log_positivos=sorted(math.log(x) for x in positivos)
++    q1,_,q3=statistics.quantiles(log_positivos,n=4,method='inclusive')
+     mediana=statistics.median(positivos)
++    log_centro=statistics.median(log_positivos)
++    # Los LR grandes sobre RMS casi nulo pueden ser peligrosos cuando el
++    # gradiente crece en el siguiente bloque. La amplitud del incremento
++    # deriva de la distribución central observada y de la referencia:
++    # es una guardia provisional de incertidumbre, NO un LR_MAX absoluto.
++    q3_rms=statistics.quantiles(positivos,n=4,method='inclusive')[2]
++    margen_rel=(max(0.0,q3_rms-mediana)/(q3_rms+mediana))
++    lr_mayor_apoyado=ref*(1.0+margen_rel)
+     for nombre in nombres:
+         if rms[nombre]>0:
+-            # Derivación de una posibilidad de aprendizaje, sin igualar los
+-            # movimientos absolutos ni imponer LR único por nombre/capa.
+-            log_rel=math.log(mediana)-math.log(rms[nombre])
+-            vector[nombre]=ref*math.exp(0.25*log_rel)
++            # Proteger contra extrapolar una cola minúscula sin información.
++            # La banda intercuartílica la mide ESTA acogida, no fija LR_MAX.
++            log_observado=math.log(rms[nombre])
++            log_para_decidir=max(q1,min(q3,log_observado))
++            log_rel=log_centro-log_para_decidir
++            vector[nombre]=min(ref*math.exp(0.25*log_rel),lr_mayor_apoyado)
+     energia_ref=math.fsum((ref*grad_norms[n])**2 for n in nombres)
+     energia_propuesta=math.fsum((vector[n]*grad_norms[n])**2 for n in nombres)
+     if not math.isfinite(energia_propuesta) or not math.isfinite(energia_ref):
+@@ -3423,6 +3413,9 @@
+
+     return vector,dict(estado='HIPOTESIS_PRIMER_GRADIENTE',
+         n_tensores=len(nombres),n_gradientes_positivos=len(positivos),
+         referencia_lr=ref,rms_mediano=mediana,escala_energia=escala,
++        banda_log_rms_observada=[q1,q3],
++        lr_mayor_apoyado_por_distribucion=lr_mayor_apoyado,
++        limite_incertidumbre='Colas RMS no extrapoladas; el primer gradiente no predice los siguientes.',
+         norma_delta_teorica_ref=math.sqrt(energia_ref),
+         norma_delta_teorica_propuesta=math.sqrt(math.fsum((vector[n]*grad_norms[n])**2 for n in nombres)),
+         nota='Primer paso, sin loss por tensor ni certeza de convergencia; contrastar con movimiento real.')
+@@ -3834,6 +3827,16 @@
+
+                 'n_coordenadas_muestreadas':mu[3] if mu else 0,
+             })
+         self.pasos_aplicados += 1
++        # AGIO P6: el paso físico ya concluyó. Esta huella mínima se publica
++        # ANTES de los observadores complejos; si fallan, Camino podrá decir
++        # que pesos/residuos cambiaron aunque falte su confirmación posterior.
++        # NO es snapshot recuperable ni promesa de transacción atómica FP64.
++        eunoia_evento('ACTUALIZADOR_PASO_FISICO_COMPLETO',
++                      update=self.pasos_aplicados,
++                      lr_hash=CaminoRevisable16.firma_vector(self.vector_actual()),
++                      delta_real_l2=self.last_update_metrics.get('delta_theta_l2'),
++                      residuo_paso=self.ultimo_residuo_paso,
++                      nota='Peso mutado; confirmación de Camino pendiente hasta callback.')
+         print(f'[Z6-DELTA-THETA] real L2 {real_global:.9e} | teórico vectorial {teorico_global:.9e} '
+               f'| ||θ||2 {th_global:.9e} | R/Pulso-Pichi {ratio:.9e} '
+               f'| LR(min/med/max) {self.last_update_metrics["lr_min"]:.7e}/'
+@@ -5008,6 +5011,27 @@
+
+         g=self.grad_callback.last_grad_l2
+         if g is None or not math.isfinite(g):
+             raise RuntimeError('[CONTROLADOR-EUNOIA] Gradiente inválido.')
++        if step>1:
++            # AGIO P6: el primer LR es una hipótesis. No canonizarla ni
++            # imponer cambios sin prueba: leer el gradiente de ESTE update,
++            # confrontarlo con el último movimiento real y permitir que el
++            # Elector/Controlador revisen entre bloques mediante sus guardas.
++            gp_ahora=self.grad_callback.last_grad_l2_por_componente
++            dprev=d.last_update_metrics
++            suma=math.fsum((self.vector_epoch.get(c,0.0)*gp_ahora.get(c,0.0))**2
++                            for c in d.COMPONENTES)
++            proyeccion=math.sqrt(suma)
++            eunoia_evento('EUNOIA_LR_REEVALUACION_UPDATE',
++                epoch=(step-1)//NUM_BLOQUES_DESEADOS+1,
++                bloque=(step-1)%NUM_BLOQUES_DESEADOS+1,update=step,
++                vector_hash=CONSTRUCTOR16.camino.firma_vector(self.vector_epoch),
++                norma_delta_teorica_este_gradiente=proyeccion,
++                delta_real_l2_anterior=dprev.get('delta_theta_l2'),
++                n_tensores=len(d.COMPONENTES),
++                decision='CONSIDERAR_MANTENER_O_RECTIFICAR_EN_FRONTERA',
++                nota='Revisión con hechos; no crea un segundo optimizador ni mueve pesos por sí sola.')
++        # AGIO P6: la primera decisión conserva las guardas de P5 y añade
++        # prevalidación de Camino antes de tocar el vector físico.
+         # AGIO P5 — decisión del PRIMER movimiento, tras backward real.
+         # No altera gradientes ni ejecuta otro forward. La guarda de integridad
+         # del actualizador permanece: se cambia vector con frontera autorizada.
+@@ -5020,11 +5044,21 @@
+
+                 vector_propuesto=vector,criterios=razones,estado='HIPOTESIS_PREUPDATE')
+             # Para el primer update, Camino admite B1 de E1. Se valida todo el
+             # vector y sólo después se confirma la transacción con el diario.
+-            d.establecer_vector_lr_bloque(vector)
++            if CONSTRUCTOR16.camino.autorizacion_vigente(1,1)[1] is not None:
++                raise RuntimeError('[CAMINO-P6] Primera elección ya autorizada.')
++            previo=d.vector_actual()
++            try:
++                d.establecer_vector_lr_bloque(vector)
++                if d.vector_actual()!=vector:raise RuntimeError('LR no coincide con propuesta.')
++                CONSTRUCTOR16.camino.confirmar_autorizacion_bloque(
++                    1,1,vector,'ACOGIDA_PRIMER_GRADIENTE')
++            except Exception:
++                # El journal puede fallar: no permitir continuar con un LR sin
++                # autorización; restaurar vector previo mientras no se mueven pesos.
++                d.establecer_vector_lr_bloque(previo)
++                raise
+             self.vector_epoch=dict(vector)
+             self.vector_autorizado=dict(vector)
+-            CONSTRUCTOR16.camino.confirmar_autorizacion_bloque(
+-                1,1,vector,'ACOGIDA_PRIMER_GRADIENTE')
+             eunoia_evento('ACOGIDA_PRIMER_LR_AUTORIZADO',epoch=1,bloque=1,update=1,
+                 vector_aplicado=vector,criterios=razones,
+                 nota='Se confirmará movimiento real en UPDATE_APLICADO; LR de referencia conserva su significado histórico.')
+@@ -5097,6 +5131,10 @@
+
+             raise RuntimeError('[CONTROLADOR-EUNOIA] Actualizador no coincide con Trainer.')
+         ep=(step-1)//NUM_BLOQUES_DESEADOS+1
+         bloque=self.step_pendiente['bloque']
++        # AGIO P6: registrar Camino EN CUANTO el callback certifica el paso
++        # físico completo; no esperar a mapas, paneles ni cálculos de análisis.
++        # El incidente P5/B2 apareció demasiado tarde tras una mutación real.
++        CONSTRUCTOR16.camino.registrar_update(ep,bloque,step,self.vector_epoch)
+         item={**self.step_pendiente, 'epoch':ep,'vector_lr':self.vector_epoch,
+               **d.last_update_metrics,'capas':[dict(x) for x in d.last_layer_metrics]}
+         if len(item['capas'])!=len(d.COMPONENTES): raise RuntimeError('[CONTROLADOR-EUNOIA] Faltan componentes.')
+@@ -5180,8 +5218,8 @@
+
+                       loss_pre_update=self.last_pre_loss,
+                       recursos={'ram_proceso_rss_gib':safe_ram_proc_gb(),
+                                 'ram_proceso_pico_acumulado_gib':safe_ram_peak_gib()})
+-        # El step ya modificó pesos: registrar ejecución real, no solo intención.
+-        CONSTRUCTOR16.camino.registrar_update(ep,bloque,step,self.vector_epoch)
++        # AGIO P6: registro realizado al entrar en on_step_end, inmediatamente
++        # tras comprobar d.pasos_aplicados; no duplicar la autorización.
+         lideres=sorted((x for x in item['capas'] if x['R'] is not None),
+                        key=lambda x:x['R'],reverse=True)[:3]
+         print('[PULSO-CAPAS] Upd',step,'| líderes R',
+@@ -5225,11 +5263,18 @@
+
+         # las piezas, sin autoridad por nombre, sin topes numéricos universales.
+         eunoia_evento('SOLICITUD_AUTORIZACION_BLOQUE',epoch=ep,bloque=bloque+1,
+                       vector_previo=previo,vector_propuesto=siguiente,detalle=detalle)
+-        d.establecer_vector_lr_bloque(siguiente)
++        # P6: la escritura de Camino también puede fallar. Antes del
++        # siguiente forward no dejaremos aplicado un LR sin registro válido.
++        try:
++            d.establecer_vector_lr_bloque(siguiente)
++            if d.vector_actual()!=siguiente:raise RuntimeError('LR físico distinto al elegido.')
++            CONSTRUCTOR16.camino.confirmar_autorizacion_bloque(ep,bloque+1,siguiente,
++                'RECTIFICACION_CONTRASTE_BLOQUE')
++        except Exception:
++            d.establecer_vector_lr_bloque(previo)
++            raise
+         self.vector_epoch=dict(siguiente)
+         self.vector_autorizado=dict(siguiente)
+-        CONSTRUCTOR16.camino.confirmar_autorizacion_bloque(ep,bloque+1,siguiente,
+-            'RECTIFICACION_CONTRASTE_BLOQUE')
+         self.revisiones_por_bloque.append(dict(epoch=ep,desde=bloque,hasta=bloque+1,
+                                               cambios=detalle))
+         eunoia_evento('RECTIFICACION_BLOQUE_CONFIRMADA',epoch=ep,bloque=bloque+1,
+@@ -5397,11 +5442,18 @@
+
+                       experimento_candidato=(self.propuesta or {}).get('accion'))
+         # La elección del Constructor se verifica ANTES de tocar el vector efectivo.
+         CONSTRUCTOR16.camino.validar_propuesta(ep,siguiente,origen)
+-        # La autorización se registra como confirmada DESPUÉS de verificar los LR.
+-        d.establecer_vector_lr(siguiente)
+-        if d.vector_actual()!=siguiente: raise RuntimeError('[CONTROLADOR-EUNOIA] Fallo de confirmación.')
++        # AGIO P6: la autorización de EPOCH también es una transacción.
++        # P5 no restauraba el vector anterior si el diario fallaba al fsync.
++        # La época siguiente jamás debe heredar un vector sin huella válida.
++        try:
++            d.establecer_vector_lr(siguiente)
++            if d.vector_actual()!=siguiente:
++                raise RuntimeError('[CONTROLADOR-EUNOIA] Fallo de confirmación.')
++            CONSTRUCTOR16.camino.confirmar_autorizacion(ep,siguiente,origen)
++        except Exception:
++            d.establecer_vector_lr(anterior)
++            raise
+         self.vector_autorizado=siguiente
+-        CONSTRUCTOR16.camino.confirmar_autorizacion(ep,siguiente,origen)
+         eunoia_evento('AUTORIZACION_CONFIRMADA',epoch=ep,origen=origen,vector=siguiente)
+         eunoia_evento('VECTOR_APLICADO',epoch=ep,origen=origen,vector=siguiente)
+         diferencias={c:{'lr_previo':anterior[c],'lr_nuevo':siguiente[c],
+@@ -5918,6 +5970,18 @@
+
+                  'residuo_ultimo_update':real.ultimo_residuo_paso,
+                  'RssAnon_RssFile':estado_proc},
+                  epoch=(up-1)//NUM_BLOQUES_DESEADOS+1)
++            # Responder consultas reales con hechos medidos: otras piezas
++            # pueden preguntar, pero nunca actúan sobre FP64 desde este canal.
++            for solicitud in canal.dirigidas('MEMORIA_PENDIENTE',limite=64):
++                datos=solicitud['datos']
++                if (solicitud['tipo']=='PREGUNTA_INTERCAPACIDAD' and
++                    datos['tema']=='CONTEXTO_FISICO_EXPERIMENTO'):
++                    canal.responder('MEMORIA_PENDIENTE',solicitud['id'],
++                        'CONSIDERADA','Datos de RAM compartidos con ATMA; el archivo no equivale a RAM exclusiva.',
++                        epoch=(up-1)//NUM_BLOQUES_DESEADOS+1,
++                        resultado={'update':up,'memoria_proceso':estado_proc,
++                                   'archivo_bytes_logicos':bytes_residuo,
++                                   'modo':real.memoria_modo})
+             # P5: petición real entre capacidades. En la siguiente frontera
+             # ATMA la lee, la valida y responde; no se transforma en orden.
+             canal.proponer('MEMORIA_PENDIENTE','ATMA','CONTEXTO_RAM_FICHERO',
+@@ -5937,7 +6001,7 @@
+
+     eunoia_evento('ATMA_ACOGIDA',estado=estado_atma,
+                   nota='La compatibilidad física se verifica al recorrer una actualización real.')
+     if not atma_instancia.disponible:
+-        print('[ATMA-P5] Adaptador no compatible; checkpointing global heredado. '
++        print('[ATMA-P6] Adaptador no compatible; checkpointing global heredado. '
+               +str(atma_instancia.motivo),flush=True)
+     else:
+         print(f'[ATMA] {len(atma_instancia.capas)} regiones Llama instrumentadas; '
+@@ -6099,8 +6163,21 @@
+
+     'familias_no_privilegiadas':True,
+     'fp32_cpu':True,'orden_bloques':list(range(1,NUM_BLOQUES_DESEADOS+1)),
+     'max_len':MAX_LEN,'lr_solo_frontera':False,'lr_autorizado_inicio_epoch_y_bloques':True,
+-    'guardia_preupdate':'AVISO_FINITO', 'rectificacion_lr_entre_bloques_desde_epoca':1, 'constructor_desde_epoca':2,
++    'guardia_preupdate':'AVISO_FINITO', 'rectificacion_lr_entre_bloques_desde_epoca':1, 'constructor_desde_epoca':1,
+     'primer_lr_tras_backward_antes_primer_update':True,'atma_exploracion_desde_update':2,
++    # AGIO P6: contrato explícito para que futuras Eunoia no deduzcan
++    # capacidades de un simple campo numérico ni confundan tests con FFT real.
++    'modo_ensayo_interno':False,'supertest_integracion_dos_updates_p6':True,
++    'lr_autorizacion_vigente_entre_bloques':True,
++    'camino_registro_inmediato_tras_callback_paso':True,
++    'actualizador_huella_fisica_completa_antes_del_analisis':True,
++    'preguntas_entre_piezas':True,
++    'respuestas_automaticas_validadas':{'ATMA_A_MEMORIA_PENDIENTE':'CONTEXTO_FISICO_EXPERIMENTO'},
++    'todas_las_piezas_tienen_actuador_automatico':False,
++    'lr_inicial_colas_sin_extrapolacion':True,
++    'atma_profundidad_ensayo_segun_evidencia':True,
++    'mediciones_atma_contextualizadas_por_tokens':True,
++    'cada_campana_desde_modelo_base':True,
+     'piloto_una_o_dos_epocas':FORJA16_EPOCAS in (1,2),
+     'mapas_relacionales_observacionales':True,
+     'lr_limites_absolutos':None,'guia_epocas_2_en_adelante':{'max_subida_guia':0.50,'max_escala_R':1.35},
+@@ -6117,7 +6194,7 @@
+
+        'CONSTRUCTOR':dict(declarada=True,compatible=True,validada='SUPERTEST_PREVUELO',
+                           habilitada_desde_epoch=2,ejecucion='VER_REGISTROS'),
+        'ATMA':dict(declarada=True,compatible=bool(atma_instancia and atma_instancia.disponible),
+-                   validada='P4_v11_ROUTER_REAL; P5_v12_94_SUPERTESTS; Z6_8B_PENDIENTE',ejecucion='VER_EVENTOS'),
++                   validada='P5_v12_RUTA_REAL_U2; P6_v13_INTEGRACION_PENDIENTE_Z6',ejecucion='VER_EVENTOS'),
+        'MEMORIA_PENDIENTE':dict(declarada=True,compatible=True,validada='PRUEBA_TOY_FP64',
+                                 seleccion=_args16.memoria_pendiente,ejecucion='VER_EVENTOS'),
+        'ARCHIVADOR':dict(declarada=True,compatible=True,validada='PRUEBA_ARCHIVOS_PEQUENOS',
+@@ -6209,7 +6286,7 @@
+
+             if not any(p.name.startswith('model') and p.suffix in ('.safetensors','.bin')
+                        for p in files.values()):
+                 raise RuntimeError('[ARCHIVO16] Falta archivo de pesos del checkpoint.')
+-            if 'agio16p5_v12_manifiesto.json' not in files:
++            if 'agio16p6_v13_manifiesto.json' not in files:
+                 raise RuntimeError('[ARCHIVO16] Falta manifiesto antes de archivarlo.')
+             self.destino.mkdir(parents=True,exist_ok=True)
+             if self.origen.stat().st_dev==self.destino.stat().st_dev:
+@@ -6287,7 +6364,7 @@
+
+         if carpeta.is_dir():
+             temp=carpeta/'agio16p3_manifiesto.tmp'
+             temp.write_text(_json16.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
+-            _os16.replace(temp,carpeta/'agio16p5_v12_manifiesto.json')
++            _os16.replace(temp,carpeta/'agio16p6_v13_manifiesto.json')
+             if estado.is_file():
+                 import shutil
+                 shutil.copy2(estado,carpeta/'agio16p3_estado_observable.json')

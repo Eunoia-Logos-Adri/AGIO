@@ -1,0 +1,363 @@
+FORJA 16 — PRUEBA 7
+PLAN DE INVESTIGACIÓN: MEMORIA PENDIENTE
+Versión 1.0 | 16 de noviembre de 2026
+Documento de trabajo para transportar al Z6 y revisar entre colaboradores.
+
+ESTADO: PROPUESTA DE ENSAYOS. NO ES UN INFORME DE EJECUCIÓN EN Z6.
+BASE REVISADA: Forja16_AGIO_Prueba6_REVISION_v13.py (archivo aportado).
+
+======================================================================
+0. IDEA CENTRAL Y LIMITES
+======================================================================
+
+Pregunta: ¿podemos retirar el fichero FP64 persistente de Memoria Pendiente,
+reducir el tiempo de update y conservar una compensación útil de redondeo,
+sin añadir otro estado del tamaño del modelo en la RAM?
+
+Separaremos TRES resultados distintos:
+  A. COSTE: cuánto tiempo/I/O/RAM ahorra desactivar Memoria Pendiente.
+  B. INFORMACIÓN: qué residuos genera realmente FP32, cuáles sobreviven
+     como información matemática y cuándo afectarían a pesos posteriores.
+  C. TRANSPORTE: si se puede usar el almacenamiento p.grad para trasladar
+     esa información entre updates sin perder gradiente nuevo ni precisión.
+
+Restricciones irrenunciables:
+  - No alterar el modelo, Cimiento, bloque B1..B4 o LR por razones ajenas
+    al experimento (los LR adaptativos podrán divergir por la propia prueba).
+  - No afirmar que la temperatura prueba I/O wait: medir el disco.
+  - No asumir ahorro de 300 s/update: es hipótesis por contrastar.
+  - No confundir memoria virtual, RSS, RssAnon, RssFile y caché de páginas.
+  - No sobrescribir checkpoints, archivos históricos ni experimentos P6.
+  - No afirmar equivalencia al método FP64 por un caso numérico aislado.
+  - La v13 no admite reanudación EXACTA de campaña con sus residuos/controlador.
+  - Toda modificación experimental se hace en COPIA del script.
+
+Dato del código original: `aplicar` crea Memoria_Pendiente_Eunoia_FP64.bin
+como np.memmap con un número FP64 (8 bytes) por coordenada entrenable.
+En un modelo de unos 8.000 millones de parámetros, el orden de magnitud
+son unos 64.000 millones de bytes (~59,6 GiB). No equivale automáticamente
+a esa cantidad de RAM residente ni a bytes físicos escritos en cada update.
+
+ATENCIÓN: la opción `--memoria-pendiente observacion` de la v13 no es el
+observador de residuos propuesto en B. En el actualizador existente tanto
+`observacion` como `off` usan la rama SIN compensación; hace falta programar
+el observador B expresamente.
+
+======================================================================
+1. INVENTARIO DE MEDICIONES YA EXISTENTES EN LA v13
+======================================================================
+
+Comprobado directamente en el archivo fuente:
+  - Parámetros reales de lanzamiento:
+       --memoria-pendiente {off,observacion,aplicar}
+       --epocas N  (entre 1 y 30)
+       --atma {selectivo,heredado,sin-checkpoint}
+       --memoria-chunk 1000000  (máximo permitido: 1000000)
+       --salida DIRECTORIO
+       --archivo-checkpoints DIRECTORIO
+       --modelo RUTA ; --cimiento RUTA ; --hilos N
+  - La v13 escribe forja16_eventos.jsonl bajo --salida.
+  - UPDATE_APLICADO incluye: tiempos.step_s, forward_s, pérdida
+    previa, LR efectivos, ||grad||, norma de movimiento teórico y real,
+    fracción modificada en FP32 por tensor, RSS y pico acumulado.
+  - El actualizador mide `step_s` con perf_counter, pero NO incluye todo
+    forward/backward, checkpoints o espera de sincronización posterior.
+  - La v13 anuncia modo de Memoria Pendiente en sus eventos.
+  - No registra por defecto el VALOR de cada residuo, su continuidad,
+    ni latencia/bytes escritos físicamente por el NVMe.
+  - El nombre `fraccion_fp32_modificada` indica qué proporción de
+    coordenadas cambió en un tensor, NO cuánto residuo se conservó.
+  - El `ultimo_residuo_paso` es un identificador de paso coherente,
+    NO la magnitud matemática ni un vector de residuos.
+
+Requisito físico del script: el archivador de checkpoints debe estar en
+OTRO filesystem respecto a la salida. Las carpetas de salida de campañas
+deben estar vacías. Utilizar rutas nuevas y comprobadas en Z6.
+
+======================================================================
+2. P7-A — COSTE REAL DE MEMORIA PENDIENTE
+======================================================================
+
+HIPÓTESIS A1: desactivar `aplicar` reduce significativamente `step_s`.
+HIPÓTESIS A2: disminuyen las escrituras reales del SSD M.2 y la latencia.
+HIPÓTESIS A3: no se deteriora la estabilidad física de la ejecución.
+
+Diseño:
+  Grupo CONTROL: v13 original, --memoria-pendiente aplicar.
+  Grupo EXPERIMENTO: MISMA v13, --memoria-pendiente off.
+  Condiciones iguales: pesos base (verificar SHA256), Cimiento (SHA256),
+  mismo contexto, orden B1..B4, versión PyTorch/Transformers, número de
+  hilos, afinidad CPU, NUMA, `--atma`, activación de propuestas del modelo,
+  THP, disponibilidad RAM, otros procesos, máquina y configuración de disco.
+  `--memoria-chunk` mantener por defecto; la v13 fuerza internamente 1M
+  cuando Memoria Pendiente no está en modo `aplicar`.
+
+PREPARACIÓN:
+  A0. Archivar íntegra P6 existente. No ejecutar sobre una carpeta vieja.
+  A1. Capturar versiones, flags, SHA256 de script/modelo/cimiento y
+      estado de RAM/swap/disco/temperatura/NUMA antes de cada campaña.
+  A2. Comprobar `--modo acogida` con las rutas elegidas.
+  A3. Comprobar que el disco secundario de checkpoints es distinto.
+  A4. Fijar mismo conjunto de condiciones; si se quiere reproducibilidad
+      estricta, verificar y controlar la semilla usada efectivamente por
+      Trainer/torch. La v13 no expone `--seed` en su CLI.
+  A5. Evitar comparaciones con epochs distintas o updates de distinto B.
+
+EJEMPLO DE LANZAMIENTO P7-A SIN COMPENSACIÓN (ajustar rutas de Z6):
+
+  mkdir -p "$HOME/p7_logs"
+  set -o pipefail
+  taskset -c 0-45 numactl --interleave=all \
+    python3 Forja16_AGIO_Prueba6_REVISION_v13.py \
+      --memoria-pendiente off \
+      --epocas 2 \
+      --atma selectivo \
+      --salida /home/vigia/Eunoia/AgioOS/Forja16P7A_off \
+      --archivo-checkpoints /opt/agio/almacen/Forja16P7A_off \
+    2>&1 | tee "$HOME/p7_logs/Forja16P7A_off.log"
+
+CONTROL CON COMPENSACIÓN (nueva campaña, nunca sobrescribir P6):
+
+  taskset -c 0-45 numactl --interleave=all \
+    python3 Forja16_AGIO_Prueba6_REVISION_v13.py \
+      --memoria-pendiente aplicar \
+      --epocas 2 \
+      --atma selectivo \
+      --salida /home/vigia/Eunoia/AgioOS/Forja16P7A_aplicar \
+      --archivo-checkpoints /opt/agio/almacen/Forja16P7A_aplicar \
+    2>&1 | tee "$HOME/p7_logs/Forja16P7A_aplicar.log"
+
+IMPORTANTE: iniciar cada campaña desde el modelo base. La v13 no permite
+continuar exactamente desde un checkpoint previo. Los 2 epochs (8 updates
+si el Cimiento mantiene sus 4 bloques) ofrecen una primera estimación;
+no bastan para declarar un ahorro universal. Si los recursos lo permiten,
+repetir ensayos y alternar orden (aplicar/off) para controlar temperatura,
+caché y estado del SSD. Registrar esperas por checkpoints por separado.
+
+MONITORIZACIÓN EN OTRA TERMINAL:
+  iostat -dx 1                  # identificar dispositivo NVMe antes con lsblk
+  vmstat 1                      # mirar especialmente wa, si está disponible
+  pidstat -d -p <PID_FORJA> 1   # actividad I/O del proceso
+  cat /proc/<PID_FORJA>/status  # VmRSS/VmHWM; complementar con smaps_rollup
+
+No utilizar `iostat` si sysstat no está instalado; anotar ausencia.
+Registrar también `cat /proc/<PID_FORJA>/smaps_rollup` para RssAnon/RssFile
+cuando esté disponible, evitando muestreos excesivos. `pidstat` informa
+actividad I/O del proceso, pero no reemplaza toda la telemetría del disco.
+
+COMPARACIÓN DE LOGS CON EL ANALIZADOR YA CREADO EN ESTA CONVERSACIÓN:
+  python3 forja_p7_comparador_telemetria.py \
+    /home/vigia/Eunoia/AgioOS/Forja16P7A_aplicar/forja16_eventos.jsonl \
+    /home/vigia/Eunoia/AgioOS/Forja16P7A_off/forja16_eventos.jsonl
+
+El primer argumento es `aplicar` y el segundo `off`.
+La salida calcula medianas de step_s; NO mide I/O físico ni tiempo completo
+por época. Complementarla con tiempos reales del terminal.
+
+HOJA DE RESULTADOS A (rellenar SOLO tras ejecutar en Z6):
+  Campaña y run_id:                 __________________________
+  SHA256 modelo / cimiento:        __________________________
+  hilos / NUMA / ATMA / THP:       __________________________
+  updates válidos comparados:      __________________________
+  mediana step_s aplicar:          _________ s
+  mediana step_s off:              _________ s
+  mediana diferencia:              _________ s/update
+  duración total por época:        aplicar _______ / off _______ s
+  NVMe write MB/s (med/p95):       aplicar _______ / off _______
+  NVMe await / util:               aplicar _______ / off _______
+  RSS anónima / archivo / swap:    aplicar _______ / off _______
+  loss y LR por bloque:            __________________________
+  ¿cambió ATMA de manera distinta?:__________________________
+  explicación de sesgos:           __________________________
+
+CRITERIO DE ACEPTACIÓN DE A:
+  - Reportar resultado CON intervalo/rango de repetición, no promesa.
+  - Confirmar si diferencia viene de optimizador o checkpoint/I/O externo.
+  - Si aplicar y off divergen en LR/ATMA, describirlo; aislar coste con un
+    microbanco controlado adicional, manteniendo actualizaciones idénticas.
+
+======================================================================
+3. P7-B — OBSERVADOR DE RESIDUOS (SIN MODIFICAR PESOS)
+======================================================================
+
+OBJETIVO: observar el residuo del redondeo FP32 y cuánto movimiento se
+perdería o se recuperaría en sucesivos updates, sin gastar 60 GiB de disco.
+
+B1. Crear una copia del script para instrumentar. No renombrar el original.
+B2. Seleccionar al inicio índices deterministas, de distintos tipos de
+    tensor y capas (ejemplo: 4096 coordenadas en total, configurable).
+    Registrar nombre del tensor, índice, tipo FP32, selección/semilla y hash.
+    Evitar sesgo hacia exclusivamente pesos grandes o próximos a cero.
+B3. Mantener SOLO para esas coordenadas un pequeño estado FP64 de referencia
+    y registrar resúmenes compactos por update. No guardar 4096 puntos en
+    JSONL a cada update si no se necesitan; guardar métricas y, si procede,
+    muestras acotadas en archivo específico.
+B4. En cada update recoger para las coordenadas elegidas el peso ANTES,
+    gradiente PURO del backward y LR EFECTIVO autorizado de ese tensor.
+    La captura debe ocurrir antes de que el optimizador altere pesos.
+B5. Construir referencias numéricas virtuales alimentadas con esos mismos
+    gradientes y LR observados, sin modificar los pesos del modelo:
+
+    (a) SGD FP32 sin compensación (ruta real de P7-A).
+    (b) Compensación FP64 de referencia para esas coordenadas.
+    (c) Futuro método candidato de transporte por `grad`.
+
+    Referencia algebraica (signo de descenso convencional):
+      destino64 = float64(peso32) - float64(LR)*float64(grad32) + residuo64
+      nuevo_peso32 = redondear_FP32(destino64)
+      nuevo_residuo64 = destino64 - float64(nuevo_peso32)
+
+    Para comparar pasos consecutivos, cada simulación debe actualizar su
+    estado virtual propio. Sus gradientes se toman de la trayectoria real
+    `off`; esto es una comparación CONTRAFACTUAL de actualizaciones,
+    NO una prueba de que la trayectoria del modelo con FP64 completo
+    hubiese generado exactamente esos mismos gradientes posteriores.
+
+B6. Por update y por familia/tensor muestreado calcular:
+    - nº/porcentaje de movimientos FP32 solicitados que redondean a cero;
+    - residuo FP64, magnitud abs, RMS, máximo y distribución;
+    - fracción de residuos que cambian signo y acumulación por pasos;
+    - nº de coordenadas que empezaron a cambiar gracias al residuo;
+    - diferencia de pesos entre SGD sin residuo y sombra FP64;
+    - valor absoluto/relativo de divergencia por LR y rango de |peso|;
+    - NaN/Inf y coincidencia con el cálculo de referencia.
+B7. Registrar coste EXTRA del observador: segundos/update, RSS anónima,
+    escrituras y tamaño de logs. El observador también debe tener un
+    control de coste para no falsear la comparación de P7-A.
+B8. Incluir ensayos sintéticos aparte para magnitudes extremas, cambios
+    de signo, alternancia LR, gradiente nulo y redondeos acumulados.
+
+PRUEBAS DE CONTROL DE B:
+    - Mismo vector de gradientes/LR debe dar el mismo resultado al repetir.
+    - La rama `off` del modelo debe producir pesos IDENTICOS con observador
+      activo o desactivado (comparación hash/checkpoint y muestras, si
+      se consigue ejecución determinista).
+    - Si el observador cambia la dinámica, descartar su resultado.
+    - No llamar 'memoria recuperada' a cualquier residuo no nulo:
+      medir si acaba provocando movimiento representable.
+
+ENTREGABLE B:
+    archivo nuevo `p7_observador_residuos.jsonl` con resúmenes pequeños,
+    selección reproducible, versión de algoritmo y estado `SOLO_OBSERVA`.
+
+CRITERIO DE ACEPTACIÓN DE B:
+    demostrar que se observa el mismo fenómeno físico del redondeo
+    y cuantificar su relevancia sin alterar la trayectoria normal.
+
+======================================================================
+4. P7-C — INTENTO DE TRANSPORTE USANDO EL ESPACIO DE grad
+======================================================================
+
+HIPÓTESIS: podemos reutilizar temporalmente parte o todo el espacio ya
+asignado a p.grad, sin otro vector permanente de tamaño modelo y sin perder
+las señales puras necesarias para AGIO.
+
+DIFICULTAD FUNDAMENTAL:
+    Residuo antiguo y gradiente nuevo son DOS cantidades independientes.
+    Un único escalar FP32 no almacena, en general, ambas con precisión
+    arbitraria. Usar el mismo buffer en instantes distintos solo funciona
+    si su ciclo de vida permite recuperar la información antes de sobrescribir.
+    `zero_grad(set_to_none=True)` descarta la referencia a p.grad;
+    `zero_grad(set_to_none=False)` pone a cero su contenido. Conservarlo sin
+    limpiarlo hace que backward ACUMULE sobre lo antiguo: podría mezclar
+    residuo con gradiente y falsear la lectura del controlador.
+
+OTRA DIFICULTAD DE LA v13:
+    AGIO puede elegir/modificar el LR tras medir los gradientes del backward.
+    Una compensación premezclada en `grad` que dependiese del LR siguiente
+    no puede tratar ese LR como conocido sin alterar el orden de decisión.
+
+PROGRAMA EXPERIMENTAL C (PROGRESIVO):
+  C0. No introducir aún esta modificación en una campaña de 8B.
+      Trabajar con pequeño tensor y mini-modelo causal primero.
+  C1. Instrumentar secuencia real de p.grad: fin de backward, lectura AGIO,
+      actualización, zero_grad y siguiente backward; medir identidad del
+      buffer, contenido y efectos de hooks/Trainer/Accelerate/checkpointing.
+  C2. Ensayar LR fijo + gradiente constante: comparar 1000+ actualizaciones
+      contra referencia FP64; registrar diferencias exactas y memoria.
+  C3. Ensayar LR variable y GRADIENTES variables, incluidos pasos de
+      gradiente cero y cambio de signo; prohibir conocimiento anticipado
+      del LR en el banco de pruebas.
+  C4. Comprobar explícitamente que AGIO observa g_t PURO, no g_t mezclado
+      con residuo anterior, y que puede decidir LR después del backward.
+  C5. Probar de nuevo con autograd real, 2 o más parámetros, peso compartido
+      y un mini-Transformer; observar gradientes y checkpoints.
+  C6. Medir memoria real: RSS antes/durante/después de backward/step y peak;
+      no prometer 'cero bytes' por el mero hecho de reutilizar p.grad.
+  C7. Solo si C2-C6 pasan, pilotar con una selección pequeña de tensores
+      Llama y luego ampliar bajo presupuesto físico Z6.
+
+CRITERIO DE RECHAZO DE C:
+  - residual desaparece en el segundo backward o zero_grad;
+  - LR variable produce sesgo persistente respecto a FP64;
+  - métricas gradientes AGIO quedan contaminadas;
+  - no puede garantizarse corrección sin reserva persistente comparable
+    al estado que se quería evitar;
+  - RSS, latencia o estabilidad empeoran demasiado;
+  - aparecen pesos no finitos o diferencias inesperadas en los ensayos.
+
+ALTERNATIVAS SI C FALLA (NO forzar una idea que no supera las pruebas):
+  - mantener `off` si el beneficio marginal de los residuos es bajo;
+  - estado residual disperso SOLO para coordenadas donde importa;
+  - estado comprimido/por bloques con presupuesto explícito de RAM;
+  - cambiar la planificación del gradiente SOLO si conserva semántica,
+    LR pos-backward y compatibilidad con PyTorch; comparar coste de hooks.
+
+LA IDEA NO PROMETE:
+  - que los residuos FP64 se puedan almacenar exactamente como FP32;
+  - que Kahan permita guardar dos valores independientes en un solo FP32;
+  - que el SSD quede inactivo (seguirán logs, checkpoints y otros accesos);
+  - que la temperatura CPU llegue a un objetivo concreto;
+  - que más velocidad implique mejor entrenamiento o razonamiento.
+
+======================================================================
+5. MATRIZ FINAL DE DECISION Y RESULTADOS
+======================================================================
+
+Resultado A: ahorro REAL de tiempo de optimizer step       ______________
+Resultado A: ahorro REAL en segundos/época                ______________
+Resultado A: reducción I/O NVMe físico                    ______________
+Resultado A: cambios de RSS y swap                       ______________
+Resultado B: % movimientos perdidos por redondeo         ______________
+Resultado B: % residuos que después causan movimiento    ______________
+Resultado B: precisión observada vs referencia FP64      ______________
+Resultado C: gradiente g_t puro garantizado              SI / NO / ?
+Resultado C: LR posterior a backward compatible          SI / NO / ?
+Resultado C: precisión durante miles de updates          ______________
+Resultado C: RAM permanente adicional                    ______________
+Resultado C: tiempo adicional vs off                      ______________
+Seguridad numérica y posibilidad de reanudar             ______________
+Conclusión:                                               ______________
+
+DECISIONES POSIBLES:
+  [ ] A demuestra ahorro significativo; continuar B.
+  [ ] No hay suficiente ahorro: investigar primero otros cuellos de botella.
+  [ ] B muestra residuos poco relevantes: considerar `off` como control base.
+  [ ] B muestra residuos relevantes: autorizar prototipo C.
+  [ ] C no cumple integridad: no introducir en 8B; probar alternativas.
+  [ ] C supera ensayos y memoria: planificar piloto Llama instrumentado.
+
+======================================================================
+6. BITACORA DE REVISION (AÑADIR FILAS, NO BORRAR HISTORIA)
+======================================================================
+
+Fecha / autor / nueva evidencia / hipótesis corregida / decisión / motivo
+________________________________________________________________________
+________________________________________________________________________
+________________________________________________________________________
+
+PENDIENTE DE VERIFICAR EN Z6 ANTES DE LANZAR:
+  [ ] versión definitiva del script y hash SHA256;
+  [ ] soporte de herramientas Linux de telemetría;
+  [ ] ubicación real de SSD M.2 y del archivador;
+  [ ] compatibilidad de versión torch/transformers;
+  [ ] configuración exacta de semilla y reproducibilidad;
+  [ ] memoria libre y carga de otros procesos;
+  [ ] duración de referencia y longitud de los bloques.
+
+PRINCIPIO DE INVESTIGACIÓN:
+Observar -> comprender -> actuar -> medir -> rectificar.
+Una hipótesis sin confirmación no es fracaso; una conclusión sin medición
+no es conocimiento.
+
+FIN DEL PLAN v1.0

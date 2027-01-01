@@ -135,3 +135,14 @@ Procedencia / Provenance: seis archivos recuperados por Adri y contrastados con 
 - [Fuente histórica / Historical source](forja16/prueba_04/Forja16_AGIO_Prueba4_REVISION_v11.py) — SHA-256 `5d8a112879116a716df5180977e361c39fffdbde40eace6aa7fc2302f29ef577`.
 - [Índice y registros de prueba 4 / Trial 4 index and records](../../experimentos/experimento_16/prueba_04/) (15/11/2026). Cuatro épocas completas, 16 updates aplicados y posterior interrupción manual. El comprimido original con nueve registros se conserva íntegro y verificado, con el inventario de sus miembros. / Four completed epochs, 16 applied updates and subsequent manual interruption. Original archive with nine records preserved and verified, with member inventory.
 - Procedencia / Provenance: carpeta de prueba 4 recuperada por Adri y contrastada por Ayo, 01/01/2027. Identificador de campaña distinto de las pruebas anteriores. / Trial 4 folder recovered by Adri and checked by Ayo. Distinct campaign identity.
+
+## Forja 16 — Prueba 5 a 6 / Trial 5 to 6
+
+- [Diferencias documentadas / Documented diff](forja16/prueba_06/CAMBIOS_Forja16_Prueba5_a_Prueba6.diff) de v12 a v13 — SHA-256 `8fb3007e62c218eaa81c968d3cbf821a7f0d12098549b4a7e218237283854acd`. Adri recuerda que la prueba 5 quizá no llegó al Z6; sin registro de ejecución aportado, queda abierta esa cuestión. / Adri recalls Trial 5 may not have reached the Z6; no run evidence supplied, question remains open.
+
+## Forja 16 — Prueba 6 / Trial 6
+
+- [Fuente histórica / Historical source](forja16/prueba_06/Forja16_AGIO_Prueba6_REVISION_v13.py) — SHA-256 `acca19340995fdd0d39381124e00c040101d0da6c9a7e542265f795d0d55b0f7`.
+- [Índice y registros de prueba 6 / Trial 6 index and records](../../experimentos/experimento_16/prueba_06/) (15–16/11/2026). Quince épocas completas, 60 updates aplicados y posterior interrupción manual. Grandes registros comprimidos con reconstrucción exacta verificada, estado de ideas ya existente enlazado. / Fifteen completed epochs, 60 applied updates and subsequent manual interruption. Large files compressed with verified exact reconstruction; existing ideas state linked.
+- [Planes de investigación posteriores / Subsequent research plans](../../experimentos/experimento_16/planes/): P7 Memoria pendiente v1 y P8 Exploración LR v4 (16/11/2026). Documentos de propuesta, sin atribuirles ejecuciones físicas. / Proposal documents, no physical runs attributed to them.
+- Procedencia / Provenance: carpeta de prueba 6 recuperada por Adri y contrastada por Ayo, 01/01/2027. / Trial 6 folder recovered by Adri and checked by Ayo.
