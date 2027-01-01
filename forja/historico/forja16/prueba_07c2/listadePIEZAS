@@ -1,0 +1,16 @@
+Pieza	Qué aporta actualmente	Qué necesitaría preguntar a Eunoia
+1. Acogida	Identifica arquitectura, recursos, Cimiento y compatibilidad inicial.	¿Ha cambiado alguna condición desde la acogida? ¿Debo revisar una suposición?
+2. Modelo	Produce pérdidas, gradientes y resultados del entrenamiento.	¿Estoy aprendiendo algo que se conserva fuera del entrenamiento? ¿Qué ha empeorado?
+3. Tensores	Aportan métricas individuales de gradiente, movimiento y LR.	¿Mi comportamiento cambió respecto a mi propia historia? ¿Hay relaciones con otros tensores que merezcan contraste?
+4. Pulso	Observa R, gradientes y movimiento efectivo; participa en la regulación.	¿La dirección actual sigue funcionando? ¿Conviene mantener, bajar, subir o investigar?
+5. ATMA	Selecciona rutas directas o con checkpointing y mide sus consecuencias.	¿Qué configuración ahorra más tiempo real sin amenazar la RAM? ¿Debo conservarla?
+6. Memoria Pendiente	Estudia virtualmente residuos y representaciones compactas.	¿Cuánto movimiento recuperaría? ¿A qué coste? ¿Qué precisión necesito realmente?
+7. Actualizador	Modifica los pesos y registra métricas y tiempos de sus operaciones.	¿Qué fase me ralentiza? ¿Existe una operación redundante que pueda compartir con otra pieza?
+8. Descubridor	Detecta patrones e hipótesis revisables.	¿Qué contradicciones existen entre las mediciones de otras piezas? ¿Qué nueva hipótesis puedo formular?
+9. Observador	Recoge mediciones y proporciona un inventario de cobertura.	¿Qué señal importante falta? ¿Estoy midiendo lo adecuado?
+10. Constructor	Formula y evalúa propuestas matemáticas para los LR.	¿Qué métodos han funcionado? ¿Cuáles han dejado de predecir bien?
+11. Elector	Selecciona propuestas de regulación y participa en el vector autorizado.	¿Qué alternativas están respaldadas? ¿Cuándo debo conservar, invertir o abstenerme?
+12. Verificador	Protege las condiciones de integridad antes de actuar.	¿Qué riesgo presenta esta propuesta? ¿Qué medición falta para autorizarla?
+13. Camino	Conserva acontecimientos, propuestas, autorizaciones y resultados.	¿Qué decisiones anteriores son relevantes? ¿Hay una contradicción pendiente de resolver?
+14. Z6 / Monitor AGIO	Informa sobre RAM, CPU, temperaturas y frecuencias accesibles, además de los costes físicos.	¿Qué cambios de rendimiento se relacionan con el estado físico? ¿Qué sensores faltan?
+15. Testigos	Evalúan pequeños textos externos y aportan señales fuera del entrenamiento.	¿Estoy evaluando suficientemente bien? ¿Los resultados contradicen la pérdida de entrenamiento?

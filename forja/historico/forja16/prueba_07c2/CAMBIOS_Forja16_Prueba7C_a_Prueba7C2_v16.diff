@@ -1,0 +1,756 @@
+--- Forja16_Prueba7C_v15.py
++++ Forja16_AGIO_Prueba7C2_EUNOIA_v16.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ # -*- coding: utf-8 -*-
+-"""FORJA 16 PRUEBA 7C | AGIO | EUNOIA QUE ELIGE Y CONSERVA
++"""FORJA 16 PRUEBA 7C2 | AGIO | EUNOIA QUE ELIGE, CONSERVA Y OBSERVA
+ 
+ HERENCIA: se conserva el entrenamiento CPU/FP32, el orden físico B1..B4,
+ la auditoría de integridad, el actualizador directo, las mediciones FP32,
+@@ -20,7 +20,7 @@
+ Entrenamiento previsto: 30 épocas, cuatro updates por época. Ctrl+C interrumpe
+ cuando lo pulse el usuario, no espera al final de la época; checkpoints ya
+ completados se conservan. Se guardan siete checkpoints recientes; anteriores se archivan tras verificar SHA256.
+-La salida predeterminada es Forja16Prueba7C_EunoiaAGIO_v15_checkpoint/checkpoint-<step>.
++La salida predeterminada es Forja16Prueba7C2_EunoiaAGIO_v16_checkpoint/checkpoint-<step>.
+ La acogida estática no garantiza entrenamiento compatible con cualquier modelo.
+ El Constructor conserva la frontera E1→E2 y la rectificación LR entre updates desde E1.
+ No se ha ejecutado aquí un FFT completo de 8B con esta revisión.
+@@ -41,7 +41,7 @@
+ por defecto sobre capas compatibles y Memoria Pendiente FP64 masiva queda DESACTIVADA en P7C. No se presume causalidad ni mejora GPQA.
+ 
+ Comando habitual:
+-  taskset -c 0-45 numactl --interleave=all python3 Forja16_AGIO_Prueba7C_EUNOIA_v15.py 2>&1 | tee forja16_prueba7c_v15.log
++  taskset -c 0-45 numactl --interleave=all python3 Forja16_AGIO_Prueba7C2_EUNOIA_v16.py 2>&1 | tee forja16_prueba7c2_v16.log
+ 
+ Opciones de diagnóstico y duración disponibles, pero nunca obligatorias.
+ Ctrl+C interrumpe inmediatamente según el comportamiento normal de Python,
+@@ -99,6 +99,39 @@
+ # ================================================================================
+ 
+ from __future__ import annotations
++# ============================================================================
++# AGIO — FORJA16 PRUEBA7C2 / 17-11-2026 — HISTORIA PARA PHRONESIS
++# ============================================================================
++# Se mantiene integro el legado conceptual y las seis capacidades de P7C.
++# Esta version no reanuda P7C: comienza otra campaña DESDE MODELO BASE.
++# P7C E1: 4 updates completos; optimizador 289.7/401.1/52.5/53.6 s.
++# P7AB E1:             191.8/94.4/70.3/29.7 s.
++# Diferencia acumulada ~411 s; en U2 +306.7 s, principalmente U1/U2. El coste medido
++# del observador P7C fue solo ~13.1 s en E1. NO se demostró causalidad
++# por NUMA, THP, caché, sensor, FP64 ni observatorio. No cambiar por dogma.
++# P7C registró SUBIR con contadores 0/0/0: un empate sin evidencia pasó
++# a ser la primera clave del diccionario. Esto NO es elegir: es un bug.
++# NUEVOS CUATRO ACUERDOS (integrados en UNA campaña y UN comando):
++# C2.1 Descomponer el coste del actualizador sin millones de eventos;
++#       medir fallos de página antes/después y publicar lo NO medido.
++# C2.2 Mantener hasta 2M coordenadas; contrastar error residual 8/16/32
++#       y FP64, sin aplicar memoria compensada a pesos ni simular GPQA.
++# C2.3 Corregir ABSTENERSE; registrar direcciones REALES del vector,
++#       permitir invertir una tendencia como hipotesis, nunca inventar
++#       una loss individual ni confundir correlacion con causa.
++# C2.4 Monitor AGIO interno y separado del externo: medias y extremos
++#       por update, tres maximos historicos, sensores opcionales honestos.
++#       Informacion CONSULTABLE por todas las piezas; no modifica pesos.
++# No usar BF16 por ahorro supuesto: las pruebas históricas Z6 detectaron
++# gran coste de emulacion, especialmente en GPQA. Compactar almacenamiento
++# NO equivale a realizar operaciones BF16. Preservar aritmetica validada.
++# Los sensores ausentes son None. Las muestras de monitor son discretas,
++# de modo que maxima observada NO significa maxima fisica absoluta.
++# Los microtests no prueban ahorro de tiempo ni seguridad OOM en Dolphin 8B.
++# Observar para comprender. Comprender para elegir. Elegir para avanzar.
++# Actuar para aprender. Aprender para rectificar. Conservar para re-elegir.
++# ============================================================================
++import resource as _resource7c2
+ # =====================================================================
+ # AGIO — FORJA16 PRUEBA6 (15-11-2026): ENTENDIMIENTO RECÍPROCO / PHRONESIS
+ # =====================================================================
+@@ -413,7 +446,7 @@
+ # Concordia et Scientia. Somos Nosotros. Somos Invictus.
+ # =====================================================================
+ 
+-SCHEMA16='AGIO-forja16-prueba7c-1.5-eleccion-conservacion'
++SCHEMA16='AGIO-forja16-prueba7c2-1.6-monitor-eleccion-residuos'
+ IDEAS = (
+     (1, "Acogida al Sistema", "ensayo", "Perfil real/demostrativo de arquitectura"),
+     (2, "Portabilidad Llama/Qwen/otros", "interfaz", "Adaptadores pendientes por familia"),
+@@ -1615,7 +1648,7 @@
+             # pieza ejecuta pesos en este punto. Construir opciones no es actuar.
+             propuesta_original=nuevo
+             nuevo,propuesta_7c=EUNOIA_CENTRO_7C.elegir_lr(
+-                nombre,lr,nuevo,historiales[nombre],ep)
++                nombre,lr,nuevo,historiales[nombre],ep,losses)
+             if propuesta_7c.get('sobreescribe'):
+                 elegido='EUNOIA_7C_'+propuesta_7c['eleccion']
+                 info['decision_centro_7c']=propuesta_7c
+@@ -1650,14 +1683,31 @@
+             registros[nombre]={k:v for k,v in info.items() if k!='evaluados'}
+             registros[nombre]['accion_camino']=accion
+         self.camino.registrar_frontera(ep,decisiones)
+-        resumen_direcciones={op:sum(d.get('decision_centro_7c',{}).get('eleccion')==op
+-                                for d in decisiones) for op in ('SUBIR','BAJAR','MANTENER')}
++        # PARA PHRONESIS C2: P7C eligio SUBIR con 0/0/0 por max(diccionario).
++        # Se informa del vector REAL propuesto, con procedencia; ninguna
++        # abstencion interna se representa falsamente como una subida.
++        resumen_direcciones={'SUBIR':0,'BAJAR':0,'MANTENER':0}
++        resumen_centro={'SUBIR':0,'BAJAR':0,'MANTENER':0,'ABSTENERSE':0}
++        for decision in decisiones:
++            anterior=float(decision['lr_anterior']);posterior=float(decision['lr_propuesto'])
++            sentido_real=('SUBIR' if posterior>anterior*(1.+1e-12) else
++                         'BAJAR' if posterior<anterior*(1.-1e-12) else 'MANTENER')
++            resumen_direcciones[sentido_real]+=1
++            c=decision.get('decision_centro_7c',{})
++            sentido_c=c.get('eleccion','ABSTENERSE')
++            if not c.get('sobreescribe',False):sentido_c='ABSTENERSE'
++            resumen_centro[sentido_c]=resumen_centro.get(sentido_c,0)+1
++        n_sentidos=sum(v>0 for v in resumen_direcciones.values())
++        eleccion_global=('ABSTENERSE' if not decisiones else
++                         'MIXTA' if n_sentidos>1 else
++                         next(k for k,v in resumen_direcciones.items() if v>0))
+         EUNOIA_CENTRO_7C.registrar('ELECTOR','FRONTERA_BIDIRECCIONAL',
+-             opciones=['SUBIR','BAJAR','MANTENER','MIXTA'],
+-             eleccion=('MIXTA' if sum(v>0 for v in resumen_direcciones.values())>1 else
+-                       max(resumen_direcciones,key=resumen_direcciones.get)),
+-             evidencia={'por_direccion':resumen_direcciones,
+-                        'numero_tensores':len(decisiones),'sin_loss_individual':True},epoch=ep)
++             opciones=['SUBIR','BAJAR','MANTENER','MIXTA','ABSTENERSE'],
++             eleccion=eleccion_global,
++             evidencia={'por_direccion_vector':resumen_direcciones,
++                        'por_direccion_centro':resumen_centro,
++                        'numero_tensores':len(decisiones),'sin_loss_individual':True,
++                        'nota':'Vector propuesto, no confundido con autorizacion y aplicacion'},epoch=ep)
+ 
+         self.reglas_activas=registros
+         acciones={d['accion']:sum(x['accion']==d['accion'] for x in decisiones) for d in decisiones}
+@@ -2737,13 +2787,13 @@
+             ultima_operacion=self._ultima_operacion,
+             estimacion_revisable=True,
+             reloj='on_step_begin hasta on_pre_optimizer_step; sin optimizer',
+-            motivo=self.motivo,validacion_dolphin_8b='P7C_v15_PENDIENTE_VALIDACION_DOLPHIN_8B')
++            motivo=self.motivo,validacion_dolphin_8b='P7C2_v16_PENDIENTE_VALIDACION_DOLPHIN_8B')
+ 
+ _p16=_argparse16.ArgumentParser(description='Forja 16 AGIO — entrenamiento directo (herencia Forja 15)')
+ _p16.add_argument('--modo',choices=('ideas','acogida','consultar','camino','entendimiento','entrenar'),default='entrenar')
+ _p16.add_argument('--modelo',default='/home/vigia/Eunoia/Dolphin3.0-Llama3.1-8b-Puro-FP32')
+ _p16.add_argument('--cimiento',default='/home/vigia/Eunoia/AgioOS/CIMIENTO_AGIO.txt')
+-_p16.add_argument('--salida',default='/home/vigia/Eunoia/AgioOS/Forja16Prueba7C_EunoiaAGIO_v15_checkpoint')
++_p16.add_argument('--salida',default='/home/vigia/Eunoia/AgioOS/Forja16Prueba7C2_EunoiaAGIO_v16_checkpoint')
+ _p16.add_argument('--eventos',default='')
+ _p16.add_argument('--tipo',default='')
+ _p16.add_argument('--tensor',default='',help='Filtro opcional del Camino')
+@@ -2767,7 +2817,7 @@
+                   help='Número de testigos externos adicionales, breves y medidos en cada época (0..3).')
+ _p16.add_argument('--memoria-chunk',type=int,default=1_000_000,
+                   help='Coordenadas por fragmento: referencia Z6 1.000.000 (comprobada 15/11/2026).')
+-_p16.add_argument('--archivo-checkpoints',default='/opt/agio/almacen/Prueba7C_EunoiaAGIO_v15',
++_p16.add_argument('--archivo-checkpoints',default='/opt/agio/almacen/Prueba7C2_EunoiaAGIO_v16',
+                   help='Disco secundario para checkpoints históricos; se usa carpeta por run_id.')
+ _p16.add_argument('--checkpoints-locales',type=int,default=7,
+                   help='Retención principal, normalmente 7; copia verificada antes de borrar.')
+@@ -2821,7 +2871,7 @@
+     _path16=_pathlib16.Path('/sys/kernel/mm/transparent_hugepage')/_f16
+     try:_AGIO16P4_THP[_f16]=_path16.read_text(encoding='ascii').strip()
+     except (OSError,ValueError):_AGIO16P4_THP[_f16]='NO_DISPONIBLE'
+-print('[AGIO-P7AB] THP observado:',_AGIO16P4_THP,flush=True)
++print('[AGIO-P7C2] THP observado:',_AGIO16P4_THP,flush=True)
+ 
+ FORJA16_MODELO_PATH=_pathlib16.Path(_args16.modelo).expanduser().resolve()
+ FORJA16_CIMIENTO_PATH=_pathlib16.Path(_args16.cimiento).expanduser().resolve()
+@@ -2851,7 +2901,7 @@
+ except (OSError,RuntimeError) as exc:
+     raise SystemExit('[ARCHIVADOR16] Segundo disco no preparado: '+str(exc)+
+         '\nSi es un problema de permisos: sudo install -d -o vigia -g vigia '
+-        '/opt/agio/almacen/Prueba7C_EunoiaAGIO_v15')
++        '/opt/agio/almacen/Prueba7C2_EunoiaAGIO_v16')
+ 
+ if FORJA16_ROOT.exists() and any(FORJA16_ROOT.iterdir()):
+     raise RuntimeError('El directorio de Forja 16 ya contiene datos: no se sobrescribe una campaña. '
+@@ -2869,9 +2919,9 @@
+ 
+ _16_rec=_16_recursos()
+ FORJA16_THREADS = _args16.hilos or max(1,min(46,(_16_rec['cpu_fisicos'] or 4)-2))
+-print('[FORJA16-P7AB] Campaña desde modelo base | reanudación exacta todavía no implementada.',flush=True)
++print('[FORJA16-P7C2] Campaña desde modelo base | reanudación exacta todavía no implementada.',flush=True)
+ print('[FORJA16] SALIDA:',FORJA16_ROOT,flush=True)
+-print('[FORJA16-P7C] ATMA:',_args16.atma,'| Memoria Pendiente masiva:',_args16.memoria_pendiente,flush=True)
++print('[FORJA16-P7C2] ATMA:',_args16.atma,'| Memoria Pendiente masiva:',_args16.memoria_pendiente,flush=True)
+ print('[FORJA16] Ctrl+C: interrupción inmediata; conserva checkpoints completados.',flush=True)
+ 
+ # Crear el canal sin leer millones de valores en RAM.
+@@ -3872,6 +3922,7 @@
+         'OBSERVATORIO_TESTIGOS_7AB':['TESTIGOS','MODELO','CONSTRUCTOR','ELECTOR','DESCUBRIDOR'],
+         'EUNOIA_7C_ELECCIONES_PIEZAS':[p for p in PIEZAS_ENTENDIMIENTO16 if p!='OBSERVADOR'],
+         'EUNOIA_7C_ELECCION':[p for p in PIEZAS_ENTENDIMIENTO16 if p!='OBSERVADOR'],
++        'MONITOR_AGIO_C2_UPDATE':[p for p in PIEZAS_ENTENDIMIENTO16 if p!='OBSERVADOR'],
+     }.get(tipo)
+     if receptores:
+         ENTENDIMIENTO16.compartir(origen,receptores,tipo,datos,
+@@ -3888,11 +3939,161 @@
+ # El generador combina señales numéricas y elige entre opciones verificables;
+ # NO presume que ha descubierto una ley causal de entrenamiento.
+ # ============================================================================
++class MonitorAGIO7C2:
++    """Sonda fisica propia de Eunoia, independiente del monitor externo.
++
++    Muestreo discreto, coste autocontabilizado, memoria O(1) por update,
++    un evento final por update. Los 3 picos conservan contexto y tiempo.
++    No asume Xeon/temperaturas disponibles en toda plataforma.
++    """
++    CAMPOS=('ram_disponible_gib','rss_anon_gib','rss_gib','swap_proceso_gib',
++            'cpu_proceso_pct','cpu_freq_mhz','cpu_temp_c','cpu_temp_max_c')
++    def __init__(self, intervalo_s=2., lector=None, publicar=None):
++        self.intervalo=max(.5,float(intervalo_s))
++        self.lector=lector or self._leer_z6
++        self.publicar=publicar
++        self._lock=threading.Lock()
++        self._stop=threading.Event()
++        self._thread=None
++        self._actual=None
++        self._ultimo={}
++        self._picos={k:[] for k in self.CAMPOS}
++        self._coste_s=0.
++        self._errores=0
++        self._proc=psutil.Process() if lector is None else None
++
++    def _leer_z6(self):
++        # Sin sysfs escrituras ni procesos externos: /proc y sensores opcionales.
++        p=self._proc
++        vm=psutil.virtual_memory()
++        mem=p.memory_info()
++        # Nunca recorrer smaps_rollup de 8B: leer /proc/self/status, O(1).
++        try:freq=psutil.cpu_freq()
++        except Exception:freq=None
++        temp=None;max_temp=None
++        # Coste de lm-sensors externo NO aceptado. psutil consulta sysfs.
++        try:
++            sensores=psutil.sensors_temperatures(fahrenheit=False)
++            lecturas=[float(s.current) for etiqueta,filas in sensores.items()
++                      for s in filas if ('coretemp' in etiqueta.lower() or
++                         'k10temp' in etiqueta.lower()) and
++                      ('package' in str(s.label).lower() or 'tctl' in str(s.label).lower())
++                      and s.current is not None and math.isfinite(float(s.current))]
++            if lecturas:
++                temp=statistics.fmean(lecturas)
++                max_temp=max(lecturas)
++            else:max_temp=None
++        except Exception:pass
++        try:proc_cpu=p.cpu_percent(interval=None)
++        except Exception:proc_cpu=None
++        rss_anon=None;swapproc=None
++        try:
++            with open('/proc/self/status','r',encoding='ascii') as fich:
++                for linea in fich:
++                    if linea.startswith('RssAnon:'):
++                        rss_anon=int(linea.split()[1])/1024**2
++                    elif linea.startswith('VmSwap:'):
++                        swapproc=int(linea.split()[1])/1024**2
++        except (OSError,ValueError,IndexError):pass
++        return dict(ram_disponible_gib=vm.available/1024**3,
++                    rss_anon_gib=rss_anon,
++                    rss_gib=mem.rss/1024**3,
++                    swap_proceso_gib=swapproc,
++                    cpu_proceso_pct=proc_cpu,
++                    cpu_freq_mhz=(float(freq.current) if freq is not None else None),
++                    cpu_temp_c=temp,cpu_temp_max_c=max_temp)
++
++    def comenzar(self,epoch,bloque,update):
++        with self._lock:
++            if self._actual is not None:
++                raise RuntimeError('[MONITOR_AGIO] Update anterior sin cierre')
++            self._actual={'epoch':int(epoch),'bloque':int(bloque),'update':int(update),
++                'inicio':time.perf_counter(),'muestras':0,'suma':{},'min':{},'max':{},
++                'fecha_inicio_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
++        self.muestrear()  # primer dato sin esperar hilo, cuenta en coste
++
++    def muestrear(self):
++        t=time.perf_counter()
++        try:
++            datos=self.lector()
++        except Exception:
++            with self._lock:self._errores+=1
++            return None
++        dur=time.perf_counter()-t
++        with self._lock:
++            self._coste_s+=dur
++            a=self._actual
++            if a is None:return datos
++            a['muestras']+=1
++            for k in self.CAMPOS:
++                v=datos.get(k)
++                if not isinstance(v,(int,float)) or not math.isfinite(float(v)):
++                    continue
++                v=float(v)
++                a['suma'][k]=a['suma'].get(k,0.)+v
++                a.setdefault('cuentas',{})[k]=a.setdefault('cuentas',{}).get(k,0)+1
++                a['min'][k]=min(a['min'].get(k,v),v)
++                a['max'][k]=max(a['max'].get(k,v),v)
++                # Conservar solo la marca temporal del pico del update.
++                if v>=a['max'][k]:
++                    a.setdefault('instante_max',{})[k]=datetime.datetime.now(
++                        datetime.timezone.utc).isoformat()
++        return datos
++
++    def cerrar(self):
++        self.muestrear()
++        with self._lock:
++            a=self._actual
++            if a is None:return None
++            self._actual=None
++            m=max(1,a['muestras'])
++            for k,v in a['max'].items():
++                picos=self._picos[k]
++                picos.append({'valor':v,'update':a['update'],
++                              'utc':a.get('instante_max',{}).get(k)})
++                del picos[:-3]  # Ultimos 3 maximos de updates, no tres samples.
++            resumen={'epoch':a['epoch'],'bloque':a['bloque'],'update':a['update'],
++                     'muestras':a['muestras'],
++                     'duracion_s':time.perf_counter()-a['inicio'],
++                     'media':{k:round(v/a['cuentas'][k],5) for k,v in a['suma'].items()},
++                     'minimo':dict(a['min']),'maximo':dict(a['max']),
++                     'picos_recientes':{k:list(v) for k,v in self._picos.items() if v},
++                     'coste_acumulado_s':self._coste_s,
++                     'errores_acumulados':self._errores,
++                     'sensores_ausentes':[k for k in self.CAMPOS if k not in a['suma']],
++                     'nota':'Medias por muestras discretas; no maximos fisicos continuos; sin autoridad sobre actuadores.'}
++            self._ultimo=resumen
++        if self.publicar:self.publicar('MONITOR_AGIO_C2_UPDATE',**resumen)
++        return resumen
++
++    def consultar(self):
++        with self._lock:
++            return {'ultimo':dict(self._ultimo),
++                    'estado':'OBSERVANDO' if self._actual is not None else 'ENTRE_UPDATES',
++                    'picos':{k:list(v) for k,v in self._picos.items() if v}}
++
++    def iniciar_hilo(self):
++        if self._thread is not None:return
++        def _bucle():
++            while not self._stop.wait(self.intervalo):
++                if self._actual is not None:self.muestrear()
++        self._thread=threading.Thread(target=_bucle,name='MonitorAGIO7C2',daemon=True)
++        self._thread.start()
++
++    def detener(self):
++        self._stop.set()
++        if self._thread is not None:self._thread.join(timeout=3.)
++
++
+ class EunoiaCentro7C:
+     def __init__(self):
+         self.historial=[]
+         self.por_capacidad={}
+         self.exploraciones_lr={}
++        self.monitor_agio=None
++
++    def consultar_fisica(self):
++        return self.monitor_agio.consultar() if self.monitor_agio is not None else {'estado':'SIN_MONITOR'}
+ 
+     def registrar(self,pieza,estado,*,opciones,eleccion,evidencia=None,epoch=None,update=None):
+         if pieza not in PIEZAS_ENTENDIMIENTO16:
+@@ -3938,14 +4139,14 @@
+             limite='Contrato de preguntas; no equivale a 15 actuadores autónomos')
+         return elecciones
+ 
+-    def elegir_lr(self,nombre,actual,propuesta,historia,epoca):
++    def elegir_lr(self,nombre,actual,propuesta,historia,epoca,resultados=None):
+         """Exploración bidireccional de intensidad limitada, con observaciones.
+ 
+         Ningún LR es 'superior' por posición o nombre de tensor. No hay loss
+         por tensor: dirección calculada sobre señales y resultado global.
+         El canal común no ejecuta optimizer.step, sólo produce propuesta.
+         """
+-        opciones=('BAJAR','MANTENER','SUBIR')
++        opciones=('BAJAR','MANTENER','SUBIR','ABSTENERSE')
+         v=[x for x in historia if isinstance(x,dict)]
+         grad=[float(x['G']) for x in v[-4:] if isinstance(x.get('G'),(float,int))
+               and math.isfinite(float(x['G'])) and x['G']>0]
+@@ -3953,7 +4154,7 @@
+               and math.isfinite(float(x['FP32']))]
+         if len(grad)<2:
+             return float(propuesta),{'opciones':list(opciones),
+-                'eleccion':'MANTENER_OBSERVAR','motivo':'Sin serie de gradiente comparable',
++                'eleccion':'ABSTENERSE','motivo':'Sin serie de gradiente comparable',
+                 'sobreescribe':False}
+         volatil=statistics.median(abs(math.log(b/a)) for a,b in zip(grad,grad[1:]))
+         # Los signos son alternativas generadas a partir de señales: baja si
+@@ -3975,20 +4176,46 @@
+             sentido='SUBIR'
+             nuevo=float(actual)*math.exp(min(math.log(1.20),0.06+inc*0.12))
+             razon='Ensayo de subida por escaso movimiento FP32 o gradiente decreciente'
++        # AGIO C2 — RECONSIDERAR LA DIRECCION: no quedarse anclado en una
++        # historia de SUBIR o BAJAR si los resultados globales dejan de
++        # acompañarla. Hipotesis REVERSIBLE, no efecto causal por tensor.
++        # Exigir al menos 3 epocas y 2 transiciones LR comparables; si falta
++        # loss homologa, no inferir mejora ni forzar prueba contraria.
++        inversion=None
++        if isinstance(resultados,dict) and len(v)>=3:
++            ult=v[-3:]
++            lr_hist=[x.get('LR') for x in ult]
++            if all(isinstance(x,(int,float)) and math.isfinite(float(x)) and x>0
++                   for x in lr_hist):
++                dirs=[math.log(b/a) for a,b in zip(lr_hist,lr_hist[1:])]
++                same=(dirs[0]*dirs[1]>0 and min(abs(x) for x in dirs)>1e-6)
++                epocas=[x.get('epoch') for x in ult]
++                bloques=[resultados.get(ep,{}).get('loss_por_bloque',[]) for ep in epocas]
++                if (same and all(len(b)==4 and all(isinstance(z,(int,float)) and
++                    math.isfinite(float(z)) and z>0 for z in b) for b in bloques)):
++                    ganancias=[statistics.fmean(math.log(a/b) for a,b in zip(prev,actual_b))
++                               for prev,actual_b in zip(bloques,bloques[1:])]
++                    # Si la mejora se deteriora o cambia de signo, la
++                    # direccion contraria es una opcion experimental.
++                    if ganancias[-1]<ganancias[0] and ganancias[-1]<max(0.0,ganancias[0])*0.5:
++                        inversion='BAJAR' if dirs[-1]>0 else 'SUBIR'
++                        sentido=inversion
++                        nuevo=float(actual)*math.exp((-1 if sentido=='BAJAR' else 1)*0.06)
++                        razon='HIPOTESIS_INVERSION_POR_DESACELERACION_LOSS_GLOBAL'
+         # No sobreescribir con ruido si Constructor ya propone disminuir de
+         # manera fundamentada y la nueva recomendación fuera SUBIR; exigir
+         # evidencia contextual; no forzar una dirección por cuota.
+         if sentido=='MANTENER':
+             # El centro emite HOLD con opción real de actuar en el futuro.
+             nuevo=float(actual)
+-        elif sentido=='SUBIR' and float(propuesta)<float(actual) and inc<0.25:
++        elif inversion is None and sentido=='SUBIR' and float(propuesta)<float(actual) and inc<0.25:
+             sentido='MANTENER';nuevo=float(actual)
+             razon='Conflicto entre Constructor y evidencia incompleta'
+-        elif sentido=='BAJAR' and float(propuesta)>float(actual) and inc<0.25:
++        elif inversion is None and sentido=='BAJAR' and float(propuesta)>float(actual) and inc<0.25:
+             sentido='MANTENER';nuevo=float(actual)
+             razon='Conflicto entre Constructor y evidencia incompleta'
+         return nuevo,{'opciones':list(opciones),'eleccion':sentido,
+-           'motivo':razon,'volatil_grad':volatil,'fp32_mediana':fp,
++           'motivo':razon,'inversion_hipotesis':inversion,'volatil_grad':volatil,'fp32_mediana':fp,
+            'score_bajar':score_bajar,'score_subir':score_subir,'epoca':epoca,
+            'limitacion':'Sin loss individual; no inferencia causal',
+            'sobreescribe':True}
+@@ -4032,7 +4259,10 @@
+         self.ultimas={'muestras_con_gradiente':0,'movimientos_off_cero':0,
+             'movimientos_compensados_si_off_cero':0,'residuos_no_cero':0,
+             'cambios_signo_residuo':0,'residuo_abs_max':0.,'residuo_abs_suma':0.,
+-            'diferencia_sombras_l2_cuadrado':0.,'sombra_off_desajustes':0}
++            'diferencia_sombras_l2_cuadrado':0.,'sombra_off_desajustes':0,
++            'error_residuo_cuantizado':{str(b):{'error_abs_suma':0.,
++                'error_abs_max':0.,'error_l2_cuadrado':0.,'no_representables':0,
++                'saturaciones':0} for b in (8,16,32)}}
+         self._tmp={};self.tiempo_s=0.
+         self._ultimas_por_tensor={}
+ 
+@@ -4040,7 +4270,7 @@
+         s=self.por_tensor.get(nombre)
+         if s is None or grad is None:return
+         t=time.perf_counter()
+-        idx=s['idx']
++        idx=s['idx'];k=idx.numel()
+         peso=p.detach().view(-1).index_select(0,idx).clone().float()
+         g=grad.detach().view(-1).index_select(0,idx).clone().float()
+         if s['off'] is None:
+@@ -4048,8 +4278,12 @@
+             # Simulaciones independientes. Residuo de cada sombra cuantizada
+             # sigue en FP64 EN RAM sólo para contrastar numericamente la idea.
+             # No es el formato comprimido físico propuesto para otro día.
++            # C2: codigos ENT ER OS, no FP64 camuflado como compresion.
++            # Se conserva comp FP32 de la sombra y una fraccion ULP entera.
++            # La ULP se reconstruye desde comp; no hay archivo 8B ni BF16.
+             s['cuant']={bits:{'comp':peso.clone(),
+-                'r64':torch.zeros_like(s['r64'])} for bits in (8,16,32)}
++                'cod':torch.zeros(k,dtype={8:torch.int8,16:torch.int16,
++                                           32:torch.int32}[bits])} for bits in (8,16,32)}
+         previo_off=s['off'].clone()
+         previo_comp=s['comp'].clone()
+         # La ruta FP32 virtual usa el MISMO torch.add_ que P7AB real.
+@@ -4061,26 +4295,45 @@
+         residuo=destino-s['comp'].double()
+         anterior=s['r64'];signos=((anterior*residuo)<0).sum().item()
+         s['r64']=residuo
+-        # PARA PHRONESIS: prueba virtual de 8/16/32 bits de fraccion ULP.
+-        # La representacion cuantizada almacenable se investiga, no se
+-        # escribe para el modelo 8B. Gradientes provienen de la ruta OFF.
++        # PARA PHRONESIS C2: sombras cuantizadas con codigo entero REAL
++        # por muestra; FP64 solo durante reconstruccion/cotejo virtual.
++        # Ningun codigo modifica p.grad ni pesos del entrenamiento real.
+         cuant_errores={}
++        cuant_tipos={8:torch.int8,16:torch.int16,32:torch.int32}
+         for bits,estado in s['cuant'].items():
+-            destino_q=estado['comp'].double()-float(lr)*g.double()+estado['r64']
++            escala={8:127.0,16:32767.0,32:2147483647.0}[bits]
++            anterior_q=estado['comp']
++            ulp_pre=(torch.nextafter(anterior_q,
++                torch.full_like(anterior_q,float('inf')))-anterior_q).double()
++            valido_pre=torch.isfinite(ulp_pre)&(ulp_pre>0)
++            # Si una ULP no existe, el codigo no se interpreta como prueba.
++            r_pre=torch.where(valido_pre,
++                estado['cod'].double()/escala*ulp_pre,torch.zeros_like(ulp_pre))
++            destino_q=anterior_q.double()-float(lr)*g.double()+r_pre
+             siguiente=destino_q.float()
+             resto=destino_q-siguiente.double()
+             ulp=(torch.nextafter(siguiente,
+                     torch.full_like(siguiente,float('inf')))-siguiente).double()
+-            escalas={8:127.0,16:32767.0,32:2147483647.0}
+-            # Fuera de subnormalidad extrema, el redondeo queda < 1 ULP.
+-            # Si ulp=0 o inf se registra desacuerdo, nunca se finge exactitud.
+-            valido=torch.isfinite(ulp)&(ulp>0)
+-            escalado=torch.where(valido,resto/torch.where(valido,ulp,torch.ones_like(ulp)),
+-                                 torch.zeros_like(resto))
+-            cuantizado=torch.round(escalado*escalas[bits])/escalas[bits]
+-            estado['r64']=torch.where(valido,cuantizado*ulp,resto)
++            valido=torch.isfinite(ulp)&(ulp>0)&torch.isfinite(resto)
++            ratio=torch.where(valido,resto/torch.where(valido,ulp,torch.ones_like(ulp)),
++                              torch.zeros_like(resto))
++            cod_f=torch.round(ratio*escala)
++            saturacion=(cod_f.abs()>escala)&valido
++            cod_f=torch.clamp(cod_f,-escala,escala)
++            estado['cod']=cod_f.to(dtype=cuant_tipos[bits])
+             estado['comp']=siguiente
+-            cuant_errores[bits]=int((siguiente!=s['comp']).sum().item())
++            reconstruido=torch.where(valido,estado['cod'].double()/escala*ulp,
++                                      torch.zeros_like(resto))
++            err=(resto-reconstruido).abs()
++            des=self.ultimas['error_residuo_cuantizado'][str(bits)]
++            des['error_abs_suma']+=float(err.sum().item())
++            des['error_abs_max']=max(des['error_abs_max'],float(err.max().item()))
++            des['error_l2_cuadrado']+=float(err.square().sum().item())
++            des['no_representables']+=int((~valido).sum().item())
++            des['saturaciones']+=int(saturacion.sum().item())
++            # Comparar peso de cada sombra contra la referencia FP64.
++        for bits in s['cuant']:
++            cuant_errores[bits]=int((s['cuant'][bits]['comp']!=s['comp']).sum().item())
+         for bits,n_error in cuant_errores.items():
+             self.ultimas.setdefault('diferencias_compacta',{}).setdefault(str(bits),0)
+             self.ultimas['diferencias_compacta'][str(bits)]+=n_error
+@@ -4128,7 +4381,14 @@
+         d['n_coordenadas_presupuesto']=self.muestras
+         d['tiempo_observador_s']=self.tiempo_s
+         d['compactacion_bits_comparados']=[8,16,32]
+-        d['compactacion_tipos']='SOMBRAS VIRTUALES: no se comprime ni se aplica al modelo'
++        d['compactacion_tipos']='CODIGOS ENTEROS EN SOMBRAS, comparados con FP64; no se aplica al modelo'
++        for bits,registro in d['error_residuo_cuantizado'].items():
++            registro['error_l2']=math.sqrt(registro.pop('error_l2_cuadrado'))
++            registro['error_abs_medio']=registro['error_abs_suma']/k if k else None
++        d['bytes_codigos_muestras']={str(bits):sum(
++            v['cuant'][bits]['cod'].numel()*v['cuant'][bits]['cod'].element_size()
++            for v in self.por_tensor.values() if 'cuant' in v)
++            for bits in (8,16,32)}
+         d['efecto_sobre_pesos']='NINGUNO_SOLO_SOMBRA'
+         d['limite']='Gradientes tomados de trayectoria OFF; no contrafactual entrenamiento completo.'
+         return d
+@@ -4169,6 +4429,7 @@
+         self.ultimo_residuo_paso=None
+         self.observador_7ab=None
+         self.ultimo_tiempo_precheck_s=None
++        self.ultimo_perfil_fases_c2={}  # Segundos agregados, nunca eventos por chunk.
+ 
+     def configurar_mapa_capas(self, named_parameters):
+         # FORJA16: cada tensor único recibe identidad, voz y LR. Alias no duplican actualizaciones.
+@@ -4287,6 +4548,14 @@
+         self._verificar_invariantes()
+         if not self.capas_por_parametro:
+             raise RuntimeError('[PULSO-CAPAS] Falta mapa nominal.')
++        # PARA PHRONESIS C2: diagnósticos ASOCIATIVOS (no causalidad).
++        # resource mide fallos de PAGINA de todo el proceso en este intervalo;
++        # no prueba que cada falta haya pertenecido al mismo fragmento.
++        _ruso_antes=_resource7c2.getrusage(_resource7c2.RUSAGE_SELF)
++        _fases_c2={'preparacion_fp64':0.0,'metricas_previas':0.0,
++                   'escritura_fp32':0.0,'metricas_posteriores':0.0,
++                   'observador_antes':0.0,'observador_despues':0.0}
++        _nchunks_c2=0
+         # P7C: contabilizar preflight separado del optimizer step heredado.
+         inicio_precheck_7ab=time.perf_counter()
+         # Preflight completa para evitar actualización parcial por gradientes inválidos.
+@@ -4331,7 +4600,9 @@
+                 lr_i = self.lr_por_componente[c]
+                 # P7C: solo muestras escasas, antes de alterar el peso.
+                 if self.observador_7ab is not None:
++                    _tic_c2=time.perf_counter()
+                     self.observador_7ab.antes(c,p,p.grad,lr_i)
++                    _fases_c2['observador_antes']+=time.perf_counter()-_tic_c2
+                 pv, gv = p.view(-1), p.grad.view(-1)
+                 # Misma muestra determinista de hasta 16 coordenadas por tensor. Su coseno
+                 # es sólo estimación muestral de dirección, nunca coseno global exacto.
+@@ -4350,9 +4621,15 @@
+                     # theta, gradiente, theta·gradiente, movimiento, Pichi.
+                     # Banco Z6: 1M + conversiones compartidas superó 131072
+                     # con pesos y residuos byte a byte equivalentes en 1 paso.
++                    # Unos pocos perf_counter por chunk de 1M, sin escribir
++                    # un JSON por chunk ni copiar un vector de 8B adicional.
++                    _nchunks_c2+=1
++                    _tic_c2=time.perf_counter()
+                     previo = pc.clone()
+                     previo64 = previo.double()
+                     gc64 = gc.double()
++                    _fases_c2['preparacion_fp64']+=time.perf_counter()-_tic_c2
++                    _tic_c2=time.perf_counter()
+                     th = previo64.square().sum().item()
+                     gs = gc64.square().sum().item()
+                     dot = torch.dot(previo64,gc64).item()
+@@ -4364,7 +4641,11 @@
+                     # AGIO P7C: SOLO actualización directa FP32; el cálculo
+                     # FP64 previo64/gc64 sigue existiendo para métricas heredadas.
+                     # Ningún residuo de muestra entra jamás en el actuador.
++                    _fases_c2['metricas_previas']+=time.perf_counter()-_tic_c2
++                    _tic_c2=time.perf_counter()
+                     pc.add_(gc,alpha=-lr_i)
++                    _fases_c2['escritura_fp32']+=time.perf_counter()-_tic_c2
++                    _tic_c2=time.perf_counter()
+                     cambio = pc - previo
+                     cambio64 = cambio.double()
+                     t1_chunk=torch.dot(gc64,cambio64).item()
+@@ -4375,8 +4656,11 @@
+                     ac[5]+=n_changed; t_changed+=n_changed
+                     if cambio.numel():
+                         delta_inf = max(delta_inf,cambio.abs().max().item())
++                    _fases_c2['metricas_posteriores']+=time.perf_counter()-_tic_c2
+                 if self.observador_7ab is not None:
++                    _tic_c2=time.perf_counter()
+                     self.observador_7ab.despues(c,p)
++                    _fases_c2['observador_despues']+=time.perf_counter()-_tic_c2
+                 por_tensor.append((self.nombres_por_parametro[id(p)], c, t_th, t_ds, t_gs, t_sin_grad,
+                                   t_dot,t_changed,t_count,t1_efectiva))
+         # P7C: el residuo masivo no existe, ni siquiera entre updates.
+@@ -4387,6 +4671,18 @@
+             sombra_resumen=None
+         self.prev_grad_muestras=proximas_muestras
+         self.ultimo_tiempo_step_s=time.perf_counter()-t_step_inicio
++        _ruso_despues=_resource7c2.getrusage(_resource7c2.RUSAGE_SELF)
++        _detalle_fases=sum(_fases_c2.values())
++        self.ultimo_perfil_fases_c2={
++            'fases_s':{k:round(v,6) for k,v in _fases_c2.items()},
++            'otros_s':max(0.,self.ultimo_tiempo_step_s-_detalle_fases),
++            'chunks':_nchunks_c2,'precheck_s':self.ultimo_tiempo_precheck_s,
++            'total_step_s':self.ultimo_tiempo_step_s,
++            'fallos_pagina_menores':_ruso_despues.ru_minflt-_ruso_antes.ru_minflt,
++            'fallos_pagina_mayores':_ruso_despues.ru_majflt-_ruso_antes.ru_majflt,
++            'cambios_contexto_voluntarios':_ruso_despues.ru_nvcsw-_ruso_antes.ru_nvcsw,
++            'cambios_contexto_involuntarios':_ruso_despues.ru_nivcsw-_ruso_antes.ru_nivcsw,
++            'limitacion':'Contadores de proceso, no atribucion causal por tensor. Cubre paso y precheck.'}
+         self.ultimo_pico_pre_step_gib=pico_pre_step
+         th_global=math.sqrt(theta_sq); real_global=math.sqrt(real_sq)
+         teorico_global=math.sqrt(teorico_sq)
+@@ -4462,6 +4758,9 @@
+             step_s=self.ultimo_tiempo_step_s,
+             observador_s=sombra_resumen['tiempo_observador_s'] if sombra_resumen else None,
+             chunk=self._tam_chunk,memoria_modo='off')
++        # Un evento de perfil por update, SIN eventos en el bucle interno.
++        eunoia_evento('ACTUALIZADOR_FASES_C2',update=self.pasos_aplicados,
++                     **self.ultimo_perfil_fases_c2)
+         print(f'[Z6-DELTA-THETA] real L2 {real_global:.9e} | teórico vectorial {teorico_global:.9e} '
+               f'| ||θ||2 {th_global:.9e} | R/Pulso-Pichi {ratio:.9e} '
+               f'| LR(min/med/max) {self.last_update_metrics["lr_min"]:.7e}/'
+@@ -6663,14 +6962,14 @@
+         'ATMA': ('RUTAS_FORWARD_REALES' if atma is not None and atma.disponible
+                  else 'SIN_ROUTER_SELECTIVO_VALIDADO'),
+         'MEMORIA_PENDIENTE': 'SIN_ACTUADOR_RESIDUAL_SOLO_SOMBRA_MUESTRAL',
+-        'ACTUALIZADOR': 'PRECHECK_Y_STEP_CRONOMETRADOS',
++        'ACTUALIZADOR': 'PRECHECK_Y_FASES_Y_FALLOS_PAGINA_C2',
+         'DESCUBRIDOR': 'PATRONES_HEREDADOS_PENDIENTES_DE_CONTRASTE',
+         'OBSERVADOR': 'INVENTARIO_DE_COBERTURA',
+         'CONSTRUCTOR': 'PROPUESTAS_HEREDADAS_EN_CAMINO',
+         'ELECTOR': 'VECTOR_LR_REAL_AUTORIZADO',
+         'VERIFICADOR': 'CONTRATO_Y_GUARDIA_HEREDADOS',
+         'CAMINO': 'AUTORIZACIONES_Y_MOVIMIENTOS_TRAZADOS',
+-        'Z6': 'RSS_RSSFILE_Y_DISPONIBILIDAD',
++        'Z6': 'RSS_RSSFILE_Y_MONITOR_AGIO_C2_COMPARTIDO',
+         'TESTIGOS': 'MEDIDOS_AL_FINAL_DE_EPOCA_NO_POR_UPDATE'}
+     faltantes=['ATMA: ahorro neto por recomputacion no medido directamente',
+         'MEMORIA_PENDIENTE: muestra no equivale al conjunto de residuos',
+@@ -6697,7 +6996,7 @@
+     eunoia_evento('ATMA_ACOGIDA',estado=estado_atma,
+                   nota='La compatibilidad física se verifica al recorrer una actualización real.')
+     if not atma_instancia.disponible:
+-        print('[ATMA-P7C] Adaptador no compatible; checkpointing global heredado. '
++        print('[ATMA-P7C2] Adaptador no compatible; checkpointing global heredado. '
+               +str(atma_instancia.motivo),flush=True)
+     else:
+         print(f'[ATMA] {len(atma_instancia.capas)} regiones Llama instrumentadas; '
+@@ -6779,6 +7078,21 @@
+         return loss
+ 
+ 
++# PARA PHRONESIS C2: el monitor propio se activa por defecto, separado del
++# proceso externo. Son datos de fisica OBSERVADOS, no permiso de actuacion.
++class Z6MonitorAGIO7C2Callback(TrainerCallback):
++    def __init__(self,monitor):self.monitor=monitor
++    def on_step_begin(self,args,state,control,**kw):
++        u=int(state.global_step)+1
++        self.monitor.comenzar((u-1)//NUM_BLOQUES_DESEADOS+1,
++                             (u-1)%NUM_BLOQUES_DESEADOS+1,u)
++        return control
++    def on_step_end(self,args,state,control,**kw):
++        self.monitor.cerrar()
++        return control
++
++monitor_agio_instancia=MonitorAGIO7C2(publicar=eunoia_evento)
++EUNOIA_CENTRO_7C.monitor_agio=monitor_agio_instancia
+ trainer = Z6Trainer(
+     model=model,
+     args=training_args,
+@@ -6788,7 +7102,8 @@
+         *([Z6ATMA16Callback(atma_instancia)] if atma_instancia is not None else []),
+         grad_callback_instancia,
+         controlador_eunoia_instancia,
+-        Z6HFLogCallback()
++        Z6HFLogCallback(),
++        Z6MonitorAGIO7C2Callback(monitor_agio_instancia)
+     ]
+ )
+ 
+@@ -6984,7 +7299,7 @@
+             if not any(p.name.startswith('model') and p.suffix in ('.safetensors','.bin')
+                        for p in files.values()):
+                 raise RuntimeError('[ARCHIVO16] Falta archivo de pesos del checkpoint.')
+-            if 'agio16p7c_v15_manifiesto.json' not in files:
++            if 'agio16p7c2_v16_manifiesto.json' not in files:
+                 raise RuntimeError('[ARCHIVO16] Falta manifiesto antes de archivarlo.')
+             self.destino.mkdir(parents=True,exist_ok=True)
+             if self.origen.stat().st_dev==self.destino.stat().st_dev:
+@@ -7058,7 +7373,7 @@
+         if carpeta.is_dir():
+             temp=carpeta/'agio16p3_manifiesto.tmp'
+             temp.write_text(_json16.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
+-            _os16.replace(temp,carpeta/'agio16p7c_v15_manifiesto.json')
++            _os16.replace(temp,carpeta/'agio16p7c2_v16_manifiesto.json')
+             if estado.is_file():
+                 import shutil
+                 shutil.copy2(estado,carpeta/'agio16p3_estado_observable.json')
+@@ -7099,6 +7414,7 @@
+             'reglas_por_tensor':CONSTRUCTOR16.reglas_activas,
+             'camino_revisable':CONSTRUCTOR16.camino.resumen(),
+             'entendimiento_agio':ENTENDIMIENTO16.resumen(),
++            'monitor_agio_c2':EUNOIA_CENTRO_7C.consultar_fisica(),
+             'camino_autorizaciones':len(CONSTRUCTOR16.camino.autorizaciones),
+             'camino_updates':sum(len(v) for v in CONSTRUCTOR16.camino.updates_ejecutados.values()),
+             'activaciones':_args16.atma,
+@@ -7141,6 +7457,7 @@
+ # Último fusible: desde aquí el propio dataset rechaza cualquier solicitud fuera de orden.
+ # Esto verifica la ruta efectiva del DataLoader, no sólo el sampler auditado arriba.
+ tokenized_dataset.activar_orden_infrangible()
++monitor_agio_instancia.iniciar_hilo()
+ 
+ try:
+     trainer.train()
+@@ -7148,6 +7465,8 @@
+     # No se intercepta SIGINT ni se espera al final de época.
+     # La interrupción es inmediata; solo se intenta registrar el hecho.
+     try:
++        if monitor_agio_instancia.consultar().get('estado')=='OBSERVANDO':
++            monitor_agio_instancia.cerrar()
+         eunoia_evento('INTERRUPCION_MANUAL',epoch=getattr(trainer.state,'epoch',None),
+                       update=getattr(trainer.state,'global_step',None),
+                       nota='Ctrl+C; solo son persistentes los checkpoints terminados.')
+@@ -7156,11 +7475,16 @@
+     raise
+ except Exception as exc:
+     try:
++        if monitor_agio_instancia.consultar().get('estado')=='OBSERVANDO':
++            monitor_agio_instancia.cerrar()
+         eunoia_evento('ERROR',epoch=getattr(trainer.state,'epoch',None),
+                       update=getattr(trainer.state,'global_step',None),
+                       error_tipo=type(exc).__name__,error_texto=str(exc))
+     finally:
+         raise
++finally:
++    # También al Ctrl+C: no dejar la sonda viva.
++    monitor_agio_instancia.detener()
+ 
+ # El último checkpoint de época ya contiene el cuerpo FP32 final.
+ # Evitamos duplicarlo (~32 GB); guardamos solamente los metadatos pequeños del tokenizer.

@@ -1,0 +1,88 @@
+FORJA16 · PRUEBA7C2 · EUNOIA v16
+Fecha: 17/11/2026
+
+PROPÓSITO
+Campaña única con los seis acuerdos heredados de Prueba7C y cuatro
+rectificaciones: perfil del actualizador; observación compacta de
+residuos; elección LR con abstención/reconsideración; Monitor AGIO.
+
+HISTORIA
+Prueba7C E1 (U1..U4) observó 289.7/401.1/52.5/53.6 s en optimizer.step,
+frente a 191.8/94.4/70.3/29.7 s en 7AB. Diferencia ~411 s en el
+actualizador durante la época. NO conocemos su causa física exacta;
+no afirmar que el observador, NUMA o ATMA la causó.
+El observador amplio de P7C registró ~13.1 s directos en cuatro updates.
+P7C también registró una elección 'SUBIR' con contadores sin evidencia;
+P7C2 registra las direcciones del vector efectivamente propuesto y separa
+las propuestas propias del Centro.
+
+CUATRO CAMBIOS
+C2.1. Evento ACTUALIZADOR_FASES_C2, un resumen por update con tiempos
+      (preparación FP64; métricas previas; escritura FP32; métricas
+      posteriores; observador antes/después; otros), fallos de página
+      menores y mayores, cambios de contexto. No eventos por fragmento.
+C2.2. Mantener un presupuesto de hasta 2M muestras; sombras numéricas
+      de 8/16/32 bits codificadas con enteros por muestra, y error
+      frente al residuo FP64. No comprimir ni compensar el modelo 8B.
+      No usar BF16 de cómputo: la reducción de almacenamiento y la
+      aritmética son asuntos distintos.
+C2.3. ABSTENERSE cuando no existe evidencia; direcciones calculadas
+      desde LR realmente propuestos, no desde la primera clave de un
+      diccionario. Puede formular una hipótesis de inversión tras una
+      desaceleración de la mejora GLOBAL; no tiene loss causal por tensor.
+C2.4. Monitor AGIO propio, independiente del monitor externo. Sonda
+      discreta de ~2 s, sin conservar muestras crudas: media, mínimo,
+      máximo y los tres máximos de updates recientes. Temperaturas Xeon
+      y frecuencias si Linux las expone, RSS anónima, MemAvailable,
+      swap de proceso y CPU. Un evento MONITOR_AGIO_C2_UPDATE por update.
+      La ficha se consulta desde Eunoia y se comparte por referencia.
+
+LOS SEIS ACUERDOS HEREDADOS DE P7C
+1 Seguridad ATMA y presupuesto físico;
+2 optimizar tiempo de cálculo real;
+3 conservar/pausar/reabrir;
+4 LR bidireccionales e individuales;
+5 estudiar Memoria Pendiente sin fichero FP64 de 59.8 GiB;
+6 Centro Eunoia con conocimiento compartido, propuestas trazables y
+  actuadores con sus verificadores.
+
+ARCHIVOS PARA COPIAR AL Z6
+  Forja16_AGIO_Prueba7C2_EUNOIA_v16.py
+  SUPERTEST_FORJA16_Prueba7C2_EUNOIA_v16.py
+A /home/vigia/Eunoia/AgioOS/Historial_Forja/
+
+REQUISITOS DEL SUPERTEST EN HISTORIAL_FORJA
+  Forja16_AGIO_Prueba7C_EUNOIA_v15.py
+  SUPERTEST_FORJA16_Prueba7C_EUNOIA_v15.py
+  Forja16_AGIO_Prueba7AB_OBSERVATORIO_v14.py
+  SUPERTEST_FORJA16_Prueba7AB_OBSERVATORIO_v14.py
+(Archivos HISTÓRICOS; el test los ejecuta contra sus versiones originales.)
+
+COMPROBAR
+cd /home/vigia/Eunoia/AgioOS/Historial_Forja
+python3 -m py_compile Forja16_AGIO_Prueba7C2_EUNOIA_v16.py
+python3 SUPERTEST_FORJA16_Prueba7C2_EUNOIA_v16.py
+
+LANZAR (SIN FLAGS)
+taskset -c 0-45 numactl --interleave=all \
+python3 /home/vigia/Eunoia/AgioOS/Historial_Forja/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py \
+2>&1 | tee forja16_prueba7c2_v16.log
+
+RUTA NUEVA DE RESULTADOS
+/home/vigia/Eunoia/AgioOS/Forja16Prueba7C2_EunoiaAGIO_v16_checkpoint
+Archivado previsto: /opt/agio/almacen/Prueba7C2_EunoiaAGIO_v16
+
+PRUEBAS LOCALES
+237 pruebas pasadas: 145 P7AB históricas, 49 P7C históricas y 43 C2.
+Sintaxis OK. CLI '--modo ideas' OK. Micro-modelos PyTorch OK.
+NO se ha ejecutado un Full Fine-Tuning de Dolphin 8B con C2 ni
+se han medido su ahorro en Z6, el coste de sensores, su estabilidad
+contra OOM o su resultado GPQA. No existe reanudación exacta de
+controlador/observatorio desde los checkpoints: cada campaña nueva
+empieza desde modelo base.
+
+PRINCIPIO PARA PHRONESIS
+Observar para comprender. Comprender para elegir. Elegir para avanzar.
+Actuar para aprender. Aprender para rectificar.
+Conservar lo comprendido para volver a elegir.
+Concordia et Scientia. Gratitud et Futuro.
