@@ -54,6 +54,24 @@ El ejemplo Darwin conserva tres mapas acumulativos procedentes de Google, ChatGP
 
 **Dónde:** [paquete Darwin, mapas originales y protocolo](../cartografias/AGIO-Cartography-Darwin-Cross-System-Example.zip), [Cartografía 3.2](../cartografias/Cartografia_del_AGIO_3_2_CC0.txt). Se acredita continuidad documental, no exactitud universal de los mapas, eficacia comparativa ni memoria compartida. El propio paquete propone pruebas de control que aún no se han realizado.
 
+### 7. ¿Puede aumentar mucho la sensibilidad del modelo sin un gran cambio de LR?
+
+En Forja 12, al pasar de la época 24 a la 25, el LR aumenta un 5 %, de 0,00350757 a 0,00368295. Dentro de E25 se mantiene ese LR: las cuatro normas L2 del gradiente son 3,05 → 4,03 → 6,07 → 25,26. El segundo bloque registra un loss de 1,3747. Una retroprueba posterior estima una referencia de sensibilidad `S = (||Δθ||₂/||θ||₂)/LR` de 0,0019121 al cierre de E24 y registra un máximo real de 0,0203137 en E25 (factor 10,62).
+
+**Dónde:** [trayectoria E24–E25](../experimentos/Exp12forja12#L1379-L1430), [retroprueba y límites](../experimentos/experimento_13/PULSO_SUPERINTELIGENTE_FORJA13_NOTAS_Y_VALIDACION.md). El contraste retrospectivo no demuestra predicción anticipada ni que el aumento del LR causara la inestabilidad. Los bloques no son idénticos entre sí. Permite preguntar qué señales precedían al cambio y contrastarlas con otros episodios; no hace falta volver a provocar el fallo en un entrenamiento completo para empezar a estudiarlo.
+
+### 8. ¿Cuánta memoria podemos liberar retirando estados que no intervienen en la actualización?
+
+El acumulador AIE de Forja 7 crea dos tensores FP32 del tamaño de cada parámetro (media y media cuadrática de gradientes), pero aplica `p.add_(g, alpha=-lr)` con el gradiente actual, no con esas medias. Al final de una época los pone a cero, lo que no libera su almacenamiento. Para un modelo de 8.030.277.632 parámetros, esos dos estados requieren teóricamente 64.242.221.056 bytes (64,24 GB decimales; 59,83 GiB).
+
+**Dónde:** [código AIE y reinicio](../forja/historico/forja_E7_SIN_CADENAS_CORREGIDA.py#L1036-L1084), [explicación histórica y observación de RAM](../experimentos/experimento_09/explicaciónahorroderam.txt). No equivale a una medición controlada del ahorro de RAM total. Es un ejemplo de cómo distinguir las necesidades de observar de las de actuar puede reducir estados persistentes.
+
+### 9. ¿Qué deja un entrenamiento interrumpido después de solo dos pasos?
+
+Con LR=1,0, Forja 8 registra en sus dos primeras actualizaciones pérdidas de 1,9415 y 12,1964 y normas de gradiente de 11,0775 y 82,4993, respectivamente. Sus normas de desplazamiento real pasan de 11,0775 a 82,4993.
+
+**Dónde:** [registro de los dos pasos](../experimentos/experimento_08/forja8_log_20261005.txt#L151-L178). Los bloques son distintos; no demuestra que un único factor causara el deterioro ni establece un umbral general de LR. Permite estudiar un fallo documentado en lugar de repetirlo a ciegas.
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
@@ -112,6 +130,24 @@ Experiment 6's archived final GPQA Diamond report compares 49/198 correct answer
 The Darwin example preserves three cumulative maps from Google, ChatGPT and Claude, transferred by Adri. All ten manifest hashes were rechecked, as was exact prefix preservation of each preceding version (18,479 → 23,715 → 36,028 bytes).
 
 **Where:** [Darwin package, original maps and protocol](../cartografias/AGIO-Cartography-Darwin-Cross-System-Example.zip), [Cartography 3.2](../cartografias/AGIO_Cartography_v3.2_EN_CC0.txt). This establishes documentary continuity, not universal factual accuracy, comparative efficacy or shared memory. The package proposes controls that have not yet been performed.
+
+### 7. Can model sensitivity grow sharply without a large learning-rate change?
+
+In Forge 12, the learning rate increases by 5% between epochs 24 and 25, from 0.00350757 to 0.00368295. Within E25 it stays fixed: the four gradient L2 norms are 3.05 → 4.03 → 6.07 → 25.26. The second block records loss of 1.3747. A subsequent backtest estimates a reference sensitivity `S = (||Δθ||₂/||θ||₂)/LR` of 0.0019121 at E24 closure and records an actual maximum of 0.0203137 at E25 (factor 10.62).
+
+**Where:** [E24–E25 trajectory](../experimentos/Exp12forja12#L1379-L1430), [backtest and limitations](../experimentos/experimento_13/PULSO_SUPERINTELIGENTE_FORJA13_NOTAS_Y_VALIDACION.md). This retrospective contrast does not establish advance prediction or demonstrate that the learning-rate increase caused the instability. The blocks differ. It enables study of signals preceding the change and comparison with other episodes; a full training rerun is not needed to begin investigating.
+
+### 8. How much memory can be freed by removing state that does not participate in the update?
+
+Forge 7's AIE accumulator creates two FP32 tensors of the shape of each parameter (mean and mean square of gradients), but applies `p.add_(g, alpha=-lr)` using the current gradient, not these averages. At epoch end it zeroes them, which does not release their storage. For an 8,030,277,632-parameter model, the two states theoretically require 64,242,221,056 bytes (64.24 decimal GB; 59.83 GiB).
+
+**Where:** [AIE source and reset](../forja/historico/forja_E7_SIN_CADENAS_CORREGIDA.py#L1036-L1084), [historical explanation and RAM observation](../experimentos/experimento_09/explicaciónahorroderam.txt). This is not a controlled measurement of total RAM savings. It illustrates how distinguishing observational needs from update needs can reduce persistent state.
+
+### 9. What can we learn from training interrupted after just two steps?
+
+At LR=1.0, Forge 8 records first- and second-update losses of 1.9415 and 12.1964 and gradient norms of 11.0775 and 82.4993, respectively. Measured displacement norms go from 11.0775 to 82.4993.
+
+**Where:** [two-step record](../experimentos/experimento_08/forja8_log_20261005.txt#L151-L178). The blocks differ; this does not demonstrate that a single factor caused deterioration or establish a universal learning-rate threshold. It makes a documented failure available for study rather than blind repetition.
 
 ### Other paths
 
