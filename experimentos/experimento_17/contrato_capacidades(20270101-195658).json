@@ -1,0 +1,289 @@
+{
+  "schema": "AGIO-forja16-prueba7c2-1.6-monitor-eleccion-residuos",
+  "run_id": "20261118T224653684925Z-70be8a0f",
+  "n_tensores_entrenables": 291,
+  "n_parametros_entrenables": 8030277632,
+  "lr_independiente_por_tensor": true,
+  "familias_no_privilegiadas": true,
+  "fp32_cpu": true,
+  "orden_bloques": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "max_len": 13312,
+  "lr_solo_frontera": false,
+  "lr_autorizado_inicio_epoch_y_bloques": true,
+  "guardia_preupdate": "AVISO_FINITO",
+  "rectificacion_lr_entre_bloques_desde_epoca": 1,
+  "constructor_desde_epoca": 1,
+  "primer_lr_tras_backward_antes_primer_update": true,
+  "atma_exploracion_desde_update": 2,
+  "modo_ensayo_interno": false,
+  "supertest_integracion_dos_updates_p6": true,
+  "p7c_memoria_fp64_masiva_inactiva": true,
+  "p7c_observatorio_residuos_no_actuante": true,
+  "p7c_cobertura_de_piezas_con_faltantes": true,
+  "lr_autorizacion_vigente_entre_bloques": true,
+  "camino_registro_inmediato_tras_callback_paso": true,
+  "actualizador_huella_fisica_completa_antes_del_analisis": true,
+  "preguntas_entre_piezas": true,
+  "respuestas_automaticas_validadas": {
+    "ATMA_A_MEMORIA_PENDIENTE": "CONTEXTO_FISICO_EXPERIMENTO"
+  },
+  "todas_las_piezas_tienen_actuador_automatico": false,
+  "lr_inicial_colas_sin_extrapolacion": true,
+  "atma_profundidad_ensayo_segun_evidencia": true,
+  "mediciones_atma_contextualizadas_por_tokens": true,
+  "cada_campana_desde_modelo_base": true,
+  "piloto_una_o_dos_epocas": false,
+  "mapas_relacionales_observacionales": true,
+  "lr_limites_absolutos": null,
+  "guia_epocas_2_en_adelante": {
+    "max_subida_guia": 0.5,
+    "max_escala_R": 1.35
+  },
+  "constructor_gramatica": "política LR desde evolución homóloga; pronóstico R separado; retrospectivo no causal",
+  "camino_tres_etapas": true,
+  "constructor_cobertura_bloques": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "resultado_posterior": "pérdidas homólogas y testigos; no atribuible a tensor",
+  "entendimiento_agio": "Canal bidireccional; eventos con referencias sin duplicar mediciones",
+  "participacion_modelo_hipotesis": false,
+  "frecuencia_propuestas_modelo_epocas": 5,
+  "propuestas_modelo_autorizan_lr_directo": false,
+  "atma_selectivo_adaptativo": true,
+  "estados_capacidades": {
+    "CONSTRUCTOR": {
+      "declarada": true,
+      "compatible": true,
+      "validada": "SUPERTEST_PREVUELO",
+      "habilitada_desde_epoch": 2,
+      "ejecucion": "VER_REGISTROS"
+    },
+    "ATMA": {
+      "declarada": true,
+      "compatible": true,
+      "validada": "P6_v13_RUTAS_REALES_HASTA_E15; P7AB_PENDIENTE_Z6",
+      "ejecucion": "VER_EVENTOS"
+    },
+    "MEMORIA_PENDIENTE": {
+      "declarada": true,
+      "compatible": true,
+      "validada": "SOMBRA_MUESTRAL_NO_ACTUANTE_P7AB",
+      "seleccion": "off",
+      "ejecucion": "VER_EVENTOS"
+    },
+    "ARCHIVADOR": {
+      "declarada": true,
+      "compatible": true,
+      "validada": "PRUEBA_ARCHIVOS_PEQUENOS",
+      "destino": "/opt/agio/almacen/Forja17_EunoiaAGIO_v1",
+      "ejecucion": "VER_EVENTOS"
+    }
+  },
+  "archivo_residuos_historico_reanudable": false,
+  "actualizador_chunk_referencia_z6": 1000000,
+  "actualizador_conversiones_compartidas": true,
+  "archivo_checkpoints_destino": "/opt/agio/almacen/Forja17_EunoiaAGIO_v1",
+  "atma_regiones_instrumentadas": 32,
+  "atma_modo_solicitado": "selectivo",
+  "atma_a_b_global": "selectivo",
+  "atma_reloj_calculo_exclusivo": true,
+  "atma_conjuntos_reconsiderables": true,
+  "memoria_pendiente": "off",
+  "gradient_checkpointing_heredado": false,
+  "atma_selectivo_router_directo": true,
+  "estado_controlador_consultable": true,
+  "recuperacion_exacta": false,
+  "forja17_lr_referencia": 0.0001,
+  "forja17_bus": true,
+  "forja17_atma_campeona_y_fin": true,
+  "forja17_archivado_concurrente": true,
+  "forja17_estados_compactos_2": true,
+  "forja17_restauracion_z6_pendiente": true,
+  "compatibilidad_modelos_no_validados": true,
+  "ideas": [
+    {
+      "numero": 1,
+      "idea": "Acogida al Sistema",
+      "estado_implementacion": "ACTIVO"
+    },
+    {
+      "numero": 2,
+      "idea": "Portabilidad Llama/Qwen/otros",
+      "estado_implementacion": "POR_VALIDAR_ADAPTADORES"
+    },
+    {
+      "numero": 3,
+      "idea": "Inventario y alias de tensores",
+      "estado_implementacion": "ACTIVO"
+    },
+    {
+      "numero": 4,
+      "idea": "Presupuesto físico compartido",
+      "estado_implementacion": "OBSERVACION_ACTIVA"
+    },
+    {
+      "numero": 5,
+      "idea": "ATMA",
+      "estado_implementacion": "DIRECTO_OBSERVADO_P6_CONTINUA_CON_MEDICION_P7AB"
+    },
+    {
+      "numero": 6,
+      "idea": "Cimiento repartible",
+      "estado_implementacion": "HERENCIA_F15_4_BLOQUES"
+    },
+    {
+      "numero": 7,
+      "idea": "Continuidad entre bloques",
+      "estado_implementacion": "HERENCIA_F15_ORDEN"
+    },
+    {
+      "numero": 8,
+      "idea": "Reacogida",
+      "estado_implementacion": "PARCIAL"
+    },
+    {
+      "numero": 9,
+      "idea": "Observador AGIO",
+      "estado_implementacion": "ACTIVO"
+    },
+    {
+      "numero": 10,
+      "idea": "Descubridor",
+      "estado_implementacion": "CALIBRACION_BLOQUE_OBSERVACION_ACTIVA"
+    },
+    {
+      "numero": 11,
+      "idea": "Elector",
+      "estado_implementacion": "EXPERIMENTAL_CON_RECTIFICACION_BLOQUE"
+    },
+    {
+      "numero": 12,
+      "idea": "Verificador",
+      "estado_implementacion": "ACTIVO"
+    },
+    {
+      "numero": 13,
+      "idea": "LR individuales",
+      "estado_implementacion": "EXPERIMENTAL_BLOQUE_A_BLOQUE"
+    },
+    {
+      "numero": 14,
+      "idea": "Elección desde E1→E2",
+      "estado_implementacion": "ACTIVO"
+    },
+    {
+      "numero": 15,
+      "idea": "Sin LR_MIN/MAX absolutos",
+      "estado_implementacion": "IMPLEMENTADO_SIN_TOPES_ABSOLUTOS"
+    },
+    {
+      "numero": 16,
+      "idea": "Histéresis individual",
+      "estado_implementacion": "HERENCIA_F15"
+    },
+    {
+      "numero": 17,
+      "idea": "Relevancia temporal",
+      "estado_implementacion": "VENTANAS_DE_PRONOSTICO_ACTIVAS"
+    },
+    {
+      "numero": 18,
+      "idea": "Dos escalas de control",
+      "estado_implementacion": "ACTIVO_FRONTERA_Y_BLOQUE"
+    },
+    {
+      "numero": 19,
+      "idea": "Horizonte adaptable",
+      "estado_implementacion": "CAUTELA_ADAPTABLE_POR_CALIBRACION"
+    },
+    {
+      "numero": 20,
+      "idea": "Estrategia por bloque",
+      "estado_implementacion": "PENDIENTE"
+    },
+    {
+      "numero": 21,
+      "idea": "Constructor Autónomo",
+      "estado_implementacion": "EXPERIMENTAL_POLITICA_LR_NO_CAUSAL"
+    },
+    {
+      "numero": 22,
+      "idea": "Revisión del propio método",
+      "estado_implementacion": "EXPERIMENTAL_CON_ERROR_PRONOSTICO"
+    },
+    {
+      "numero": 23,
+      "idea": "Contribución-Pichi",
+      "estado_implementacion": "PRIMER_ORDEN_OBSERVACIONAL_SIN_ABLACIONES"
+    },
+    {
+      "numero": 24,
+      "idea": "Relaciones entre tensores",
+      "estado_implementacion": "MAPAS_CON_CALIBRACION_BLOQUE"
+    },
+    {
+      "numero": 25,
+      "idea": "Cinco líneas de observación",
+      "estado_implementacion": "HERENCIA_F15"
+    },
+    {
+      "numero": 26,
+      "idea": "Memoria Pendiente FP32 con residuo FP64 persistente",
+      "estado_implementacion": "ABLACION_FP64_P7AB_OBSERVADOR_MUESTRAL"
+    },
+    {
+      "numero": 27,
+      "idea": "Precisión efectiva",
+      "estado_implementacion": "HERENCIA_F15"
+    },
+    {
+      "numero": 28,
+      "idea": "Camino de Eunoia",
+      "estado_implementacion": "ACTIVO"
+    },
+    {
+      "numero": 29,
+      "idea": "Checkpoint coherente",
+      "estado_implementacion": "MANIFIESTO_POR_CHECKPOINT_SIN_REANUDACION_EXACTA"
+    },
+    {
+      "numero": 30,
+      "idea": "Observatorio de lenguaje",
+      "estado_implementacion": "HERENCIA_F15_TESTIGOS"
+    },
+    {
+      "numero": 31,
+      "idea": "Valor de información",
+      "estado_implementacion": "PRIORIDAD_DE_OBSERVACION_POR_ERROR"
+    },
+    {
+      "numero": 32,
+      "idea": "Soberanía local y evaluación",
+      "estado_implementacion": "PARCIAL_SIN_GPQA"
+    },
+    {
+      "numero": 33,
+      "idea": "Contrato de Capacidades",
+      "estado_implementacion": "ACTIVO"
+    },
+    {
+      "numero": 34,
+      "idea": "Memoria consultable",
+      "estado_implementacion": "CONSULTA_ACTIVA_Y_TRAZABILIDAD_EJECUCION"
+    },
+    {
+      "numero": 35,
+      "idea": "Entendimiento del AGIO",
+      "estado_implementacion": "CANAL_ACTIVO_MODELO_PROPONENTE_OPCIONAL"
+    }
+  ],
+  "nota": "Registro de capacidades y pendientes, no garantía de las 34 funciones."
+}

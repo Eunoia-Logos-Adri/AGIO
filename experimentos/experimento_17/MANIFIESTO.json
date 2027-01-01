@@ -1,0 +1,271 @@
+[
+  {
+    "i": 1,
+    "original": "planpararegalar_a_Eunoia",
+    "size": 3353,
+    "sha256": "347b6e47ebd226be5605e55b05c313a59d2282dbaa97a86db5dfa053dc60f0d8",
+    "target": "experimentos/experimento_17/planes_forja18/planpararegalar_a_Eunoia.md",
+    "public_sha256": "347b6e47ebd226be5605e55b05c313a59d2282dbaa97a86db5dfa053dc60f0d8",
+    "public_size": 3353
+  },
+  {
+    "i": 2,
+    "original": "logygpqaforja17(1)",
+    "size": 657388,
+    "sha256": "d576410659bf4447242b9b691487f7e9edabd6656571f85a22b7fa17b725e506",
+    "target": "experimentos/experimento_17/logygpqaforja17(1).txt",
+    "public_sha256": "d576410659bf4447242b9b691487f7e9edabd6656571f85a22b7fa17b725e506",
+    "public_size": 657388
+  },
+  {
+    "i": 3,
+    "original": "Forja18_P7C_BIDIRECCIONAL_CANDIDATO_2026-11-20.patch",
+    "size": 2057,
+    "sha256": "26c29e9a756bbf63410749147cb692be272559fd57cfe55db727a4796f097d2c",
+    "target": "experimentos/experimento_17/planes_forja18/Forja18_P7C_BIDIRECCIONAL_CANDIDATO_2026-11-20.patch",
+    "public_sha256": "26c29e9a756bbf63410749147cb692be272559fd57cfe55db727a4796f097d2c",
+    "public_size": 2057
+  },
+  {
+    "i": 4,
+    "original": "Forja18_Regalo_Zona_Pichi_y_Reparacion_LR_Acuerdo_2026-11-20.md",
+    "size": 10868,
+    "sha256": "0b7aff8de2afea6c61cb55bf6e442f75dc25f9ce139fd6f6d4d412a745ce547a",
+    "target": "experimentos/experimento_17/planes_forja18/Forja18_Regalo_Zona_Pichi_y_Reparacion_LR_Acuerdo_2026-11-20.md",
+    "public_sha256": "0b7aff8de2afea6c61cb55bf6e442f75dc25f9ce139fd6f6d4d412a745ce547a",
+    "public_size": 10868
+  },
+  {
+    "i": 5,
+    "original": "Forja18_Acuerdo_Zona_Pichi_Universal_v2.md",
+    "size": 49390,
+    "sha256": "ca5026b1df67f10db8dde0b40fcf9be6ee6fc5c0020274be2e9236c639973304",
+    "target": "experimentos/experimento_17/planes_forja18/Forja18_Acuerdo_Zona_Pichi_Universal_v2.md",
+    "public_sha256": "ca5026b1df67f10db8dde0b40fcf9be6ee6fc5c0020274be2e9236c639973304",
+    "public_size": 49390
+  },
+  {
+    "i": 6,
+    "original": "Forja17_Zona_Pichi_Series_Auditoria_2026-11-20.csv",
+    "size": 10573,
+    "sha256": "bdf1ec7db525d64cae0f5b22c2021cc10b995dbcc1cb8e35f8e2a07b75de4bf3",
+    "target": "experimentos/experimento_17/Forja17_Zona_Pichi_Series_Auditoria_2026-11-20.csv",
+    "public_sha256": "bdf1ec7db525d64cae0f5b22c2021cc10b995dbcc1cb8e35f8e2a07b75de4bf3",
+    "public_size": 10573
+  },
+  {
+    "i": 7,
+    "original": "Forja17_AUDITORIA_PROFUNDA_ZONA_PICHI_2026-11-20.md",
+    "size": 15065,
+    "sha256": "1f68a2b8c263cc7332e12dd3c76cd7175200856d59586989ec24c1fadcf8d59e",
+    "target": "experimentos/experimento_17/Forja17_AUDITORIA_PROFUNDA_ZONA_PICHI_2026-11-20.md",
+    "public_sha256": "1f68a2b8c263cc7332e12dd3c76cd7175200856d59586989ec24c1fadcf8d59e",
+    "public_size": 15065
+  },
+  {
+    "i": 8,
+    "original": "Forja17_AGIO_EUNOIA_v1_2.py",
+    "size": 425816,
+    "sha256": "bf753b18e297e2baec4a67d6352d579fcb1ccceda72efca1343977947be77d45",
+    "target": "forja/historico/forja17/Forja17_AGIO_EUNOIA_v1_2.py",
+    "public_sha256": "bf753b18e297e2baec4a67d6352d579fcb1ccceda72efca1343977947be77d45",
+    "public_size": 425816
+  },
+  {
+    "i": 9,
+    "original": "Forja17_Nucleo_AGIO_v1_2.py",
+    "size": 25905,
+    "sha256": "35c0af5eda78c8fa58abde257927afcba651d0941a2a9da549a1a4e1cac86b24",
+    "target": "forja/historico/forja17/Forja17_Nucleo_AGIO_v1_2.py",
+    "public_sha256": "35c0af5eda78c8fa58abde257927afcba651d0941a2a9da549a1a4e1cac86b24",
+    "public_size": 25905
+  },
+  {
+    "i": 10,
+    "original": "acogida(20270101-195657).json",
+    "size": 1590,
+    "sha256": "4850f151a98dec1814421ebbf95fc888aecafd374747f9595e1c44c105abab89",
+    "target": "experimentos/experimento_17/acogida(20270101-195657).json",
+    "public_sha256": "4850f151a98dec1814421ebbf95fc888aecafd374747f9595e1c44c105abab89",
+    "public_size": 1590
+  },
+  {
+    "i": 11,
+    "original": "camino_metodos(6).jsonl",
+    "size": 129060244,
+    "sha256": "368a3d22128042d7811402e6bbcf74e89faf81e7ffad05c3559141d7ebd16479",
+    "records": 209,
+    "parts": [
+      {
+        "target": "experimentos/experimento_17/camino_metodos_p01.jsonl.gz",
+        "first_line": 1,
+        "last_line": 77,
+        "raw_bytes": 37219657,
+        "raw_sha256": "c6dffa44d93147a92c162364db66432a32e91dc6e94f1a38d465791e23882bbc",
+        "public_sha256": "cbedee0220c84ba6603e7c5dea15abda206c0a48386844e48cab648510a91a0f",
+        "public_size": 4435268
+      },
+      {
+        "target": "experimentos/experimento_17/camino_metodos_p02.jsonl.gz",
+        "first_line": 78,
+        "last_line": 126,
+        "raw_bytes": 35595525,
+        "raw_sha256": "88bee74dc0e023982ce3f6ef8e279c78232e64a135861447586b289a0b9d21e6",
+        "public_sha256": "170fed5ae9edffd4840dbd1647134912c784632342feb5ccfdad1e421cd714c5",
+        "public_size": 4516382
+      },
+      {
+        "target": "experimentos/experimento_17/camino_metodos_p03.jsonl.gz",
+        "first_line": 127,
+        "last_line": 175,
+        "raw_bytes": 35634495,
+        "raw_sha256": "4c4b5d321251af015031fc6df4506c5128de9aa6cf781eb8d5308d9388793e67",
+        "public_sha256": "6f88501a544b2e7cfe44602e5333bd001c673734f028a3465de8d9dac6d5845d",
+        "public_size": 4592809
+      },
+      {
+        "target": "experimentos/experimento_17/camino_metodos_p04.jsonl.gz",
+        "first_line": 176,
+        "last_line": 209,
+        "raw_bytes": 20610567,
+        "raw_sha256": "2c199bc5c63c731e6d0805c0d7c6b41d856a8c277356a5e502f05ed38a52a86d",
+        "public_sha256": "8860fed1c4f1fafa6a125d8b3774046650636a82b2618a54e052ebf5d897be3d",
+        "public_size": 2651668
+      }
+    ]
+  },
+  {
+    "i": 12,
+    "original": "contrato_capacidades(20270101-195658).json",
+    "size": 8521,
+    "sha256": "0447d163cf0467fe79ac669290e121a0ef34bb0ccf5f3aff97f7b5ade30376a2",
+    "target": "experimentos/experimento_17/contrato_capacidades(20270101-195658).json",
+    "public_sha256": "0447d163cf0467fe79ac669290e121a0ef34bb0ccf5f3aff97f7b5ade30376a2",
+    "public_size": 8521
+  },
+  {
+    "i": 13,
+    "original": "entendimiento_agio(6).jsonl",
+    "size": 1702422,
+    "sha256": "27148c54874aee4abc60ff8b82f632b1d6262620375e97ecaec5727aff7f402e",
+    "target": "experimentos/experimento_17/entendimiento_agio(6).jsonl.gz",
+    "public_sha256": "c7b1f7ff13a1164a1e6c6f701b3708050fb7859b92c6a38621d3a2cbc43c7d3b",
+    "public_size": 114572
+  },
+  {
+    "i": 14,
+    "original": "estado_controlador_ultimo(8).json",
+    "size": 630262,
+    "sha256": "8e3b68d86095d3d6ed0ecaa764d8b41c1b305f045326c2d7b7c289ee3c9cb058",
+    "target": "experimentos/experimento_17/estado_controlador_ultimo(8).json",
+    "public_sha256": "8e3b68d86095d3d6ed0ecaa764d8b41c1b305f045326c2d7b7c289ee3c9cb058",
+    "public_size": 630262
+  },
+  {
+    "i": 15,
+    "original": "forja17Eunoia_v1_2.log",
+    "size": 444099,
+    "sha256": "2f74ed27c800a8e19ea4fc5a070ae6e3b1811e5fc7dc0857e41425235efb744a",
+    "target": "experimentos/experimento_17/forja17Eunoia_v1_2.log",
+    "public_sha256": "2f74ed27c800a8e19ea4fc5a070ae6e3b1811e5fc7dc0857e41425235efb744a",
+    "public_size": 444099
+  },
+  {
+    "i": 16,
+    "original": "forja17_eventos.jsonl",
+    "size": 294720060,
+    "sha256": "bc8374b080350d701a46d4fde855e17d16d88385c8d19530559c32a8c550cfa1",
+    "records": 2969,
+    "parts": [
+      {
+        "target": "experimentos/experimento_17/forja17_eventos_p01.jsonl.gz",
+        "first_line": 1,
+        "last_line": 392,
+        "raw_bytes": 35499510,
+        "raw_sha256": "369d5f82c0072f57631568d1ae5c8992f05ff341fc14a61e5831dcd536c96add",
+        "public_sha256": "2b4e487a6ab6f02db9577f57bf960c5663efe372e2ee863d07770f8d5644f2c6",
+        "public_size": 6578247
+      },
+      {
+        "target": "experimentos/experimento_17/forja17_eventos_p02.jsonl.gz",
+        "first_line": 393,
+        "last_line": 719,
+        "raw_bytes": 33683117,
+        "raw_sha256": "94297ab6d536a3e9a18dd9aebe0cd600aa2cf87b875046bcb77489d30caa7b78",
+        "public_sha256": "64b31462448c86f586f7590628ba60a92949c2657061d87ec2a4f7e5e4730454",
+        "public_size": 6542632
+      },
+      {
+        "target": "experimentos/experimento_17/forja17_eventos_p03.jsonl.gz",
+        "first_line": 720,
+        "last_line": 1071,
+        "raw_bytes": 33970845,
+        "raw_sha256": "6faf3ccb69dc2323b62f83c3abb76b34e64936ad8647dbb34f04758aa60aced8",
+        "public_sha256": "044f3b4b1f346bddd2a986edd59d617bdf1087fc71d09511bba8dde6bf99d230",
+        "public_size": 6624553
+      },
+      {
+        "target": "experimentos/experimento_17/forja17_eventos_p04.jsonl.gz",
+        "first_line": 1072,
+        "last_line": 1379,
+        "raw_bytes": 35343432,
+        "raw_sha256": "f1bfc2651fa1312a2681d5e341c70cae096d6d8f5d666f0d73765e4a4517ea99",
+        "public_sha256": "8c7c7308cf518830d8df69556bf446bb0beb2b1ce16fcedd515e4a982b4e9f00",
+        "public_size": 7010734
+      },
+      {
+        "target": "experimentos/experimento_17/forja17_eventos_p05.jsonl.gz",
+        "first_line": 1380,
+        "last_line": 1745,
+        "raw_bytes": 33619678,
+        "raw_sha256": "64b91c9aaccb24eb942885a66844ba03d9283349357bd9c4fe2dbefa7a6da0c0",
+        "public_sha256": "657889594e32c9c64cb9c1ec49a0dae359a275a8e3371c41f98e97522ecb2cf1",
+        "public_size": 6521783
+      },
+      {
+        "target": "experimentos/experimento_17/forja17_eventos_p06.jsonl.gz",
+        "first_line": 1746,
+        "last_line": 2071,
+        "raw_bytes": 34499361,
+        "raw_sha256": "374c27e1c35b93bb4981c08e1c8ac2fcb0c407d42286b55a19c432e0a0224b3e",
+        "public_sha256": "5c7ba394fc0881af076945fb5a76c517e1080256110587556d983dd4d75360e5",
+        "public_size": 6810093
+      },
+      {
+        "target": "experimentos/experimento_17/forja17_eventos_p07.jsonl.gz",
+        "first_line": 2072,
+        "last_line": 2400,
+        "raw_bytes": 33561849,
+        "raw_sha256": "cc4e9e5b0773889c9c7ce89481dd2347acec763cf2974635f16cf1fd80774c5c",
+        "public_sha256": "11d4ad2e3381aa58750a1338b645d24b05d66858fe3b446846c6b01c02afd0b8",
+        "public_size": 6571506
+      },
+      {
+        "target": "experimentos/experimento_17/forja17_eventos_p08.jsonl.gz",
+        "first_line": 2401,
+        "last_line": 2752,
+        "raw_bytes": 33580899,
+        "raw_sha256": "a2dc082fe33bced6e19be1b9769194c301e49697a692b15578d5b3bb5352d85d",
+        "public_sha256": "8ede494a3befafd182b87c9543d7ef9cff4c5108cf9df37355b79c519fdbebb6",
+        "public_size": 6577404
+      },
+      {
+        "target": "experimentos/experimento_17/forja17_eventos_p09.jsonl.gz",
+        "first_line": 2753,
+        "last_line": 2969,
+        "raw_bytes": 20961369,
+        "raw_sha256": "6614e20f9b7b11770949025fcb6fadd29bfa79c184e159901884f2da88dd5337",
+        "public_sha256": "c8ffb7a666995c7f54a104e2b6bf7df56896c44461c4d900541a2ab741082074",
+        "public_size": 4135815
+      }
+    ]
+  },
+  {
+    "i": 17,
+    "original": "ideas_estado(8).json",
+    "size": 4610,
+    "sha256": "819fff93da1bb3cd35a240e3abb73d7355cfb0113d5c54d9d8c9fa2ebaa5efc2",
+    "target": "experimentos/experimento_16/prueba_07ab/Forja16_Prueba7AB_registros_auxiliares.tar.gz",
+    "member": "ideas_estado(6).json"
+  }
+]

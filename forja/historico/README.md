@@ -172,3 +172,10 @@ Procedencia / Provenance: seis archivos recuperados por Adri y contrastados con 
 - [Fuente v16 / Historical source](forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py) — SHA-256 `1b7db095263549020427f7654bd96a94d78aee2ce6d9c60cfb18b7eb1dc91643` y notas de diseño en la misma carpeta. / Design notes alongside.
 - [Índice y registros / Index and records](../../experimentos/experimento_16/prueba_07c2/) (17–18/11/2026). Última prueba de Forja 16 según Adri: 24 épocas completas, 96 updates, deterioro observado desde E22 y posterior interrupción manual. Conservación exacta, estado de ideas enlazado sin duplicar. / Last Forja 16 trial according to Adri: 24 completed epochs, 96 updates, observed degradation from E22, then manual interruption. Exact preservation, existing ideas state linked.
 - Procedencia / Provenance: carpeta de prueba 7C2 recuperada por Adri y contrastada por Ayo, 01/01/2027. / Recovered by Adri and checked by Ayo.
+
+## Forja 17 — v1.2
+
+- [Código principal / Main source](forja17/Forja17_AGIO_EUNOIA_v1_2.py) y [núcleo separable / Separate core](forja17/Forja17_Nucleo_AGIO_v1_2.py), conservados juntos.
+- [Índice y registros / Index and records](../../experimentos/experimento_17/) (18–20/11/2026): 30 épocas completas, 120 updates, 2.969 eventos, diagnóstico de propuestas LR y exploración ATMA; evaluaciones GPQA hasta checkpoint 120. / 30 completed epochs, 120 updates, 2,969 events, LR proposal and ATMA exploration diagnostics, GPQA evaluations through checkpoint 120.
+- [Ficha de ejecución / Run sheet](../../experimentos/experimento_17/FICHA_EJECUCION.md) y [planes de Forja18 / Forge18 plans](../../experimentos/experimento_17/planes_forja18/). Los cuatro documentos de planes son propuestas, no ejecución de Forja18. / Four planning documents are proposals, not a Forge18 run.
+- Procedencia / Provenance: materiales recuperados por Adri y contrastados por Ayo, 01/01/2027; manifiesto de 17 originales, reconstrucción exacta verificada, estado de ideas ya existente enlazado.

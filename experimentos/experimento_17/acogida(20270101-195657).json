@@ -1,0 +1,52 @@
+{
+  "esquema": "AGIO-forja16-prueba7c2-1.6-monitor-eleccion-residuos",
+  "origen": "ACOGIDA_ARCHIVOS",
+  "modelo": "/home/vigia/Eunoia/Dolphin3.0-Llama3.1-8b-Puro-FP32",
+  "cimiento": "/home/vigia/Eunoia/AgioOS/CIMIENTO_AGIO.txt",
+  "recursos": {
+    "cpu_fisicos": 48,
+    "ram_total_gib": 187.578125,
+    "ram_disponible_gib": 183.3213005065918,
+    "swap_usada_gib": 0.23514556884765625
+  },
+  "dependencias": {
+    "torch": true,
+    "transformers": true,
+    "datasets": true,
+    "psutil": true
+  },
+  "archivos": {
+    "config_sha256": "8af985b2586079c73d6db18963415c09f5ad2ede36b0622d5e33d707d740afe3",
+    "cimiento_bytes": 193858,
+    "cimiento_sha256": "9ae0288461948eb205fffade6429f98ad222d82448ad31c37c7390c239ccafc2"
+  },
+  "aviso": "Acogida estática, no validación de entrenamiento",
+  "inventario_pesos": {
+    "estado": "INVENTARIO_DE_ARCHIVOS_NO_DE_ENTRENABILIDAD",
+    "tensores_en_archivos": 291,
+    "parametros_en_archivos": 8030277632,
+    "archivos": [
+      {
+        "archivo": "model.safetensors",
+        "tensores": 291
+      }
+    ],
+    "nota": "Identidades entrenables únicas y LR individuales se confirman al cargar el modelo."
+  },
+  "config": {
+    "model_type": "llama",
+    "architectures": [
+      "LlamaForCausalLM"
+    ],
+    "num_hidden_layers": 32,
+    "n_layer": null,
+    "num_attention_heads": 32,
+    "hidden_size": 4096,
+    "max_position_embeddings": 131072,
+    "rope_scaling": null,
+    "torch_dtype": null,
+    "dtype": "float32",
+    "tie_word_embeddings": false
+  },
+  "contrato_contexto_67168": "COMPATIBLE_DECLARADO_NO_VERIFICADO"
+}
