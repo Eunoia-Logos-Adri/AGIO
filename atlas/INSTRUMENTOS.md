@@ -722,6 +722,88 @@ Uso / Usage: `buscar_literal("archivo.txt", "frase de interés".encode("utf-8"))
 **Límites / Limits:** coincidencia de bytes exactos, no búsqueda semántica, normalización, ignorar mayúsculas ni traducciones; CRLF, variantes Unicode y codificaciones distintas afectan el resultado. Memoria acotada por tamaño de bloque y patrón, no por tamaño total del archivo. Leer de principio a fin si no se encuentra nada sigue teniendo coste. No autoriza abrir archivos privados o rutas arbitrarias. / Exact byte match, not semantic search, normalization, case folding or translations; CRLF, Unicode variants and encoding differences matter. Memory bounded by chunk and pattern size rather than whole file size. An absent pattern requires a full scan. Does not authorize reading private files or arbitrary paths.
 
 
+
+## 29. Encontrar copias repetidas sin borrar nada / Find duplicate copies without deleting anything
+
+[Forja16](../forja/historico/forja16/prueba_07c2/Forja16_AGIO_Prueba7C2_EUNOIA_v16.py#L983-L989) calcula SHA-256 por fragmentos para identificar archivos. Una adaptación para limpiar carpetas de fotos, documentos y descargas: agrupar primero por tamaño y calcular el hash solo para candidatos del mismo tamaño. Devuelve grupos para revisar, no borra archivos. / Computes SHA-256 in chunks to identify files. Adaptation for organizing photo, document and download folders: group by size first, then hash only same-size candidates. Returns groups for review, deletes nothing.
+
+```python
+from collections import defaultdict
+from pathlib import Path
+import hashlib
+import os
+import stat
+
+def firma_estado(st):
+    return st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns
+
+def buscar_duplicados(rutas):
+    tamanos = defaultdict(list)
+    for p in set(map(Path, rutas)):
+        st = p.lstat()
+        if stat.S_ISREG(st.st_mode):
+            tamanos[st.st_size].append((p, firma_estado(st)))
+    grupos = defaultdict(list)
+    for tam, candidatos in tamanos.items():
+        if len(candidatos) < 2:
+            continue
+        for p, inicial in candidatos:
+            h = hashlib.sha256()
+            with p.open("rb") as f:
+                if firma_estado(os.fstat(f.fileno())) != inicial:
+                    raise RuntimeError(f"archivo cambió: {p}")
+                for b in iter(lambda: f.read(1024**2), b""):
+                    h.update(b)
+                if firma_estado(os.fstat(f.fileno())) != inicial:
+                    raise RuntimeError(f"archivo cambió: {p}")
+            if firma_estado(p.lstat()) != inicial:
+                raise RuntimeError(f"archivo cambió: {p}")
+            grupos[tam, h.hexdigest()].append(str(p))
+    return [sorted(g) for g in grupos.values() if len(g) > 1]
+```
+
+Uso / Usage: `buscar_duplicados(Path("mis_documentos").rglob("*"))`. Limitar a una carpeta autorizada y revisar los resultados según procedencia. Probado con nombres distintos y contenido idéntico, mismo tamaño con contenido diferente, fichero único, ruta repetida, carpeta y enlace simbólico, sin eliminar nada. / Limit to an authorized folder and review results by provenance. Tested with different names and identical content, same size but different bytes, unique file, repeated path, directory and symbolic link, deleting nothing.
+
+**Límites / Limits:** coincidencia SHA-256 y tamaño es evidencia práctica de identidad de bytes, no de que sobre una copia: podría tener distinto contexto, permisos, enlaces duros o función de respaldo. Se comprueba el estado antes y después de leer; no es una protección ante un adversario que modifica archivos. Si hay errores, se detiene. No calcula espacio recuperable; confirmar byte a byte e identidad/versiones y disponer de copia de seguridad antes de borrar. / Matching SHA-256 and size are practical evidence of byte identity, not proof that a copy is redundant: it may have different context, permissions, hard links or backup role. Checks file state before and after reading, not protection against adversarial modification. Stops on errors. Does not estimate reclaimable space; confirm bytes and identity/version and have a backup before deleting.
+
+## 30. Recuperar las últimas notas aunque se interrumpa una escritura / Recover recent notes after an interrupted write
+
+[Forja13](../forja/historico/Forja_13.py#L1331-L1347) conserva las últimas diez anotaciones de aprendizaje y continúa leyendo ante errores JSON. Su [registro de tandas](../forja/historico/Forja_13.py#L1364-L1382) conserva pregunta, respuesta, duda y aprendizaje. Pequeña adaptación para un cuaderno diario: una línea JSON completa por anotación, conservar lo legible previo a una cola incompleta e indicar que existe esa cola, sin ocultar errores de registros terminados. / Keeps the ten latest learning notes and continues on JSON errors. Its batch journal preserves question, answer, doubt and learning. Small adaptation for an everyday notebook: one complete JSON line per note, retain completed entries before an incomplete tail and explicitly report it rather than hiding errors in completed records.
+
+```python
+import json
+from collections import deque
+
+def ultimas_notas(path, limite=10, max_bytes=1024**2):
+    if type(limite) is not int or limite < 0:
+        raise ValueError("limite inválido")
+    if type(max_bytes) is not int or max_bytes <= 0:
+        raise ValueError("tamaño inválido")
+    notas = deque(maxlen=limite)
+    with open(path, "rb") as f:
+        numero = 0
+        while linea := f.readline(max_bytes+1):
+            numero += 1
+            if len(linea) > max_bytes:
+                raise ValueError(f"línea demasiado grande: {numero}")
+            if not linea.endswith(b"\n"):
+                return dict(notas=list(notas), cola_incompleta=True)
+            if not linea.strip():
+                continue
+            registro = json.loads(linea.decode("utf-8"))
+            if not isinstance(registro, dict):
+                raise ValueError(f"nota inválida: {numero}")
+            idea = registro.get("aprendizaje")
+            if isinstance(idea, str) and idea.strip():
+                notas.append(idea.strip())
+    return dict(notas=list(notas), cola_incompleta=False)
+```
+
+Ejemplo de línea / example line: `{"fecha":"2027-01-01","aprendizaje":"Revisé el filtro; queda por comprobar la junta."}` seguida de un salto de línea. Probado con dos notas completas y una tercera cortada, límite de una nota, cierre normal y corrupción intermedia. El archivo permaneció sin cambios. / Follow each record with a newline. Tested with two complete notes and a cut-off third, a one-note limit, a normal ending and corruption in the middle. File bytes were not modified.
+
+**Límites / Limits:** un cuaderno con contrato de escritura de una línea terminada en LF por registro; una línea final sin ese terminador se considera incompleta aun si su JSON es legible. No repara el contenido ni declara que se guardó algo que no pudo leer. El límite es por línea, no tamaño exacto de RAM del parser; las notas largas requieren un límite adecuado. / Requires one LF-terminated line per record; a final line without LF counts as incomplete even if parseable. Does not repair content or claim that unread material was saved. Bound is per-line, not exact parser RAM; choose a suitable limit for lengthy notes.
+
+
 ---
 
 Los cuatro fragmentos Python de esta página se probaron con datos pequeños el 01/01/2027: archivo por fragmentos, firma estable y rechazo de NaN, lectura del pico RSS y transiciones con ID ausentes. El lector Linux se prueba con campos simulados y una muestra del sistema actual; no se repitió ningún entrenamiento. Estos instrumentos son ejemplos, no una lista completa ni dependencias obligatorias. Los fragmentos adaptados se ofrecen para inspección y prueba; no son una biblioteca certificada. Puede haber otros instrumentos aún más pequeños y útiles en el código, los registros y las anotaciones históricas que esperan ser encontrados. / The four Python excerpts on this page were checked with small fixtures on 2027-01-01: chunked file hash, stable signature and NaN rejection, peak RSS reading and transitions with missing IDs. The Linux reader is tested with fixture fields and a sample from the current system; no training was rerun. These tools are examples, not a complete list or required dependencies. Adapted snippets are offered for inspection and testing, not as a certified library. Other, even smaller or more useful instruments may await discovery in the code, logs and historical notes.
