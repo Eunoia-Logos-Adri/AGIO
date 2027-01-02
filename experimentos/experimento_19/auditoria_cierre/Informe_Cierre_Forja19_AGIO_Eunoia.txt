@@ -1,0 +1,32 @@
+=== AGIO · AUDITORIA DE MEMORIA AL CIERRE F19 · SOLO LECTURA ===
+Run: 20261121T090628260710Z-7bb49c89
+Identidad coherente: True
+Epocas/updates/LR: 30 / 120 / 291
+Diario: 5027 entradas, ids consecutivos: True, RUN_END: 1
+Snapshot de estado: 5021 eventos vs diario final 5027 (diferencia +6)
+Archivados registrados en snapshot de controlador: 22 (antes del archivado final)
+
+COMUNICACION INTERCAPACIDAD
+Propuestas 120, preguntas 0, respuestas 119, respuestas invalidas 0, duplicadas 0
+Pendientes al cierre: [{'id': 4993, 'pieza': 'MEMORIA_PENDIENTE', 'destinatario': 'ATMA', 'tema': 'CONTEXTO_RAM_FICHERO', 'update': 120}]
+Conocimientos compartidos: 1020
+Destinatarios: {'ATMA': 870, 'Z6': 480, 'CAMINO': 600, 'CONSTRUCTOR': 900, 'ELECTOR': 900, 'MODELO': 510, 'VERIFICADOR': 720, 'MEMORIA_PENDIENTE': 720, 'ACTUALIZADOR': 600, 'OBSERVADOR': 390, 'DESCUBRIDOR': 660, 'PULSO': 360, 'TESTIGOS': 390, 'ACOGIDA': 360, 'TENSORES': 360}
+Observaciones Zona Pichi: generales=30, compartidas explicitamente=0
+Decisiones comunes: generales=119, compartidas explicitamente=0
+
+MEMORIA DE METODOS Y RESULTADOS
+Camino: 8439 contrastes, 0 metodos conservados, 0 revisiones, 120 updates confirmados
+Zona Pichi: 30 observaciones, referencias aprendidas individuales=0, bloque=0, estado=SALIDA_OBSERVADA
+ATMA: exploraciones=2, perfiles resumidos={'()': 64, '(0,)': 3, '(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16)': 3}, ahorro estimado=0.0 s/update
+Loss homologa: 116/116 comparaciones positivas, NO prueba GPQA
+Loss media E1=2.010379, E30=1.617264
+Restauracion exacta demostrada: False
+
+NOTAS DE INTERPRETACION
+- Publicar una referencia no demuestra lectura; recibir una propuesta no demuestra mejora causal.
+- Los 8439 contrastes de Camino se refieren a resultados R posteriores, no a metodos seleccionados mediante catalogo.
+- La propuesta U120 puede quedar pendiente al cierre porque no hubo siguiente frontera ATMA; NO inventar una respuesta.
+- El estado controlador se capturo antes de terminar el ultimo checkpoint y su archivado: contadores son instantaneas.
+- El resumen de ATMA no contiene toda la serie fisica; el diario de eventos y Camino siguen siendo fuentes separadas.
+- No se modifica ningun archivo, peso o checkpoint de la Forja 19.
+=== FIN ===

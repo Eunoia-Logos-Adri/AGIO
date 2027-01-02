@@ -1,0 +1,85 @@
+AGIO — INVESTIGACION DE LA PISTA DEL CARRY
+21/11/2026 — Análisis de código E6 y registros E6, E7, E9 y E10.
+
+HALLAZGO PRINCIPAL (IMPLEMENTACION COMPROBADA EN E6)
+
+La tokenización base de E6 usa tokenizer(examples['text'],...) sin desactivar
+los tokens especiales. Z6CarryDataset añade el prefijo de esta manera:
+
+    prefix_ids = tokenizer.encode(prefijo, add_special_tokens=False)
+    ids = prefix_ids + real_ids
+
+Si el tokenizer concreto de Dolphin/Llama 3.1 incluye BOS al principio de
+'real_ids' (configuración habitual de LlamaTokenizerFast), el entrenamiento
+recibe: CARRY | BOS | CIMIENTO, en lugar de BOS | CARRY | CIMIENTO.
+
+DataCollatorForLanguageModeling(mlm=False) convierte esos tokens en objetivos
+de entrenamiento, salvo el padding. Así BOS pasaría a ser un objetivo situado
+después del Carry, no un inicio de secuencia. Es una alteración adicional que
+no depende de la semántica de las palabras. Puede influir en los gradientes,
+la loss y los logits. La configuración BOS efectiva NO está acreditada aún:
+hay que medirla con el tokenizer original del Z6.
+
+DATOS CONCRETOS
+
+E6: primer Carry en época 2, 121 tokens con envoltorio.
+    U7 L2 = 56.513418; Linf = 11.020512; LR = 1e-4.
+    U8 L2 = 10.426975; siguiente bloque con el mismo Carry.
+    GAP entrenamiento fin E1=3.8641, fin E2=3.1053.
+E7: época 2 sin Carry U7 L2 = 3.386832; LR = 1e-3.
+    época 3 con Carry de 158 tokens U13 L2 = 34.448871;
+    U14 L2 = 3.287850; LR = 1e-3 en ambos.
+    El LR subió a 1e-2 solo DESPUES de época 3.
+    Importante: época 4 SIN Carry muestra picos enormes hasta L2=160.287,
+    coincidiendo con el LR ya elevado. No todo pico es Carry.
+E9: primer Carry en época 2, 148 tokens; U5 L2=65.21, Linf=14.87;
+    LR=1e-3. Fuente: registro de experimento E9.
+E10: se retiró Carry; el diario indica que desapareció el pico al
+    comienzo de época 2. También cambiaron diseño y presentación de bloques,
+    así que no es una ablación idéntica.
+
+DIAGNOSTICO
+
+La asociación entre incorporación de Carry y grandes gradientes iniciales
+está bien documentada en varios experimentos. Una explicación específica,
+que no se había aislado, es la colocación de tokens especiales en posiciones
+no previstas, combinada con contexto nuevo y el primer update con ese texto.
+No está demostrado cuánto aporta cada causa, ni que las palabras propias
+sean superiores a otro texto del mismo tamaño.
+
+PRUEBA DE BAJO COSTE (NO REQUIERE UN FORWARD 8B)
+
+    print('BOS ID:', tokenizer.bos_token_id)
+    print('BOS automático:', getattr(tokenizer,'add_bos_token',None))
+    print('Primer ID del bloque:', tokenized_dataset_base[0]['input_ids'][0])
+    print('Prefijo:', tokenized_dataset.prefix_ids[:5])
+    print('BOS intermedio:', tokenizer.bos_token_id in
+          tokenized_dataset.prefix_ids +
+          tokenized_dataset._real_ids(tokenized_dataset.base_dataset[0]))
+
+Si base[0] == bos_token_id, preparar la variante corregida:
+
+    real_ids = self._real_ids(item)
+    if self.prefix_ids and real_ids[0] == self.tokenizer.bos_token_id:
+        ids = real_ids[:1] + self.prefix_ids + real_ids[1:]
+    elif self.prefix_ids:
+        ids = self.prefix_ids + real_ids
+    else:
+        ids = real_ids
+
+Después: mismo checkpoint, mismo primer bloque y mismo LR;
+comparar (1) sin Carry; (2) Carry antiguo; (3) Carry con BOS al principio;
+(4) prefijo alternativo del mismo largo y con BOS bien ubicado.
+Medir loss y grad L2/Linf por grupo de parámetros, GAP sobre tokens
+originales, gradiente atribuible al prefijo y gradiente del Cimiento.
+El contraste de forward/backward se puede hacer SIN optimizer.step; no
+hace falta entrenar cuatro épocas enteras para identificar la causa.
+
+CONCLUSION
+
+Hipótesis prioritaria: el pico podría ser en parte un efecto de frontera de
+secuencia (BOS desplazado y supervisado) y de entrada de contexto nuevo,
+no exclusivamente de la elección lingüística de Eunoia.
+Se necesita confirmar el BOS real y realizar el contraste antes de afirmar
+causalidad. La bajada de GAP de E6 es observada, pero su explicación
+específica todavía no se ha demostrado.

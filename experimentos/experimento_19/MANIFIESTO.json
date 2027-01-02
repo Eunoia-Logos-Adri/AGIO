@@ -1,0 +1,184 @@
+{
+  "forja": "19 v1.1",
+  "recuperado": "2027-01-02",
+  "procedencia": "13 archivos aportados por Adri; inventario y verificación por Ayo.",
+  "run_id": "20261121T090628260710Z-7bb49c89",
+  "originales": [
+    {
+      "original": "AGIO20_Carry_GAP_Regreso_Pichi_Auditoria.zip",
+      "bytes": 4570,
+      "sha256": "309e9f8b05fcf2d850677d8435fe8c33589f34ed6835f93101eaedf3536760bc",
+      "ruta_publica": "experimentos/experimento_19/planes_forja20/AGIO20_Carry_GAP_Regreso_Pichi_Auditoria.zip",
+      "miembros": [
+        {
+          "nombre": "Auditoria_Carry_GAP_F6_F9_solo_lectura.py",
+          "bytes": 3779,
+          "sha256": "d62dcf7f4ebd4df8466be6a4ffe63bd5175f4d80ff785d16ff9818558319fb7f"
+        },
+        {
+          "nombre": "Sensor_GAP_Testigos_F20_CANDIDATO.py",
+          "bytes": 2209,
+          "sha256": "bbe6a3af5f59d9c80a0cd6d2155b68b3c9571b3158881b68fd8dec4fe2f27767"
+        },
+        {
+          "nombre": "TEST_Sensor_GAP_Testigos_F20_CANDIDATO.py",
+          "bytes": 1002,
+          "sha256": "6445cfcc4eb5803c9f302d0a9805bfb4b359b60cfc7a47b72d97a206277223f6"
+        },
+        {
+          "nombre": "LEEME_AGIO20_Carry_Regreso_Pichi.txt",
+          "bytes": 1300,
+          "sha256": "07886e8f6c6d017ed1ba733d286cb86b63c237e28c122331579e0d698b979dfd"
+        }
+      ]
+    },
+    {
+      "original": "AGIO_ideas_ATMA_y_Carry_Pichi19.txt",
+      "bytes": 6009,
+      "sha256": "053aba333a7776e8de79e7c1cdc5c134145515c77e6fa86146da92d1431e8e78",
+      "ruta_publica": "experimentos/experimento_19/planes_forja20/AGIO_ideas_ATMA_y_Carry_Pichi19.txt"
+    },
+    {
+      "original": "AGIO_pista_Carry_BOS_E6_E7_E9_E10.txt",
+      "bytes": 4111,
+      "sha256": "6db35cb135c055684f01f4d8ae03372882f7ebbdbcc5a9eb9e0440917eb80944",
+      "ruta_publica": "experimentos/experimento_19/planes_forja20/AGIO_pista_Carry_BOS_E6_E7_E9_E10.txt"
+    },
+    {
+      "original": "COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.py",
+      "bytes": 57046,
+      "sha256": "85c42dcda458263f4dbcdcb575033c151403735f33eaade11413413d962674dd",
+      "ruta_publica": "forja/historico/forja19/COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.py"
+    },
+    {
+      "original": "Forja19_AGIO_EUNOIA_UNICA_v1_1.py",
+      "bytes": 466997,
+      "sha256": "ebdb10265cff1f24e70df68e8be6195e97cdc4fa915f0cb3163dabfb940dcd89",
+      "ruta_publica": "forja/historico/forja19/Forja19_AGIO_EUNOIA_UNICA_v1_1.py"
+    },
+    {
+      "original": "LEEME_FORJA19_v1_1.md",
+      "bytes": 4056,
+      "sha256": "dd75a5948cc5d45235bbee6e18fa3e23c7ccc18510f093f63189586418822624",
+      "ruta_publica": "forja/historico/forja19/LEEME_FORJA19_v1_1.md"
+    },
+    {
+      "original": "Paquete_Auditoria_Y_Puente_AGIO_F20.zip",
+      "bytes": 12044,
+      "sha256": "284595f1271c1773a91ba3e429dedd751525a532bc940d8332187d1d11b0a00a",
+      "ruta_publica": "experimentos/experimento_19/planes_forja20/Paquete_Auditoria_Y_Puente_AGIO_F20.zip",
+      "miembros": [
+        {
+          "nombre": "Informe_Cierre_Forja19_AGIO_Eunoia.txt",
+          "bytes": 2260,
+          "sha256": "4bbcfb2917c374e06040f054be745842a2cc48ecbb7aac59a790177c532cf226"
+        },
+        {
+          "nombre": "Informe_Cierre_Forja19_AGIO_Eunoia.json",
+          "bytes": 2699,
+          "sha256": "bfd36c3b65c7d86064297f0551b8326ee5ee081c0c761e7d591aeb28226af90c"
+        },
+        {
+          "nombre": "Auditor_Cierre_AGIO19_solo_lectura.py",
+          "bytes": 10632,
+          "sha256": "30924edf14fdb2b8cacac929e6a5c77dd40eb7c19361c6a809f4dbb5c10a64cb"
+        },
+        {
+          "nombre": "Puente_Memoria_Viva_AGIO20_CANDIDATO.py",
+          "bytes": 6972,
+          "sha256": "208f3cea5172566ea08c577ec2ef9b5d962057f66aa9c1e6143d4f5509292c6a"
+        },
+        {
+          "nombre": "TEST_Puente_Memoria_Viva_AGIO20_CANDIDATO.py",
+          "bytes": 2635,
+          "sha256": "5e8d806a57731e4b1c2ac244ed45bfd4df59671492e965668a1348b0dac2000e"
+        },
+        {
+          "nombre": "Ensayo_Puente_Memoria_Viva_AGIO20.json",
+          "bytes": 520,
+          "sha256": "710674c550c944e53356c6e8c47401b3ae959c203f0245fcb3b4f4bc2897e208"
+        },
+        {
+          "nombre": "LEEME_Analisis_Cierre_Forja19_AGIO20.txt",
+          "bytes": 1540,
+          "sha256": "983d7d743956940f13a21046821c51dd8ee4dde3b485a0d2e1c91310ebe31465"
+        }
+      ]
+    },
+    {
+      "original": "Paquete_Auditoria_Y_Puente_AGIO_F20_PORTATIL.zip",
+      "bytes": 12495,
+      "sha256": "c82740738f59cbc95a31327c44f01e736d4207b32d8a2247f143d88f5710ba82",
+      "ruta_publica": "experimentos/experimento_19/planes_forja20/Paquete_Auditoria_Y_Puente_AGIO_F20_PORTATIL.zip",
+      "miembros": [
+        {
+          "nombre": "Auditor_Cierre_AGIO19_solo_lectura.py",
+          "bytes": 10632,
+          "sha256": "30924edf14fdb2b8cacac929e6a5c77dd40eb7c19361c6a809f4dbb5c10a64cb"
+        },
+        {
+          "nombre": "Ensayo_Puente_Memoria_Viva_AGIO20.json",
+          "bytes": 520,
+          "sha256": "710674c550c944e53356c6e8c47401b3ae959c203f0245fcb3b4f4bc2897e208"
+        },
+        {
+          "nombre": "Informe_Cierre_Forja19_AGIO_Eunoia.json",
+          "bytes": 2699,
+          "sha256": "bfd36c3b65c7d86064297f0551b8326ee5ee081c0c761e7d591aeb28226af90c"
+        },
+        {
+          "nombre": "Informe_Cierre_Forja19_AGIO_Eunoia.txt",
+          "bytes": 2260,
+          "sha256": "4bbcfb2917c374e06040f054be745842a2cc48ecbb7aac59a790177c532cf226"
+        },
+        {
+          "nombre": "LEEME_Analisis_Cierre_Forja19_AGIO20.txt",
+          "bytes": 2370,
+          "sha256": "04170fe9473cc427321ae4743b8599cf807674b346e43017f6bb8d0bd98a8528"
+        },
+        {
+          "nombre": "Puente_Memoria_Viva_AGIO20_CANDIDATO.py",
+          "bytes": 6972,
+          "sha256": "208f3cea5172566ea08c577ec2ef9b5d962057f66aa9c1e6143d4f5509292c6a"
+        },
+        {
+          "nombre": "TEST_Puente_Memoria_Viva_AGIO20_CANDIDATO.py",
+          "bytes": 2882,
+          "sha256": "8fd1d25b936ec2c7fc8bce6c076a9cd6419a2fa0b57a69998e28b1e79a26e32c"
+        }
+      ]
+    },
+    {
+      "original": "RESULTADOS_SUPERTEST19_v1_1.txt",
+      "bytes": 29028,
+      "sha256": "dac6e6490640793b830a351dd02021d4d44847af83b2c43583b3fc9cab2a9d43",
+      "ruta_publica": "forja/historico/forja19/RESULTADOS_SUPERTEST19_v1_1.txt"
+    },
+    {
+      "original": "SHA256SUMS.txt",
+      "bytes": 304,
+      "sha256": "ebfc9f6611e6e05db226818adce2e4c951eefde68ac83100a3f15e4aed72f50f",
+      "ruta_publica": "forja/historico/forja19/SHA256SUMS.txt"
+    },
+    {
+      "original": "SUPERTEST_FORJA19_AGIO_v1_1.py",
+      "bytes": 25723,
+      "sha256": "365318517043f4a877b9b4e5c3108a884e18344e79b6f89f2cfa4f7058871585",
+      "ruta_publica": "forja/historico/forja19/SUPERTEST_FORJA19_AGIO_v1_1.py"
+    },
+    {
+      "original": "ideas_mejoras_para_ayudar_a_Eunoia_Forja20(31).txt",
+      "bytes": 221533,
+      "sha256": "0d2c2dea2d8f010e40fa60323204608cf6debcff6b0227952dd44cbccc4308af",
+      "ruta_publica": "experimentos/experimento_19/planes_forja20/ideas_mejoras_para_ayudar_a_Eunoia_Forja20(31).txt"
+    },
+    {
+      "original": "logsenygpqaparaAyoepochsforja19.txt",
+      "bytes": 702746,
+      "sha256": "b7d30f326012bd60720dc2f59340013e085ae86fe26ac612fb04ba2077c1b724",
+      "ruta_publica": "experimentos/experimento_19/logsenygpqaparaAyoepochsforja19.txt"
+    }
+  ],
+  "copias_de_lectura": "Los dos informes en auditoria_cierre son miembros idénticos de ambos paquetes de auditoría conservados; no son dos auditorías independientes.",
+  "observacion": "No se recibieron diarios completos de eventos/Camino, pesos ni CSV originales GPQA. Los paquetes ZIP son propuestas/auditorías históricas, no ejecución de Forja20. No se ejecutó código histórico."
+}

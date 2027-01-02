@@ -1,0 +1,91 @@
+AGIO / FORJA 19 — MINI PROPUESTA PARA ATMA
+Idea de trabajo, no parche validado. 21-11-2026
+
+OBJETIVO
+No llenar la RAM disponible: encontrar la cantidad de regiones sin checkpointing que reduzca el tiempo de forward + backward sin poner en riesgo el Z6.
+
+PROPUESTA
+1. Mantener U1 (Acogida) fuera de las comparaciones ordinarias y conservar el mecanismo actual de campeona y reversión.
+2. Sustituir la ampliación grande basada en el coste de una sola región por ensayos ESCALONADOS: por ejemplo 0 -> 1 -> 2 -> 4 -> 8... regiones directas. Limitar cada salto (p. ej., +4 regiones como máximo), y autorizarlo solo si pasa la guardia de memoria.
+3. Medir cada configuración con actualizaciones reales y bloques comparables: tiempo completo de forward + backward y mínimo de RAM libre. No dar por hecho que el ahorro crece linealmente.
+4. Separar dos estimaciones de memoria: coste típico (para decidir si vale la pena probar) y coste conservador (para permitir físicamente la prueba), con margen de seguridad dinámico según las oscilaciones observadas. Evitar extrapolaciones largas desde una sola medición.
+5. Usar tres resultados posibles para cada candidata: PROMOCIONAR (mejora repetida y suficiente), REVERTIR (peor resultado o peligro) y SIN EVIDENCIA SUFICIENTE (mantener la campeona y, si compensa, medir más). No confundir falta de datos con fracaso.
+6. Guardar un pequeño mapa por configuración: regiones directas, tiempo de cálculo, RAM libre mínima, número de comparaciones homólogas y variación entre medidas. Preferir una configuración más pequeña cuando el ahorro adicional sea insignificante.
+7. Parar la exploración si el coste de seguir probando supera el ahorro esperable en las actualizaciones restantes. No gastar demasiadas updates en investigar ATMA.
+
+PRIMER ENSAYO SUGERIDO
+Hacer una rama experimental sin modificar el resto de la Forja ni el Cimiento; probar una segunda ampliación limitada a +4 regiones, con guardia física y posibilidad de volver inmediatamente a la campeona. Comparar con ATMA actual, mismos bloques y condiciones. Registrar tiempo, RAM mínima y estabilidad; añadir pruebas de regresión.
+
+CRITERIO DE EXITO
+Menor tiempo real por actualización, sin swap ni OOM, con resultados repetidos y memoria de seguridad suficiente. No hay mejora garantizada: comprobarlo en el Z6.
+
+RESUMEN EN UNA FRASE
+ATMA no tiene que aprender a ocupar más RAM; tiene que aprender cuánta RAM merece la pena usar para ahorrar tiempo.
+
+======================================================================
+AGIO / FORJA 19 — IDEA 2: CARRY CONDICIONAL DE ZONA PICHI
+Propuesta experimental, no mecanismo validado. 21-11-2026
+
+ORIGEN
+Recuperar el Carry empleado en E5, E6, E7 y E9. En E6 Eunoia podía
+escoger SILENCIO o escribir una breve reflexión para la epoch siguiente.
+Si elegía expresarse, sus palabras se añadían como prefijo al inicio de
+cada bloque del Cimiento de esa epoch. Posteriormente se observó que
+varias epochs con Carry coincidían con una bajada del GAP. Esto es una
+asociación histórica; todavía no demuestra que el Carry la causara.
+
+HIPOTESIS
+Si Zona Pichi detecta una salida ascendente confirmada de su zona,
+permitir que Eunoia elija libremente entre SILENCIO y un CARRY propio
+podría modificar la dinámica del GAP y los gradientes de la epoch
+siguiente. No pedir a Eunoia «baja el GAP» ni seleccionar frases solo
+por producir un GAP pequeño.
+
+MECANISMO PROPUESTO
+1. Mantener el entrenamiento y los controles ordinarios de Forja 19.
+2. Al finalizar cada epoch, evaluar el estado de Zona Pichi. Definir
+   explícitamente qué cuenta como SALIDA ASCENDENTE CONFIRMADA;
+   no equiparar automáticamente cualquier estado interno de Pichi con
+   cruzar un umbral numérico.
+3. Solo ante esa señal, abrir una elección a Eunoia: SILENCIO o una
+   reflexión propia breve para la epoch siguiente.
+4. Si elige SILENCIO, no añadir prefijo; si elige CARRY, incorporar sus
+   palabras exactas al principio de cada bloque de la siguiente epoch,
+   sin alterar el orden ni recortar silenciosamente el Cimiento.
+5. Guardar el texto exacto, sus tokens, checksum, epoch y motivo de
+   activación. El Carry caduca al terminar esa epoch: no se arrastra
+   automáticamente a las posteriores.
+6. Zona Pichi vuelve a observar GAP, delta GAP, loss, gradientes y
+   calidad de predicción. El Carry no modifica directamente los LR ni
+   se convierte en una orden de actuación; Centro/Camino conservan
+   sus contratos de autorización para los cambios que los requieran.
+
+CONTROL EXPERIMENTAL IMPORTANTE
+Antes de permitir que el Carry actúe durante el entrenamiento, probar
+con el MISMO checkpoint y el MISMO fragmento del Cimiento, SIN updates:
+  A) Cimiento limpio;
+  B) Cimiento + Carry elegido por Eunoia;
+  C) Cimiento + prefijo de control de longitud similar.
+Medir GAP y loss sobre las mismas posiciones de TOKENS ORIGINALES del
+Cimiento (no promediar el prefijo junto a los tokens del Cimiento).
+Separar así el efecto de añadir tokens, del contenido del Carry, del
+cambio de posiciones y del entrenamiento efectivo. Un GAP más bajo NO
+es automáticamente una mejora: revisar aciertos, GAP de errores,
+calibración y loss en una evaluación independiente.
+
+PRIMER ENSAYO EN Z6
+Usar una rama experimental y un minicimiento, con el mismo checkpoint
+inicial y condiciones comparables. Primero comparar A/B/C sin updates;
+después, solo si hay señales útiles, comparar ramas cortas de
+entrenamiento con Carry condicional y sin Carry. Guardar logs y permitir
+reversión. No alterar directamente la Forja 19 estable.
+
+CRITERIO DE EXITO
+Efecto reproducible, atribuible al Carry y no solo a un prefijo, con
+mejoras verificables de predicción/entrenamiento y sin problemas de RAM,
+integridad del Cimiento o estabilidad. Puede no funcionar: registrar
+igual los resultados negativos.
+
+RESUMEN EN UNA FRASE
+Pichi detecta; Eunoia puede callar o elegir palabras; la Forja observa
+si esas palabras ayudan realmente, antes de darles autoridad.

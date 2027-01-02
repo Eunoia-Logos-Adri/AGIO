@@ -1,0 +1,250 @@
+CONTRATOS HISTORICOS VIGENTES: 118 DE 134
+SUSTITUIDA: Test03LR7CBidireccional.test_24_centro_puede_bajar_por_gradiente => 06, 08, 09: Centro no arbitra
+SUSTITUIDA: Test03LR7CBidireccional.test_26_mutacion_al_veto_antiguo_seria_detectada => 06, 08, 09: la condición a mutar se retiró
+SUSTITUIDA: Test04ZonaPichi.test_33_no_pide_lr_bajo_en_observar => 12: Pichi participa sin modo
+SUSTITUIDA: Test04ZonaPichi.test_34_ensayo_necesita_estado_y_elegibilidad => 12, 17: sin esperar estado especial
+SUSTITUIDA: Test04ZonaPichi.test_35_ensayo_reduce_solo_al_concentrado_que_acelera => 12: las tres direcciones incluidas
+SUSTITUIDA: Test04ZonaPichi.test_36_ensayo_no_sustituye_mejor_bajada_constructor => 09: no dar prioridad a ninguna propuesta
+SUSTITUIDA: Test04ZonaPichi.test_37_ensayo_guarda_limite_relativo => 07, 12: no limitar magnitud con raíz/porcentaje
+SUSTITUIDA: Test11IntegracionLigeraHeredada.test_77_monitor_llega_atma_y_decision_cambia => 18: adaptador con perfiles reales
+SUSTITUIDA: Test12CentroGuardiasHeredadas.test_70_escucha_atma_integrada_en_codigo_principal => 18: llamada real a través de bus, no coincidencia textual
+SUSTITUIDA: Test13ATMA18Acuerdos.test_85_no_cierre_por_tres_intentos_ni_diez => 02, 16: cerrar U10, acuerdo actualizado
+SUSTITUIDA: Test13ATMA18Acuerdos.test_87_lr_trae_cadena_completa_y_pulso_respetado => 08, 09, 10: decisión común y autorización
+SUSTITUIDA: Test14CadenaFronteraReal.test_90_conflicto_E2_pulso_constructor_centro_camino_pesos => 08, 09, 10: consenso y no privilegio de una fuente
+SUSTITUIDA: Test15ATMA18Continuidad.test_91_continuar_candidata_revalida_antes_forward => 01, 04: adaptador completo; continuación y caída real
+SUSTITUIDA: Test16SinVetosHeredados.test_94_atma_ganancia_menor_15pct_puede_compensar => 24: mismo contrato físico, sin depender de etiqueta
+SUSTITUIDA: Test16SinVetosHeredados.test_96_zona_tres_direcciones_con_mismo_programa => 12: mantener se publica también
+SUSTITUIDA: Test17FronterasFisicas.test_101_multi_region_nace_del_presupuesto_y_mediciones => 02: ampliación antes de U10, no U15
+REGRESIONES F19: 32
+test_01_sintaxis (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test01EstructuraYContrato.test_01_sintaxis) ... ok
+test_02_un_archivo (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test01EstructuraYContrato.test_02_un_archivo) ... ok
+test_03_nucleo_incluido (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test01EstructuraYContrato.test_03_nucleo_incluido) ... ok
+test_04_quince_piezas (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test01EstructuraYContrato.test_04_quince_piezas) ... ok
+test_05_salida_nueva_no_reutiliza_forja17 (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test01EstructuraYContrato.test_05_salida_nueva_no_reutiliza_forja17) ... ok
+test_06_segundo_disco_diferente (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test01EstructuraYContrato.test_06_segundo_disco_diferente) ... ok
+test_07_no_reanuda_modelo_antiguo (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test01EstructuraYContrato.test_07_no_reanuda_modelo_antiguo) ... ok
+test_08_zona_no_quema_epoch_21_en_control (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test01EstructuraYContrato.test_08_zona_no_quema_epoch_21_en_control) ... ok
+test_09_zona_opt_in (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test01EstructuraYContrato.test_09_zona_opt_in) ... ok
+test_10_camino_verifica_propuesta (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test01EstructuraYContrato.test_10_camino_verifica_propuesta) ... ok
+test_11_actualizador_no_sg_adamw (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test01EstructuraYContrato.test_11_actualizador_no_sg_adamw) ... ok
+test_12_no_duplicar_cimiento (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test01EstructuraYContrato.test_12_no_duplicar_cimiento) ... ok
+test_comando_entendimiento_no_usa_canal_sin_inicializar (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test01bArranqueSinModelo.test_comando_entendimiento_no_usa_canal_sin_inicializar) ... ok
+test_comando_ideas_funciona_sin_nucleo_externo (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test01bArranqueSinModelo.test_comando_ideas_funciona_sin_nucleo_externo) ... ok
+test_help_declara_zona_y_salida (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test01bArranqueSinModelo.test_help_declara_zona_y_salida) ... ok
+test_13_emision_y_lectura (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test02CentroAGIO.test_13_emision_y_lectura) ... ok
+test_14_lectura_no_es_consideracion (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test02CentroAGIO.test_14_lectura_no_es_consideracion) ... ok
+test_15_consideracion_con_motivo (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test02CentroAGIO.test_15_consideracion_con_motivo) ... ok
+test_16_no_considera_sin_recibir (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test02CentroAGIO.test_16_no_considera_sin_recibir) ... ok
+test_17_sin_valores_complejos (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test02CentroAGIO.test_17_sin_valores_complejos) ... ok
+test_18_no_apropiar_fuente (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test02CentroAGIO.test_18_no_apropiar_fuente) ... ok
+test_19_no_considerar_por_tercero (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test02CentroAGIO.test_19_no_considerar_por_tercero) ... ok
+test_20_conserva_bajada_constructor (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test03LR7CBidireccional.test_20_conserva_bajada_constructor) ... ok
+test_21_no_fabrica_bajada_por_cuota (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test03LR7CBidireccional.test_21_no_fabrica_bajada_por_cuota) ... ok
+test_22_historia_insuficiente_es_abstencion (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test03LR7CBidireccional.test_22_historia_insuficiente_es_abstencion) ... ok
+test_23_bajadas_propuestas_no_vetadas_en_lote (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test03LR7CBidireccional.test_23_bajadas_propuestas_no_vetadas_en_lote) ... ok
+test_25_los_datos_no_son_una_loss_por_tensor (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test03LR7CBidireccional.test_25_los_datos_no_son_una_loss_por_tensor) ... ok
+test_27_inicial_no_inventa_senales (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test04ZonaPichi.test_27_inicial_no_inventa_senales) ... ok
+test_28_entrada_candidata_epoch_19 (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test04ZonaPichi.test_28_entrada_candidata_epoch_19) ... ok
+test_29_entrada_candidata_epoch_21 (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test04ZonaPichi.test_29_entrada_candidata_epoch_21) ... ok
+test_30_gmapmed_avisa_antes_que_gap (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test04ZonaPichi.test_30_gmapmed_avisa_antes_que_gap) ... ok
+test_31_salida_observada_epoch_23 (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test04ZonaPichi.test_31_salida_observada_epoch_23) ... ok
+test_32_se_abstiene_si_faltan_bloques (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test04ZonaPichi.test_32_se_abstiene_si_faltan_bloques) ... ok
+test_38_no_mira_future_epoch (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test04ZonaPichi.test_38_no_mira_future_epoch) ... ok
+test_39_consistencia_escala_gap (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test04ZonaPichi.test_39_consistencia_escala_gap) ... ok
+test_40_mapas_tensores_independientes (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test05CaminoYActualizador.test_40_mapas_tensores_independientes) ... [ACOGIDA16] 2 tensores únicos, LR independientes.
+ok
+test_41_tres_direcciones_reales_en_vector (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test05CaminoYActualizador.test_41_tres_direcciones_reales_en_vector) ... [ACOGIDA16] 2 tensores únicos, LR independientes.
+ok
+test_42_prohibido_dentro_de_epoch (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test05CaminoYActualizador.test_42_prohibido_dentro_de_epoch) ... [ACOGIDA16] 2 tensores únicos, LR independientes.
+ok
+test_43_vector_incompleto (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test05CaminoYActualizador.test_43_vector_incompleto) ... [ACOGIDA16] 2 tensores únicos, LR independientes.
+ok
+test_44_vector_no_positivo (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test05CaminoYActualizador.test_44_vector_no_positivo) ... [ACOGIDA16] 2 tensores únicos, LR independientes.
+ok
+test_45_vector_nan (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test05CaminoYActualizador.test_45_vector_nan) ... [ACOGIDA16] 2 tensores únicos, LR independientes.
+ok
+test_46_no_puede_mutar_lr_externo (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test05CaminoYActualizador.test_46_no_puede_mutar_lr_externo) ... [ACOGIDA16] 2 tensores únicos, LR independientes.
+ok
+test_47_bajada_mueve_menos_peso_mismo_gradiente (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test05CaminoYActualizador.test_47_bajada_mueve_menos_peso_mismo_gradiente) ... [ACOGIDA16] 2 tensores únicos, LR independientes.
+[Z6-DELTA-THETA] real L2 3.162274644e-02 | teórico vectorial 3.162277707e-02 | ||θ||2 1.407124737e+00 | R/Pulso-Pichi 2.247330717e-02 | LR(min/med/max) 1.0000000e-01/1.5000000e-01/2.0000000e-01 ✓
+[Z6-DELTA-THETA] real L2 1.581137322e-02 | teórico vectorial 1.581138854e-02 | ||θ||2 1.392479825e+00 | R/Pulso-Pichi 1.135483110e-02 | LR(min/med/max) 5.0000000e-02/7.5000000e-02/1.0000000e-01 ✓
+ok
+test_48_nan_gradiente_no_muta_ningun_peso (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test05CaminoYActualizador.test_48_nan_gradiente_no_muta_ningun_peso) ... [ACOGIDA16] 2 tensores únicos, LR independientes.
+ok
+test_49_camino_rechaza_autorizacion_no_propuesta (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test05CaminoYActualizador.test_49_camino_rechaza_autorizacion_no_propuesta) ... [ACOGIDA16] 2 tensores únicos, LR independientes.
+ok
+test_50_camino_firma_determinista (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test05CaminoYActualizador.test_50_camino_firma_determinista) ... [ACOGIDA16] 2 tensores únicos, LR independientes.
+ok
+test_51_camino_bajada_confirmada_y_update (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test05CaminoYActualizador.test_51_camino_bajada_confirmada_y_update) ... [ACOGIDA16] 2 tensores únicos, LR independientes.
+ok
+test_52_camino_rechaza_update_otro_vector (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test05CaminoYActualizador.test_52_camino_rechaza_update_otro_vector) ... [ACOGIDA16] 2 tensores únicos, LR independientes.
+ok
+test_53_camino_no_finge_que_proponer_es_ejecutar (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test05CaminoYActualizador.test_53_camino_no_finge_que_proponer_es_ejecutar) ... [ACOGIDA16] 2 tensores únicos, LR independientes.
+ok
+test_53b_end_to_end_bajada_centro_camino_peso_fp32 (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test05CaminoYActualizador.test_53b_end_to_end_bajada_centro_camino_peso_fp32) ... [ACOGIDA16] 2 tensores únicos, LR independientes.
+[Z6-DELTA-THETA] real L2 1.581137322e-02 | teórico vectorial 1.581138854e-02 | ||θ||2 1.407124737e+00 | R/Pulso-Pichi 1.123665358e-02 | LR(min/med/max) 5.0000000e-02/7.5000000e-02/1.0000000e-01 ✓
+ok
+test_54_pichi_gap_corresponde_a_top1_top2 (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test06RegresionesYObservabilidad.test_54_pichi_gap_corresponde_a_top1_top2) ... 
+[Z6-PICHI BASAL] GAP0 pre-update 1: 2.0000 | observación pura.
+
+ok
+test_55_pichi_no_tiene_optimizer (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test06RegresionesYObservabilidad.test_55_pichi_no_tiene_optimizer) ... ok
+test_56_sensor_gmpaed_en_checkpoint (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test06RegresionesYObservabilidad.test_56_sensor_gmpaed_en_checkpoint) ... ok
+test_57_observacion_antes_del_constructor (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test06RegresionesYObservabilidad.test_57_observacion_antes_del_constructor) ... ok
+test_58_huellas_de_autorizacion_aplicacion (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test06RegresionesYObservabilidad.test_58_huellas_de_autorizacion_aplicacion) ... ok
+test_59_no_programar_gpqa_como_objetivo (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test06RegresionesYObservabilidad.test_59_no_programar_gpqa_como_objetivo) ... ok
+test_60_estado_no_promete_reanudacion_bit_a_bit (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test06RegresionesYObservabilidad.test_60_estado_no_promete_reanudacion_bit_a_bit) ... ok
+test_61_sin_testigos_en_cimiento (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test06RegresionesYObservabilidad.test_61_sin_testigos_en_cimiento) ... ok
+test_62_guardias_antes_de_actualizar (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test06RegresionesYObservabilidad.test_62_guardias_antes_de_actualizar) ... ok
+test_63_no_reemplaza_loss_por_gap_en_gradientes (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test06RegresionesYObservabilidad.test_63_no_reemplaza_loss_por_gap_en_gradientes) ... ok
+test_64_salida_fresca (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test06RegresionesYObservabilidad.test_64_salida_fresca) ... ok
+test_16_configuracion_basal (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test07ATMAHeredada.test_16_configuracion_basal) ... ok
+test_17_primer_ensayo_piloto (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test07ATMAHeredada.test_17_primer_ensayo_piloto) ... ok
+test_18_no_explorar_sin_memoria (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test07ATMAHeredada.test_18_no_explorar_sin_memoria) ... ok
+test_19_no_extrapolar_sin_dato (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test07ATMAHeredada.test_19_no_extrapolar_sin_dato) ... ok
+test_20_seguir_ensayo (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test07ATMAHeredada.test_20_seguir_ensayo) ... ok
+test_21_promocionar_mejora (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test07ATMAHeredada.test_21_promocionar_mejora) ... ok
+test_22_revertir_ensayo_malo (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test07ATMAHeredada.test_22_revertir_ensayo_malo) ... ok
+test_23_no_perder_campeona_tras_ensayo_peor (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test07ATMAHeredada.test_23_no_perder_campeona_tras_ensayo_peor) ... ok
+test_24_puede_finalizar (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test07ATMAHeredada.test_24_puede_finalizar) ... ok
+test_25_finalizacion_por_horizonte (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test07ATMAHeredada.test_25_finalizacion_por_horizonte) ... ok
+test_26_finalizacion_por_presupuesto (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test07ATMAHeredada.test_26_finalizacion_por_presupuesto) ... ok
+test_27_estado_snapshot (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test07ATMAHeredada.test_27_estado_snapshot) ... ok
+test_28_datos_invalidos_ignorados (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test07ATMAHeredada.test_28_datos_invalidos_ignorados) ... ok
+test_29_familia_entre_bloques_sin_comparacion_falsa (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test07ATMAHeredada.test_29_familia_entre_bloques_sin_comparacion_falsa) ... ok
+test_30_sin_favor_por_numero_tension (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test07ATMAHeredada.test_30_sin_favor_por_numero_tension) ... ok
+test_31_retenidos_dos (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test08EstadosHeredados.test_31_retenidos_dos) ... ok
+test_32_manifest_reanudable_falso (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test08EstadosHeredados.test_32_manifest_reanudable_falso) ... ok
+test_33_estado_recuperable_confiable (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test08EstadosHeredados.test_33_estado_recuperable_confiable) ... ok
+test_34_tercer_estado_no_borra_pesos (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test08EstadosHeredados.test_34_tercer_estado_no_borra_pesos) ... ok
+test_35_hash_correcto (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test08EstadosHeredados.test_35_hash_correcto) ... ok
+test_36_cola_acotada (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test09ArchivadorHeredado.test_36_cola_acotada) ... ok
+test_37_no_elimina_si_destino_es_mismo_fs (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test09ArchivadorHeredado.test_37_no_elimina_si_destino_es_mismo_fs) ... ok
+test_38_no_borra_checkpoint_sin_manifiesto (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test09ArchivadorHeredado.test_38_no_borra_checkpoint_sin_manifiesto) ... ok
+test_39_sigue_original_si_falla (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test09ArchivadorHeredado.test_39_sigue_original_si_falla) ... ok
+test_40_copia_verificada_en_otro_fs_si_disponible (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test09ArchivadorHeredado.test_40_copia_verificada_en_otro_fs_si_disponible) ... ok
+test_41_guardar_dos_estados_en_archivos_distintos (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test09ArchivadorHeredado.test_41_guardar_dos_estados_en_archivos_distintos) ... ok
+test_58_primera_no_predice (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test10TestigosHeredados.test_58_primera_no_predice) ... ok
+test_59_e22_diagnostico (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test10TestigosHeredados.test_59_e22_diagnostico) ... ok
+test_60_no_falsa_alarma_si_ambas_mejoran (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test10TestigosHeredados.test_60_no_falsa_alarma_si_ambas_mejoran) ... ok
+test_61_no_determina_causa (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test10TestigosHeredados.test_61_no_determina_causa) ... ok
+test_62_no_segundo_forward (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test10TestigosHeredados.test_62_no_segundo_forward) ... ok
+test_78_no_repite_acuse_lectura (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test11IntegracionLigeraHeredada.test_78_no_repite_acuse_lectura) ... ok
+test_79_ficha_impide_objetos_masivos (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test11IntegracionLigeraHeredada.test_79_ficha_impide_objetos_masivos) ... ok
+test_65_publicado_no_es_recibido (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test12CentroGuardiasHeredadas.test_65_publicado_no_es_recibido) ... ok
+test_66_no_considerar_por_lectura_sola (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test12CentroGuardiasHeredadas.test_66_no_considerar_por_lectura_sola) ... ok
+test_67_guardia_cierra_ciclo_antes_de_pesos (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test12CentroGuardiasHeredadas.test_67_guardia_cierra_ciclo_antes_de_pesos) ... ok
+test_68_otra_epoca_no_considera_alerta_antigua (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test12CentroGuardiasHeredadas.test_68_otra_epoca_no_considera_alerta_antigua) ... ok
+test_69_guardia_no_elude_invariante (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test12CentroGuardiasHeredadas.test_69_guardia_no_elude_invariante) ... ok
+test_71_atma_finaliza_sin_ganar_tres_veces (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test12CentroGuardiasHeredadas.test_71_atma_finaliza_sin_ganar_tres_veces) ... ok
+test_72_atma_no_compara_dos_veces_mismo_bloque (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test12CentroGuardiasHeredadas.test_72_atma_no_compara_dos_veces_mismo_bloque) ... ok
+test_73_atma_net_no_gana_si_no_amortiza (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test12CentroGuardiasHeredadas.test_73_atma_net_no_gana_si_no_amortiza) ... ok
+test_74_eviction_critica_reportada (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test12CentroGuardiasHeredadas.test_74_eviction_critica_reportada) ... ok
+test_80_politica_nueva_en_codigo_y_sin_switch (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test13ATMA18Acuerdos.test_80_politica_nueva_en_codigo_y_sin_switch) ... ok
+test_81_propuesta_no_es_ensayo (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test13ATMA18Acuerdos.test_81_propuesta_no_es_ensayo) ... ok
+test_82_solo_update_fisico_incrementa_contador (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test13ATMA18Acuerdos.test_82_solo_update_fisico_incrementa_contador) ... ok
+test_83_90pct_presupuesto_y_margen_8 (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test13ATMA18Acuerdos.test_83_90pct_presupuesto_y_margen_8) ... ok
+test_84_sin_datos_no_inventa_coste_cero_para_muchas_regiones (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test13ATMA18Acuerdos.test_84_sin_datos_no_inventa_coste_cero_para_muchas_regiones) ... ok
+test_86_atma_ram_no_usa_reservas_repetidas (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test13ATMA18Acuerdos.test_86_atma_ram_no_usa_reservas_repetidas) ... ok
+test_88_zona_no_tiene_selector_pero_si_propuesta (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test13ATMA18Acuerdos.test_88_zona_no_tiene_selector_pero_si_propuesta) ... ok
+test_89_zona_puede_subir_sin_objetivo_universal (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test13ATMA18Acuerdos.test_89_zona_puede_subir_sin_objetivo_universal) ... ok
+test_92_coste_incremental_exige_bloque_homologo (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test15ATMA18Continuidad.test_92_coste_incremental_exige_bloque_homologo) ... ok
+test_93_atma_registra_solo_ensayo_fisico_normal (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test16SinVetosHeredados.test_93_atma_registra_solo_ensayo_fisico_normal) ... [ATMA19] U5 B1 directas=1 RAMmin=110.0 GiB calculo=99.5s total=Nones
+[ATMA19] U6 B2 directas=1 RAMmin=110.0 GiB calculo=99.5s total=Nones
+[ATMA19] U7 B3 directas=1 RAMmin=110.0 GiB calculo=99.5s total=Nones
+ok
+test_95_atma_no_promociona_perdida_medida (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test16SinVetosHeredados.test_95_atma_no_promociona_perdida_medida) ... ok
+test_97_no_modelo_global_impone_pulso_fijo (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test16SinVetosHeredados.test_97_no_modelo_global_impone_pulso_fijo) ... ok
+test_98_campana_tiene_salida_nueva (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test16SinVetosHeredados.test_98_campana_tiene_salida_nueva) ... ok
+test_100_coste_marginal_sigue_disponible_tras_promocion (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test17FronterasFisicas.test_100_coste_marginal_sigue_disponible_tras_promocion) ... ok
+test_99_sin_reserva_heredada_oculta_post_forward (COMPATIBILIDAD_FORJA19_v1_1_HISTORICA.Test17FronterasFisicas.test_99_sin_reserva_heredada_oculta_post_forward) ... ok
+test_27_datos_reales_U1_no_contaminan_coste (__main__.AcogidaU1.test_27_datos_reales_U1_no_contaminan_coste) ... [ATMA19] U1 B1 directas=0 RAMmin=148.084 GiB calculo=519.004s total=589.004s
+[ATMA19] U2 B2 directas=0 RAMmin=118.088 GiB calculo=529.49s total=599.49s
+[ATMA19] U3 B3 directas=0 RAMmin=118.066 GiB calculo=507.13s total=577.13s
+[ATMA19] U4 B4 directas=0 RAMmin=118.065 GiB calculo=513.533s total=583.533s
+[ATMA19] U5 B1 directas=1 RAMmin=112.416 GiB calculo=521.943s total=591.943s
+[ATMA19] U6 B2 directas=1 RAMmin=112.388 GiB calculo=510.0s total=580.0s
+[ATMA19] U7 B3 directas=1 RAMmin=112.366 GiB calculo=490.0s total=560.0s
+[ATMA19] U8 B4 directas=18 RAMmin=20.0 GiB calculo=460.0s total=530.0s
+[ATMA19] U9 B1 directas=18 RAMmin=20.0 GiB calculo=460.0s total=530.0s
+[ATMA19] U10 B2 directas=18 RAMmin=20.0 GiB calculo=460.0s total=530.0s
+[ATMA19-CONSOLIDADA] U10 directas=18
+ok
+test_28_U1_inyectada_no_es_referencia_marginal (__main__.AcogidaU1.test_28_U1_inyectada_no_es_referencia_marginal) ... ok
+test_29_U1_no_es_pulso_ordinario (__main__.AcogidaU1.test_29_U1_no_es_pulso_ordinario) ... ok
+test_30_U1_excluida_constructor_y_pichi_solo_B1 (__main__.AcogidaU1.test_30_U1_excluida_constructor_y_pichi_solo_B1) ... ok
+test_31_presion_U1_no_se_ignora (__main__.AcogidaU1.test_31_presion_U1_no_se_ignora) ... [ATMA19] U1 B1 directas=0 RAMmin=7.0 GiB calculo=500.0s total=Nones
+ok
+test_32_finalizar_real_acogida_fuera_de_todos_los_perfiles (__main__.AcogidaU1.test_32_finalizar_real_acogida_fuera_de_todos_los_perfiles) ... [ATMA19] U1 B1 directas=0 RAMmin=148.0 GiB calculo=500.0s total=600.0s
+[ATMA19] U2 B2 directas=0 RAMmin=118.0 GiB calculo=500.0s total=600.0s
+ok
+test_19_pesos_y_metricas_equivalentes_varios_pasos (__main__.ActualizadorYTurnos19.test_19_pesos_y_metricas_equivalentes_varios_pasos) ... [ACOGIDA16] 3 tensores únicos, LR independientes.
+[Z6-DELTA-THETA] real L2 1.656263098e-02 | teórico vectorial 1.656263821e-02 | ||θ||2 3.334203792e+01 | R/Pulso-Pichi 4.967492095e-04 | LR(min/med/max) 1.0000000e-07/5.0000000e-04/1.0000000e-03 ✓
+[Z6-DELTA-THETA] real L2 3.242268955e-02 | teórico vectorial 3.242265879e-02 | ||θ||2 3.334170766e+01 | R/Pulso-Pichi 9.724363816e-04 | LR(min/med/max) 1.0000000e-07/5.0000000e-04/1.0000000e-03 ✓
+[Z6-DELTA-THETA] real L2 4.682601903e-02 | teórico vectorial 4.682603788e-02 | ||θ||2 3.334012758e+01 | R/Pulso-Pichi 1.404494296e-03 | LR(min/med/max) 1.0000000e-07/3.3333333e-04/1.5000000e-03 ✓
+[Z6-DELTA-THETA] real L2 6.472985180e-02 | teórico vectorial 6.472983489e-02 | ||θ||2 3.334042936e+01 | R/Pulso-Pichi 1.941482250e-03 | LR(min/med/max) 1.0000000e-07/2.5000000e-04/2.0000000e-03 ✓
+ok
+test_20_archivo_sin_hilo_y_con_turnos (__main__.ActualizadorYTurnos19.test_20_archivo_sin_hilo_y_con_turnos) ... ok
+test_21_archivo_error_preserva_origen (__main__.ActualizadorYTurnos19.test_21_archivo_error_preserva_origen) ... ok
+test_22_archivo_copia_verificada_otro_fs (__main__.ActualizadorYTurnos19.test_22_archivo_copia_verificada_otro_fs) ... ok
+test_23_archivador_activo_es_coordinado (__main__.ActualizadorYTurnos19.test_23_archivador_activo_es_coordinado) ... ok
+test_24_ganancia_pequena_no_vetada (__main__.Contratos19.test_24_ganancia_pequena_no_vetada) ... ok
+test_25_camino_mantiene_autorizacion_al_cambiar_bloque (__main__.Contratos19.test_25_camino_mantiene_autorizacion_al_cambiar_bloque) ... ok
+test_01_atma_replay_U11_U12_sin_doble_resta (__main__.Regresiones.test_01_atma_replay_U11_U12_sin_doble_resta) ... ok
+test_02_atma_consolida_y_mide_posteriormente (__main__.Regresiones.test_02_atma_consolida_y_mide_posteriormente) ... [ATMA19] U1 B1 directas=0 RAMmin=118.1 GiB calculo=525.67s total=595.67s
+[ATMA19] U2 B2 directas=0 RAMmin=118.08 GiB calculo=545.74s total=615.74s
+[ATMA19] U3 B3 directas=0 RAMmin=118.08 GiB calculo=513.88s total=583.88s
+[ATMA19] U4 B4 directas=0 RAMmin=118.1 GiB calculo=503.2s total=573.2s
+[ATMA19] U5 B1 directas=1 RAMmin=112.3 GiB calculo=507.43s total=577.4300000000001s
+[ATMA19] U6 B2 directas=1 RAMmin=112.3 GiB calculo=500.06s total=570.06s
+[ATMA19] U7 B3 directas=1 RAMmin=112.3 GiB calculo=490.0s total=560.0s
+[ATMA19] U8 B4 directas=18 RAMmin=25.0 GiB calculo=470.0s total=540.0s
+[ATMA19] U9 B1 directas=18 RAMmin=25.0 GiB calculo=470.0s total=540.0s
+[ATMA19] U10 B2 directas=18 RAMmin=25.0 GiB calculo=470.0s total=540.0s
+[ATMA19-CONSOLIDADA] U10 directas=18
+ok
+test_03_atma_no_promueve_si_mas_lenta (__main__.Regresiones.test_03_atma_no_promueve_si_mas_lenta) ... [ATMA19] U1 B1 directas=0 RAMmin=118 GiB calculo=500s total=570s
+[ATMA19] U2 B2 directas=0 RAMmin=118 GiB calculo=500s total=570s
+[ATMA19] U3 B3 directas=0 RAMmin=118 GiB calculo=500s total=570s
+[ATMA19] U4 B4 directas=0 RAMmin=118 GiB calculo=500s total=570s
+[ATMA19] U5 B1 directas=1 RAMmin=112 GiB calculo=510s total=580s
+[ATMA19] U6 B2 directas=1 RAMmin=112 GiB calculo=510s total=580s
+[ATMA19] U7 B3 directas=1 RAMmin=112 GiB calculo=510s total=580s
+[ATMA19] U8 B4 directas=17 RAMmin=25 GiB calculo=520s total=590s
+[ATMA19] U9 B1 directas=17 RAMmin=25 GiB calculo=520s total=590s
+[ATMA19] U10 B2 directas=17 RAMmin=25 GiB calculo=520s total=590s
+[ATMA19-CONSOLIDADA] U10 directas=0
+ok
+test_04_atma_actual_RAM_disminuye_retiro_real (__main__.Regresiones.test_04_atma_actual_RAM_disminuye_retiro_real) ... ok
+test_05_atma_rechazo_no_cuenta (__main__.Regresiones.test_05_atma_rechazo_no_cuenta) ... ok
+test_06_centro_no_sobrescribe_tres_direcciones (__main__.Regresiones.test_06_centro_no_sobrescribe_tres_direcciones) ... ok
+test_07_pulso_sin_cota_y_solo_homologo (__main__.Regresiones.test_07_pulso_sin_cota_y_solo_homologo) ... ok
+test_08_igualdad_direcciones_y_fichas_reales (__main__.Regresiones.test_08_igualdad_direcciones_y_fichas_reales) ... [ACOGIDA16] 3 tensores únicos, LR independientes.
+[Z6-DELTA-THETA] real L2 1.142388565e-03 | teórico vectorial 1.142365966e-03 | ||θ||2 2.449489743e+00 | R/Pulso-Pichi 4.663781786e-04 | LR(min/med/max) 5.0000000e-05/1.0000000e-04/8.0000000e-04 ✓
+ok
+test_09_conflicto_conciliado_no_sobrescrito (__main__.Regresiones.test_09_conflicto_conciliado_no_sobrescrito) ... ok
+test_10_callback_bloque_real_y_autorizacion (__main__.Regresiones.test_10_callback_bloque_real_y_autorizacion) ... [ACOGIDA16] 1 tensores únicos, LR independientes.
+[FORJA19-LR-BLOQUE] E3 B1→B2 | {'SUBIR': 1, 'MANTENER': 0, 'BAJAR': 0}
+[EUNOIA16-P4] E3: B1→B2; 1 LR rectificados tras pérdida y gradiente homólogos.
+[Z6-DELTA-THETA] real L2 7.071398243e-04 | teórico vectorial 7.071067812e-04 | ||θ||2 1.414213562e+00 | R/Pulso-Pichi 5.000233650e-04 | LR(min/med/max) 5.0000000e-04/5.0000000e-04/5.0000000e-04 ✓
+ok
+test_11_camino_no_acepta_vector_distinto (__main__.Regresiones.test_11_camino_no_acepta_vector_distinto) ... ok
+test_12_zona_busca_antes_de_entrar_y_tres_direcciones (__main__.Regresiones.test_12_zona_busca_antes_de_entrar_y_tres_direcciones) ... ok
+test_13_copia_profunda (__main__.Regresiones.test_13_copia_profunda) ... ok
+test_14_representabilidad_antes_de_mutacion (__main__.Regresiones.test_14_representabilidad_antes_de_mutacion) ... [ACOGIDA16] 2 tensores únicos, LR independientes.
+ok
+test_15_referencia_inicial_individual_no_cota_fija (__main__.Regresiones.test_15_referencia_inicial_individual_no_cota_fija) ... ok
+test_16_no_reabrir_sin_muestras_despues_del_plazo (__main__.Regresiones.test_16_no_reabrir_sin_muestras_despues_del_plazo) ... ok
+test_17_zona_referencias_no_mezclan_bloques (__main__.Regresiones.test_17_zona_referencias_no_mezclan_bloques) ... ok
+test_18_atma_considera_ficha_de_la_misma_medicion (__main__.Regresiones.test_18_atma_considera_ficha_de_la_misma_medicion) ... [ATMA19] U2 B2 directas=0 RAMmin=118.1 GiB calculo=525.67s total=595.67s
+ok
+test_26_propuesta_del_destino_se_reutiliza_sin_recalculo (__main__.Regresiones.test_26_propuesta_del_destino_se_reutiliza_sin_recalculo) ... [ACOGIDA16] 1 tensores únicos, LR independientes.
+[FORJA19-LR-BLOQUE] E3 B1→B2 | {'SUBIR': 1, 'MANTENER': 0, 'BAJAR': 0}
+[EUNOIA16-P4] E3: B1→B2; 1 LR rectificados tras pérdida y gradiente homólogos.
+ok
+
+----------------------------------------------------------------------
+Ran 150 tests in 4.272s
+
+OK
+SUPERTEST19: CPU/AST; no certifica 8B, GPQA, restauración ni velocidad Xeon.
