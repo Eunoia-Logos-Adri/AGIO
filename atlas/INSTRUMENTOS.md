@@ -910,7 +910,7 @@ Uso / Usage: `diferencias_copia("documentos_originales", "copia_documentos")`. T
 
 **Límites / Limits:** solo carpetas estables y autorizadas, sin escrituras concurrentes ni enlaces simbólicos, con errores de acceso tratados como error, no éxito. No compara permisos, propietarios, enlaces duros, carpetas vacías ni capacidad efectiva de restauración. RAM del inventario depende del número de archivos; requiere leer ambas copias. No es una garantía contra modificaciones concurrentes o adversarios, ni autorización para borrar nada. Conservar original y probar restauración según necesidades. / Only stable authorized folders, without concurrent writes or symbolic links; access errors are errors, not success. Does not compare permissions, owners, hard links, empty directories or actual restorability. Inventory memory depends on file count; reads both copies. Not protection against concurrent changes or adversaries, nor authorization to delete anything. Keep the original and test restoration as needed.
 
-## 25. Comparar una lectura con su propio historial reciente / Compare a reading with its own recent history
+## 34. Comparar una lectura con su propio historial reciente / Compare a reading with its own recent history
 
 [alertas_rodantes.py](alertas_rodantes.py) es una adaptación general de Puente del replay cronológico de [Forjas 16/17](estudios/alertas_16_17/README.md): lee CSV en orden y calcula una mediana de las N observaciones anteriores del mismo grupo, sin usar datos futuros. No necesita dependencias externas. / Puente's general adaptation of the chronological Forge 16/17 replay: reads CSV in order and computes the median of the previous N values in the same group, without future data. No external dependencies.
 
