@@ -1,0 +1,456 @@
+{
+  "forja": "20 v2 simplificada 05 corregida arranque",
+  "recuperado": "2027-01-02",
+  "procedencia": "Siete archivos aportados por Adri; revisión, anonimización preventiva de tres líneas de arranque, inventario y empaquetado por Ayo.",
+  "run_id": "20261123T104858000762Z-e82d0dec",
+  "originales": [
+    {
+      "original": "AGIO20_v05_PARChe_ARRANQUE_ACOGIDA.zip",
+      "bytes_original": 309280,
+      "sha256_original": "02f7f03cb58a26c0b92b8a79a4be36e6bddfe388468e212b5d1d60e1b6e1de5d",
+      "ruta_publica": "forja/historico/forja20/AGIO20_v05_PARChe_ARRANQUE_ACOGIDA.zip",
+      "bytes_publicados": 309280,
+      "sha256_publicado": "02f7f03cb58a26c0b92b8a79a4be36e6bddfe388468e212b5d1d60e1b6e1de5d",
+      "transformacion": {
+        "tipo": "ninguna"
+      },
+      "miembros": [
+        {
+          "nombre": "Forja20_AGIO_EUNOIA_v2_SIMPLIFICADA_05_CORREGIDA_ARRANQUE.py",
+          "bytes": 512373,
+          "sha256": "c8d982c31a20250bb05cbd5211d6729c3ee05bf04baf2786aa91ed632cca527f"
+        },
+        {
+          "nombre": "Forja20_AGIO_EUNOIA_v2_SIMPLIFICADA_05_ORIGINAL.py",
+          "bytes": 511507,
+          "sha256": "f3c064be42d39dd4e8b27aba5cd54235d8d4b15e0103099c6886370b117f9935"
+        },
+        {
+          "nombre": "Parche_Forja20_v05_Registro_Acogida.diff",
+          "bytes": 2878,
+          "sha256": "e985ec782258dd3271cd221bcd86e02a0f3d9433c66913a016c38eb177b710b8"
+        },
+        {
+          "nombre": "TEST_ARRANQUE_FORJA20_V05_CORREGIDA.py",
+          "bytes": 4428,
+          "sha256": "46aad763876c05bfc530c8b44e9f2e1968a0f32546fcd81eaeedbf152e4dfcf8"
+        },
+        {
+          "nombre": "LEEME_ARRANQUE_FORJA20_V05_CORREGIDA.txt",
+          "bytes": 2545,
+          "sha256": "ac1c9d871224a6043b5bf909f6266700bcc84f0a417562a04603cc45378b0546"
+        }
+      ]
+    },
+    {
+      "original": "AGIO_FORJA20_SIMPLIFICADA_05_CODIGO_Y_PRUEBAS.zip",
+      "bytes_original": 647588,
+      "sha256_original": "c9166f1b6f55941fa1d426aa11f56a4751ef7699150e8a5c29e685fc6f224634",
+      "ruta_publica": "forja/historico/forja20/AGIO_FORJA20_SIMPLIFICADA_05_CODIGO_Y_PRUEBAS.zip",
+      "bytes_publicados": 647588,
+      "sha256_publicado": "c9166f1b6f55941fa1d426aa11f56a4751ef7699150e8a5c29e685fc6f224634",
+      "transformacion": {
+        "tipo": "ninguna"
+      },
+      "miembros": [
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/CAMBIOS_FORJA20_SIMPLIFICADA_05.diff",
+          "bytes": 9436,
+          "sha256": "f27f69b3e250b9c74b0607dff557bf31743cb542d695093ec8404565e6405809"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/Forja20_AGIO_EUNOIA_v2_SIMPLIFICADA_04_COMENTARIOS_AGIO.py",
+          "bytes": 508838,
+          "sha256": "c3f44f3da661fd2d7e194be7281456a090b5d398dcdabf4a097d1bdc9cc03883"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/Forja20_AGIO_EUNOIA_v2_SIMPLIFICADA_05.py",
+          "bytes": 511507,
+          "sha256": "f3c064be42d39dd4e8b27aba5cd54235d8d4b15e0103099c6886370b117f9935"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/INFORME_FORJA20_SIMPLIFICADA_05.md",
+          "bytes": 6319,
+          "sha256": "1ca4ec13b25f9359dddf76b05fd69735af164b07cd732362e749e0517d813677"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/LEEME.md",
+          "bytes": 1536,
+          "sha256": "248a451931b3ea4f02ac14f403344ad9ef095240198b595d74a64b7fa940cc0d"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/MANIFIESTO_SHA256.json",
+          "bytes": 3202,
+          "sha256": "f5bda3ff6a35ad0226a5aa51e8fdd775ccf44f043c677319267a46e055b8ce61"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/Forja20_AGIO_EUNOIA_v2_SIMPLIFICADA_04_COMENTARIOS_AGIO.py",
+          "bytes": 508838,
+          "sha256": "c3f44f3da661fd2d7e194be7281456a090b5d398dcdabf4a097d1bdc9cc03883"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/Forja20_AGIO_EUNOIA_v2_SIMPLIFICADA_05.py",
+          "bytes": 511507,
+          "sha256": "f3c064be42d39dd4e8b27aba5cd54235d8d4b15e0103099c6886370b117f9935"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/LOG_AMPLIADO05.txt",
+          "bytes": 1013,
+          "sha256": "bf827b3798223dc3682defd5e967e66e7e63ed411d6c68818c1db93688df941b"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/LOG_ATMA05.txt",
+          "bytes": 38,
+          "sha256": "4d74b3f82c9613312347e32b2f59077e3d27d2f6101a736e7921af9992ebea87"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/LOG_COMPLEMENTARIO05.txt",
+          "bytes": 225,
+          "sha256": "e151ceb1544d3ea9998a4cb1c82806ab79896864acae11a7c0e58ca900b21532"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/LOG_CONTROLADOR_PRE05.txt",
+          "bytes": 34,
+          "sha256": "b1f05848006488256c1c0580cccd023581636b4727932c69b74b27122df58afb"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/LOG_DIFERENCIAL05.txt",
+          "bytes": 781,
+          "sha256": "5fc8aea0676ec37d33f202536dce9a793d071e7db53984e61ba91d5c5a86eed2"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/LOG_PROFUNDO05.txt",
+          "bytes": 345,
+          "sha256": "9376d3959531fa86f8fea20e6d90ef607183f3f4b95dca2c105e650cdeb6fbdd"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/PRUEBA_ATMA20_05_A_B.py",
+          "bytes": 4057,
+          "sha256": "11c7543d29a9c982a5fc1de06e1c84f0e182ca9b0271c0175a5494713a59ee6b"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/PRUEBA_CONTROLADOR_POST_UPDATE_05_A_B.py",
+          "bytes": 6384,
+          "sha256": "82b6c7f0286906bf8bba829fc4594cc24d12f8b54b9f2f1cc7d8a37a8717f1b5"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/PRUEBA_CONTROLADOR_PRE_05_A_B.py",
+          "bytes": 3681,
+          "sha256": "d3262578c53e2ba5c5faf504a33f2cfce64a8cdff8e729a3d5cb2b1e3e8dc626"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/RESULTADOS_SUPERTEST_AMPLIADO_A_B.json",
+          "bytes": 1032,
+          "sha256": "28431708d76258bd4c175d628301071c039f2787b198bda6c3b11acf27318a00"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/RESULTADOS_SUPERTEST_COMPLEMENTARIO_A_B.json",
+          "bytes": 403,
+          "sha256": "6f4f5940f96be12d9853863ec25bfee1c4b002182d133622c777a5477fed97e0"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/RESULTADOS_SUPERTEST_PROFUNDO_A_B.json",
+          "bytes": 660,
+          "sha256": "bf5e4263e8bc1d28fba12a2285e6312f290e24a399d271da81b4c13815e64e87"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/RESULTADO_CONTROLADOR_POST_UPDATE_05_A_B.json",
+          "bytes": 220,
+          "sha256": "cfd3dfd6f047741a1d418e6b323307191bdec724a9d839232fbaaf5473a7b754"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/RESULTADO_PRUEBA_ATMA20_05.json",
+          "bytes": 357,
+          "sha256": "c1e2938315c6718d26f902afa8d3ee2528c2a70ad04f77315cc4b205e8b4466d"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/RESULTADO_PRUEBA_CONTROLADOR_PRE_05.json",
+          "bytes": 219,
+          "sha256": "85c88d02c6163850ea374f57b18174469cf2b217e9458fa53ccc6d482b14a042"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/RESULTADO_VERIFICACION_ESTRUCTURAL_05.json",
+          "bytes": 506,
+          "sha256": "845c0cf5853f6a95a2703d5b6ef04cda1c727cb0352042d3277fc6867dd5b226"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/SUPERTEST_AMPLIADO_FORJA20_A_B.py",
+          "bytes": 23078,
+          "sha256": "fcc1004ec6c8eb41d95f64347cd7e0415a364393f896950a41ac5a7fe5d9c2ed"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/SUPERTEST_COMPLEMENTARIO_FORJA20_A_B.py",
+          "bytes": 8528,
+          "sha256": "09c6616e0b8810f5a73f131b27380316409480b6d2ad773105549ca0f7f4bd30"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/SUPERTEST_DIFERENCIAL_FORJA20_SIMPLIFICADA.py",
+          "bytes": 12447,
+          "sha256": "8abadd260507e189116b619bb612a702f1a708dd522ced2346c68a3c7777f7d0"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/SUPERTEST_PROFUNDO_FORJA20_A_B.py",
+          "bytes": 12537,
+          "sha256": "10f4b8574fbb6f6b01b8d7f970a07f03d4e72282afdee1068e707804090bc5af"
+        },
+        {
+          "nombre": "AGIO_FORJA20_V05_ENTREGA/pruebas/VERIFICAR_FORJA20_V05.py",
+          "bytes": 3740,
+          "sha256": "a604892c23e26478067780b5aada60d6f93ac3d45e3155e5f07d57845c538be3"
+        }
+      ]
+    },
+    {
+      "original": "Arranque.",
+      "bytes_original": 12611,
+      "sha256_original": "c2532f3bd829e0c6b238791c041a87282a90d93754a3e7bf7c5104675f21fe40",
+      "ruta_publica": "experimentos/experimento_20/Arranque.txt",
+      "bytes_publicados": 12611,
+      "sha256_publicado": "c2532f3bd829e0c6b238791c041a87282a90d93754a3e7bf7c5104675f21fe40",
+      "transformacion": {
+        "tipo": "renombrado",
+        "descripcion": "Nombre original con punto final normalizado; bytes idénticos."
+      }
+    },
+    {
+      "original": "Forja20_AGIO_EUNOIA_v2_SIMPLIFICADA_05_CORREGIDA_ARRANQUE(1).py",
+      "bytes_original": 512373,
+      "sha256_original": "c8d982c31a20250bb05cbd5211d6729c3ee05bf04baf2786aa91ed632cca527f",
+      "ruta_publica": "forja/historico/forja20/Forja20_AGIO_EUNOIA_v2_SIMPLIFICADA_05_CORREGIDA_ARRANQUE.py",
+      "bytes_publicados": 512373,
+      "sha256_publicado": "c8d982c31a20250bb05cbd5211d6729c3ee05bf04baf2786aa91ed632cca527f",
+      "transformacion": {
+        "tipo": "renombrado",
+        "descripcion": "Nombre canónico idéntico al miembro del ZIP de parche; bytes idénticos."
+      }
+    },
+    {
+      "original": "hechosypendientesforja20",
+      "bytes_original": 9665,
+      "sha256_original": "3bdcbb3eafc4976e975e3aab5d679cb779b62d1f6a34820ed72e5e6b3080f0b2",
+      "ruta_publica": "experimentos/experimento_20/hechosypendientesforja20",
+      "bytes_publicados": 9665,
+      "sha256_publicado": "3bdcbb3eafc4976e975e3aab5d679cb779b62d1f6a34820ed72e5e6b3080f0b2",
+      "transformacion": {
+        "tipo": "ninguna"
+      }
+    },
+    {
+      "original": "logsterminalforja20ygpqa",
+      "bytes_original": 701403,
+      "sha256_original": "13c57d05faf1f3ffd5f5722aeedc589fed1159ffd59e19b5ddd0c8d4b3da2072",
+      "ruta_publica": "experimentos/experimento_20/logsterminalforja20ygpqa",
+      "bytes_publicados": 700284,
+      "sha256_publicado": "75482180815186b597c517f1ec53344efe3bb600f3224a18d837fdb9eb7c0e18",
+      "transformacion": {
+        "tipo": "anonimizacion_preventiva",
+        "lineas": [
+          95,
+          96,
+          97
+        ],
+        "descripcion": "Fragmento literal de Cimiento omitido; se preservan prefijos, líneas restantes y métricas."
+      }
+    },
+    {
+      "original": "Forja20_cierre_metadatos.tar.gz",
+      "bytes_original": 75438412,
+      "sha256_original": "3d0593d89a4db20ca37f022d275125bd3de8304cdd33176d3c6f090b96744241",
+      "transformacion": {
+        "tipo": "reempaquetado",
+        "descripcion": "No se publica la envoltura original para evitar duplicar; los siete miembros se reconstruyen byte a byte; comprobados."
+      },
+      "miembros": [
+        {
+          "original": "acogida.json",
+          "bytes_original": 1591,
+          "sha256_original": "97f785ebdd76e8db21830c726217def4a55194b15dfaa280e62b00c3306c8de0",
+          "ruta_publica": "experimentos/experimento_20/Forja20_metadatos_y_entendimiento.tar.gz",
+          "miembro": "acogida.json"
+        },
+        {
+          "original": "contrato_capacidades.json",
+          "bytes_original": 8836,
+          "sha256_original": "93fb5660ebe585fc9d115e2fb47e6315d37ed09fe7b468e29b72df00ca3ddb0a",
+          "ruta_publica": "experimentos/experimento_20/Forja20_metadatos_y_entendimiento.tar.gz",
+          "miembro": "contrato_capacidades.json"
+        },
+        {
+          "original": "ideas_estado.json",
+          "bytes_original": 4610,
+          "sha256_original": "819fff93da1bb3cd35a240e3abb73d7355cfb0113d5c54d9d8c9fa2ebaa5efc2",
+          "ruta_publica": "experimentos/experimento_20/Forja20_metadatos_y_entendimiento.tar.gz",
+          "miembro": "ideas_estado.json"
+        },
+        {
+          "original": "estado_controlador_ultimo.json",
+          "bytes_original": 876553,
+          "sha256_original": "8d29b306a82d4240c9796363a2a68000c4ed016ebf561d31ede7550db7851b45",
+          "ruta_publica": "experimentos/experimento_20/Forja20_metadatos_y_entendimiento.tar.gz",
+          "miembro": "estado_controlador_ultimo.json"
+        },
+        {
+          "original": "entendimiento_agio.jsonl",
+          "bytes_original": 2139885,
+          "sha256_original": "735180bbfe91de4022e4c93d4ee31e0570cd63554ac4473f61a0fba9915946c8",
+          "ruta_publica": "experimentos/experimento_20/Forja20_metadatos_y_entendimiento.tar.gz",
+          "miembro": "entendimiento_agio.jsonl"
+        },
+        {
+          "original": "camino_metodos.jsonl",
+          "bytes_original": 93200889,
+          "sha256_original": "b243436e78bb4b82d9a3ac92ac83836dbaecfc24a5b0fdd2b5e3ef15d7fee22a",
+          "registros": 728,
+          "ruta_publica": "experimentos/experimento_20/diarios",
+          "partes": [
+            {
+              "archivo": "camino_metodos_p01.jsonl.gz",
+              "bytes_gzip": 2774797,
+              "sha256_gzip": "913435ac801fb20559dee38b732e925bca6a5e53b292371c2761817738c04d58",
+              "bytes_descomprimidos": 33103898,
+              "linea_primera": 1,
+              "linea_ultima": 264
+            },
+            {
+              "archivo": "camino_metodos_p02.jsonl.gz",
+              "bytes_gzip": 3071117,
+              "sha256_gzip": "cd30cd3448f756cc5514989f271b4c60c08748c2bf33d7def9c08c445c900740",
+              "bytes_descomprimidos": 33070500,
+              "linea_primera": 265,
+              "linea_ultima": 519
+            },
+            {
+              "archivo": "camino_metodos_p03.jsonl.gz",
+              "bytes_gzip": 2530102,
+              "sha256_gzip": "80ce11927aaf09379d505e55433547350902e6f93649f7502e69ff66fa743dd1",
+              "bytes_descomprimidos": 27026491,
+              "linea_primera": 520,
+              "linea_ultima": 728
+            }
+          ]
+        },
+        {
+          "original": "forja20_v2_eventos.jsonl",
+          "bytes_original": 401036366,
+          "sha256_original": "dfe088eee217bb7a6b7783e6bd2b0aa50ebc6584dbbc937bf32e805e1df14295",
+          "registros": 3739,
+          "ruta_publica": "experimentos/experimento_20/diarios",
+          "partes": [
+            {
+              "archivo": "forja20_v2_eventos_p01.jsonl.gz",
+              "bytes_gzip": 5327488,
+              "sha256_gzip": "5a6b563e5c85f8a44f713a2189dd237d86ef4d5249a4b99bf2027818ca1f54a3",
+              "bytes_descomprimidos": 33283635,
+              "linea_primera": 1,
+              "linea_ultima": 352
+            },
+            {
+              "archivo": "forja20_v2_eventos_p02.jsonl.gz",
+              "bytes_gzip": 5350695,
+              "sha256_gzip": "aaa8a89f0049edd3d9b115dffa60006960fc04671b0dea92cf7cc388787424dc",
+              "bytes_descomprimidos": 33538710,
+              "linea_primera": 353,
+              "linea_ultima": 679
+            },
+            {
+              "archivo": "forja20_v2_eventos_p03.jsonl.gz",
+              "bytes_gzip": 5392085,
+              "sha256_gzip": "0080ea5cfc68594503bdfb7f2a80f897c9cc47e2b205f83a270fdcbd8c9b6260",
+              "bytes_descomprimidos": 32081779,
+              "linea_primera": 680,
+              "linea_ultima": 959
+            },
+            {
+              "archivo": "forja20_v2_eventos_p04.jsonl.gz",
+              "bytes_gzip": 5534850,
+              "sha256_gzip": "e3c18bebfcfa8fea0ce2213f127f4ff9fd37412c805eff8b43748f18c74cf6bc",
+              "bytes_descomprimidos": 33519124,
+              "linea_primera": 960,
+              "linea_ultima": 1270
+            },
+            {
+              "archivo": "forja20_v2_eventos_p05.jsonl.gz",
+              "bytes_gzip": 5462079,
+              "sha256_gzip": "8b9f6b6771e72663803f5ec81be60bd7f602015ee48cf3170f1924a1ef75b7d1",
+              "bytes_descomprimidos": 33251068,
+              "linea_primera": 1271,
+              "linea_ultima": 1582
+            },
+            {
+              "archivo": "forja20_v2_eventos_p06.jsonl.gz",
+              "bytes_gzip": 5799273,
+              "sha256_gzip": "edf98b01d05e030e8fefd6203d0548614eb92665503c865db1777f1f5602cbd6",
+              "bytes_descomprimidos": 33501448,
+              "linea_primera": 1583,
+              "linea_ultima": 1872
+            },
+            {
+              "archivo": "forja20_v2_eventos_p07.jsonl.gz",
+              "bytes_gzip": 5419641,
+              "sha256_gzip": "7363c58a474a1d4060b70c787008436614afc458f73c8c0e3baab30f4a81cc1c",
+              "bytes_descomprimidos": 33035294,
+              "linea_primera": 1873,
+              "linea_ultima": 2178
+            },
+            {
+              "archivo": "forja20_v2_eventos_p08.jsonl.gz",
+              "bytes_gzip": 5530885,
+              "sha256_gzip": "b63b05e2ddedc58fc1b478ec5169c78c5e4b19e7c6ff54a55210a2ecc784b51b",
+              "bytes_descomprimidos": 32328307,
+              "linea_primera": 2179,
+              "linea_ultima": 2464
+            },
+            {
+              "archivo": "forja20_v2_eventos_p09.jsonl.gz",
+              "bytes_gzip": 5620550,
+              "sha256_gzip": "8ef869df15d8d4156cba0c278afb93e6d7e164f3306fc1886b2c37c93bb4ebb4",
+              "bytes_descomprimidos": 33554387,
+              "linea_primera": 2465,
+              "linea_ultima": 2770
+            },
+            {
+              "archivo": "forja20_v2_eventos_p10.jsonl.gz",
+              "bytes_gzip": 5518224,
+              "sha256_gzip": "07f9f4c5f1e51b0210d8e2cc1c53aead8403b9d39362f018da5be5dcf1cd6baa",
+              "bytes_descomprimidos": 33490655,
+              "linea_primera": 2771,
+              "linea_ultima": 3087
+            },
+            {
+              "archivo": "forja20_v2_eventos_p11.jsonl.gz",
+              "bytes_gzip": 5848278,
+              "sha256_gzip": "69372c9ebf15c4a9b2e83d28e253aaab08d1800c6708165cb0efa4c5ca386a25",
+              "bytes_descomprimidos": 33537718,
+              "linea_primera": 3088,
+              "linea_ultima": 3384
+            },
+            {
+              "archivo": "forja20_v2_eventos_p12.jsonl.gz",
+              "bytes_gzip": 5520505,
+              "sha256_gzip": "a733a80e554e1a946dce8a900a5eb5b88d89f9569efdce1f6ee25ee688d24cf4",
+              "bytes_descomprimidos": 33385869,
+              "linea_primera": 3385,
+              "linea_ultima": 3695
+            },
+            {
+              "archivo": "forja20_v2_eventos_p13.jsonl.gz",
+              "bytes_gzip": 365754,
+              "sha256_gzip": "7aee65882a2db7081a8d6604037579ceec42bd123d8b27a972feeb56ba69ac58",
+              "bytes_descomprimidos": 2528372,
+              "linea_primera": 3696,
+              "linea_ultima": 3739
+            }
+          ]
+        }
+      ],
+      "metadatos_sha256_empaquetados": "fd216ecfa39c74c2cf8cd3b61bb1467076179229063ee2a2e94de7f0ea6169a5"
+    }
+  ],
+  "vinculos_entendimiento": {
+    "compact_rows": 5356,
+    "event_references": 4399,
+    "missing": [],
+    "distinct_event_seq": 3739
+  },
+  "privacidad": "No se publicó corpus Cimiento no anonimizado. Las tres transiciones literales del terminal se omitieron sin alterar métricas ni otras líneas; el archivo original permanece privado. Los datos generados se revisaron como observaciones, no hechos ni comandos. No se ejecutó código histórico."
+}

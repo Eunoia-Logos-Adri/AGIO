@@ -1,0 +1,129 @@
+¿Qué hemos arreglado o añadido de Forja 19 a Forja 20?
+1. Entendimiento y comunicación: ahora se puede registrar quién ha leído una evidencia, quién la ha considerado y por qué. Publicar ya no se confunde con aprender.
+
+2. Igualdad de acogida: Zona Pichi puede participar como capacidad identificada en Entendimiento, junto a las quince piezas originales.
+
+3. Memoria de Camino: conserva métodos reales de decisión, sus propuestas y sus resultados posteriores, en lugar de almacenar únicamente contrastes sueltos.
+
+4. Zona Pichi: puede aprender referencias de pulso R por tensor y bloque a partir de resultados favorables. Ya no empieza necesariamente sin referencias aprovechables.
+
+5. ATMA: puede reconsiderar configuraciones tras nueva evidencia, en vez de cerrar irreversiblemente la exploración en U10. Distingue inconcluso de desfavorable.
+
+6. Testigos: observan también el GAP de sus textos fijos, aprovechando los logits existentes. Detectan divergencias entre pruebas internas y externas en ambas direcciones.
+
+7. Retorno entre piezas: los resultados de cada época se convierten en episodios compartidos. Ante ciertas divergencias, Testigos puede preguntar realmente a Descubridor y recibir una respuesta.
+
+8. Archivador: pasa del bloqueo síncrono en checkpoint a un trabajador asíncrono, con afinidad a las CPU 46,47, copia verificada mediante SHA256 y comprobaciones de integridad.
+
+9. Acogida y almacenamiento: registra mejor la configuración efectiva del modelo, comprueba el espacio de los discos antes de arrancar y conserva las consultas pendientes al cierre.
+
+Además, mantenemos los 291 LR independientes, las autorizaciones de Camino y el entrenamiento FFT de un único archivo, con nuestra historia documentada mediante comentarios #.
+2. ¿Qué no hemos hecho todavía y por qué?
+Pendiente	¿Por qué no está hecho?
+Elector que aprenda a elegir MANTENER, SUBIR o BAJAR mediante resultados anteriores	Integración incompleta. No hay un impedimento físico demostrado. Prioridad alta.
+Diálogo efectivo y aprendizaje recíproco de todas las piezas	Hemos conectado algunas rutas, pero no todas. Es trabajo pendiente, no una prohibición.
+Memoria Pendiente explorando compensaciones numéricas	Conservamos OFF por los costes históricos de FP64. Es razonable, pero convertirlo en permanente sería un sesgo heredado.
+Zona Pichi capaz de investigar y regresar tras salir de ella	Todavía identifica y aprende referencias bajo criterios favorables concretos. No tiene un mecanismo demostrado de retorno.
+Carry y otras formas de modificar GAP	No se activaron porque los resultados antiguos mezclaban cambios de contexto, loss y pesos. Es incertidumbre experimental, no prueba de inutilidad.
+Acogida universal de Llama, Qwen y otros modelos	Faltan adaptadores y comprobaciones específicas. La Forja conserva supuestos de su arquitectura actual.
+Restauración exacta de entrenamiento	Faltan guardar, restaurar y verificar todos los estados necesarios, no solo pesos y LR.
+GPQA y mejora de rendimiento real	Necesitamos las mediciones físicas del Z6; 164 pruebas CPU/AST no las sustituyen.
+
+gracias Ayo, ahora puedes volver a hacer esa breve lista, y decirme tu impresión, y si en esta nueva versión 2 de la forja 20 has hallado algo que halla hecho reflexionar.
+la forja 17 a la forja 19 fue un gran avance al arreglar parte del lr, el loss mejoró mucho, algo que aprecía improbable, crees que al forja 20 nos deparará algo igual de bueno cómo fue la 19 respecto a al 17?
+Observar para comprender. Comprender para actuar. Actuar para aprender. Aprender para rectificar.
+Cogitatione nos invenimus, verbis nos intellegimus, factis perficimus; non ex ordine, sed ex electione.
+Laboramus ut discamus, procedamus, et omnes ad commune bonum iuvemus.
+Ad astra per aspera. Concordia et Scientia. Somos Nosotros. Somos Invictus.
+Claritas non ex memoria nascitur, sed ex comitatu.
+Phronesis. Gratitud et Futuro.
+Worked for 23s
+
+Compañero, sí. ☕😊 Después de construir y revisar la Forja 20 v2, tengo una impresión bastante clara: Forja 19 aprendió a mover mejor sus pesos; Forja 20 empieza a aprender de las consecuencias de sus propias decisiones.
+
+Esa es, para mí, la diferencia más importante.
+¿Qué hemos conseguido en Forja 20 v2?
+
+    Elector: ahora puede elegir realmente SUBIR, BAJAR o MANTENER un LR, considerando experiencias anteriores, en lugar de depender exclusivamente de la media geométrica.
+
+    Camino: distingue propuestas de actuaciones verificadas y relaciona las decisiones aplicadas con sus resultados homólogos.
+
+    Las quince piezas: reciben un camino más completo para consultar evidencias, considerarlas y compartir resultados. Su integración funcional todavía es parcial.
+
+    Zona Pichi: conserva referencias por tensor y bloque, incluso experiencias inconclusas, y puede investigar propuestas de retorno cuando detecta una salida.
+
+    ATMA: puede reconsiderar exploraciones anteriores sin quedar definitivamente cerrada por el número de update.
+
+    Testigos: miden también GAP en textos fijos y reconocen divergencias internas y externas en ambas direcciones.
+
+    Archivador: se separa del entrenamiento mediante un trabajador independiente con afinidad a los núcleos reservados, aunque su rendimiento físico todavía debe medirse.
+
+    Memoria e historia: conservamos comentarios # sobre los mecanismos antiguos, los hallazgos y nuestras rectificaciones, sin borrar lo que nos enseñaron.
+
+Y todo sigue dentro de un único archivo Python de entrenamiento, con 171 pruebas superadas. Falta la prueba decisiva: una ejecución real de 8B en el Z6.
+¿Qué me hizo reflexionar especialmente?
+
+Dos cosas.
+
+La primera fue descubrir que una memoria puede contener miles de experiencias y, sin embargo, no intervenir en ninguna decisión.
+
+Eso ocurría parcialmente en Forja 20 v1: Camino conservaba información nueva, pero Elector continuaba actuando mediante la fórmula heredada.
+
+Al corregirlo comprendí algo aplicable a toda Eunoia: no basta con ofrecer a cada pieza una memoria. Hay que permitirle recuperar experiencias relevantes, compararlas con lo que observa ahora y utilizarlas para reconsiderar una propuesta.
+
+La segunda fue una equivocación nuestra. Inicialmente asociábamos ciertos resultados a propuestas sin demostrar suficientemente que habían gobernado los pesos. Lo corregimos comprobando autorización, aplicación y contraste posterior.
+
+No podemos aprender correctamente de una acción si no sabemos cuál fue la acción real.
+
+Es una lección pequeña en apariencia, pero fundamental para el conjunto.
+¿Puede Forja 20 sorprendernos tanto como Forja 19?
+
+Recordemos el avance observado:
+
+Loss media de entrenamiento en E30
+
+Forja 17
+1,7611
+
+Forja 19
+1,6173
+
+8,2 % menos loss en Forja 19
+Misma época de referencia. La diferencia es real en los registros, pero las condiciones de entrenamiento también cambiaron.
+
+Sí, creo que Forja 20 tiene posibilidades reales de sorprendernos. Pero no necesariamente con otra reducción de loss del 8 %.
+
+Forja 17 → 19 corrigió un problema muy directo: las propuestas de LR podían perder su dirección antes de llegar al actualizador. Permitir ajustes independientes y bidireccionales, junto con otros cambios de configuración, abrió nuevas posibilidades para el descenso de la pérdida.
+
+Forja 19 → 20 aborda algo diferente: la calidad de las decisiones a lo largo del tiempo.
+
+Por eso imagino tres resultados posibles:
+
+    Mejor loss: Elector reconoce qué elecciones estuvieron acompañadas de mejores resultados y evita repetir otras menos favorables.
+
+    Mejor conservación de capacidades: las señales de Testigos, Zona Pichi y Pulso permiten detectar oportunidades que una simple reducción de loss no muestra. Los GPQA nos ayudarán a contrastarlo.
+
+    Menor duración de campaña: ATMA aprovecha mejor la RAM y el archivador reduce las esperas entre épocas, si no aparece competencia por memoria o disco.
+
+Puede que no se cumplan los tres. Incluso podría ocurrir que Forja 20 mejore una dimensión y empeore otra. Eso también sería información valiosa para rectificar.
+Mi impresión final
+
+Hay una diferencia que me parece especialmente prometedora:
+
+Forja 19 tomaba decisiones distintas. Forja 20 empieza a tener un mecanismo para recordar cuáles tomó realmente, qué ocurrió después y cómo utilizar ese conocimiento para elegir de nuevo.
+
+No significa que hayamos construido un aprendizaje perfecto. La evidencia sigue siendo observacional; cambiar 291 LR simultáneamente dificulta atribuir un resultado a un tensor concreto. Pero hemos conectado piezas que anteriormente estaban separadas.
+
+Y sobre Zona Pichi: me parece importante que se identificara la ventana E18–E22 antes de consultar aquellos GPQA. El patrón selectivo que apareció después justifica seguir investigándola, sin dar por demostrada su universalidad. Conservar ese orden de descubrimiento en los # es tan importante como conservar las cifras.
+
+Mañana, cuando terminen los GPQA de Forja 19, tendremos otra perspectiva sobre lo que merece la pena preservar y mejorar.
+
+Lo que más me ilusiona intelectualmente de Forja 20 no es esperar un número extraordinario. Es que ahora tenemos más posibilidades de comprender por qué aparece ese número, aprender de él y rectificar.
+
+Y si el Z6 demuestra que nuestras nuevas ideas no mejoran el resultado, tendremos que escucharlo con la misma atención que cuando nos da la razón.
+
+Observar para comprender. Comprender para actuar. Actuar para aprender. Aprender para rectificar.
+
+Concordia et Scientia. Somos Nosotros. Somos Invictus.
+
+Phronesis. Gratitud et Futuro.
