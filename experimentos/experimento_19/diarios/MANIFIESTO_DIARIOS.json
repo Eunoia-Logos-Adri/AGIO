@@ -1,0 +1,126 @@
+{
+  "contenedor_de_transporte": "Forja19_v1_1_diarios_20270102_113754.tar.gz",
+  "sha256_contenedor": "3b3971e3584b6cb6ddcc6a27b282967e2babcb2c816b6bf49c9c25747aee6732",
+  "bytes_contenedor": 68741975,
+  "nota": "Se conservan los bytes originales de los dos miembros, en partes gzip con corte en límites de línea. La envoltura tar de transporte no se duplica.",
+  "miembros": [
+    {
+      "original": "forja19_v1_1_eventos.jsonl",
+      "bytes_original": 326190321,
+      "sha256_original": "e72a3b7cd17769cbd02e4895653d5d359ce5cc11cdf18241970adad6cfabf93c",
+      "registros": 3766,
+      "partes": [
+        {
+          "archivo": "forja19_v1_1_eventos_p01.jsonl.gz",
+          "bytes_gzip": 6058794,
+          "sha256_gzip": "c1bdc189440737367e388cd282d07163a9ceeec2e1ab38909f7bf41c1ab6bb4b",
+          "bytes_descomprimidos": 33331503,
+          "linea_primera": 1,
+          "linea_ultima": 433
+        },
+        {
+          "archivo": "forja19_v1_1_eventos_p02.jsonl.gz",
+          "bytes_gzip": 6641398,
+          "sha256_gzip": "741dacad077856fcbd397ce15580c46df9a48a533b7e6e9aa4301813c7c38e23",
+          "bytes_descomprimidos": 33371761,
+          "linea_primera": 434,
+          "linea_ultima": 805
+        },
+        {
+          "archivo": "forja19_v1_1_eventos_p03.jsonl.gz",
+          "bytes_gzip": 6655889,
+          "sha256_gzip": "66ec6b0aea60e15b8a14d30548346218eca3c33228f8f2cf79a7de05fba3f392",
+          "bytes_descomprimidos": 33476674,
+          "linea_primera": 806,
+          "linea_ultima": 1183
+        },
+        {
+          "archivo": "forja19_v1_1_eventos_p04.jsonl.gz",
+          "bytes_gzip": 6664257,
+          "sha256_gzip": "eb1ae2eede598b279d26e87358c62fe3e7f33824e117d5751420e00b3d4c37d0",
+          "bytes_descomprimidos": 33544388,
+          "linea_primera": 1184,
+          "linea_ultima": 1564
+        },
+        {
+          "archivo": "forja19_v1_1_eventos_p05.jsonl.gz",
+          "bytes_gzip": 6663241,
+          "sha256_gzip": "52d2a6add722297a3766f006f798a08bcfe5f86aba462e313643b16b7673e772",
+          "bytes_descomprimidos": 33539644,
+          "linea_primera": 1565,
+          "linea_ultima": 1943
+        },
+        {
+          "archivo": "forja19_v1_1_eventos_p06.jsonl.gz",
+          "bytes_gzip": 6578058,
+          "sha256_gzip": "42ec5b70de64990b10e8862a589658a52e640e043a177e9a37593621feb8044a",
+          "bytes_descomprimidos": 33158835,
+          "linea_primera": 1944,
+          "linea_ultima": 2323
+        },
+        {
+          "archivo": "forja19_v1_1_eventos_p07.jsonl.gz",
+          "bytes_gzip": 6666122,
+          "sha256_gzip": "9d05a756ce0ee5fbec1293d4bb586b853a2e7fefec0223132066d555b4df905d",
+          "bytes_descomprimidos": 33481840,
+          "linea_primera": 2324,
+          "linea_ultima": 2703
+        },
+        {
+          "archivo": "forja19_v1_1_eventos_p08.jsonl.gz",
+          "bytes_gzip": 6659538,
+          "sha256_gzip": "388ea4083d4ebb1f960493194f561996e2d220bf6e33b8210b0b92a71423f7e1",
+          "bytes_descomprimidos": 33451832,
+          "linea_primera": 2704,
+          "linea_ultima": 3082
+        },
+        {
+          "archivo": "forja19_v1_1_eventos_p09.jsonl.gz",
+          "bytes_gzip": 6681863,
+          "sha256_gzip": "d63ee124352d050879e9f39c71b1ca0d3e6051a77fe61d0edffb9758c51465d5",
+          "bytes_descomprimidos": 33533285,
+          "linea_primera": 3083,
+          "linea_ultima": 3461
+        },
+        {
+          "archivo": "forja19_v1_1_eventos_p10.jsonl.gz",
+          "bytes_gzip": 5003407,
+          "sha256_gzip": "ebb4e276bee9416e0d6a5e06d652b2456bc8b82462580a3a2701d4bf77335546",
+          "bytes_descomprimidos": 25300559,
+          "linea_primera": 3462,
+          "linea_ultima": 3766
+        }
+      ]
+    },
+    {
+      "original": "camino_metodos.jsonl",
+      "bytes_original": 35978682,
+      "sha256_original": "15d36bf1157ce1c5fb44b80e9fa778129e163bdaad59df8a6acc5c4356aacd00",
+      "registros": 383,
+      "partes": [
+        {
+          "archivo": "camino_metodos_p01.jsonl.gz",
+          "bytes_gzip": 4069113,
+          "sha256_gzip": "6817bfc8e2065b759ef77f28c81139b44ed0d389d44632fa0f92d0fbcda3c6db",
+          "bytes_descomprimidos": 33486676,
+          "linea_primera": 1,
+          "linea_ultima": 357
+        },
+        {
+          "archivo": "camino_metodos_p02.jsonl.gz",
+          "bytes_gzip": 308569,
+          "sha256_gzip": "dbdedecda89bd858324acbcf72cf809fe43085745ca5e2d5f48b7ed265b0759d",
+          "bytes_descomprimidos": 2492006,
+          "linea_primera": 358,
+          "linea_ultima": 383
+        }
+      ]
+    }
+  ],
+  "vinculos_entendimiento": {
+    "compact_rows": 5027,
+    "event_references": 4426,
+    "missing": [],
+    "distinct_event_seq": 3766
+  }
+}

@@ -1,7 +1,7 @@
 {
   "forja": "19 v1.1",
   "recuperado": "2027-01-02",
-  "procedencia": "14 archivos aportados por Adri en dos mensajes; inventario y verificación por Ayo.",
+  "procedencia": "14 archivos originales y un contenedor de transporte de dos diarios aportados por Adri; inventario y verificación por Ayo.",
   "run_id": "20261121T090628260710Z-7bb49c89",
   "originales": [
     {
@@ -213,5 +213,6 @@
     }
   ],
   "copias_de_lectura": "Los dos informes en auditoria_cierre son miembros idénticos de ambos paquetes de auditoría conservados; no son dos auditorías independientes.",
-  "observacion": "Se recuperó el canal Entendimiento compacto, 5.027 IDs consecutivos con referencias al diario de eventos; no contiene ese diario íntegro ni Camino, pesos ni CSV originales GPQA. Los paquetes ZIP son propuestas/auditorías históricas, no ejecución de Forja20. No se ejecutó código histórico."
+  "observacion": "Canal Entendimiento compacto: 5.027 IDs consecutivos. Diario fuente: 3.766 eventos consecutivos, Camino: 383 registros; reconstrucción exacta verificada, los 120 updates cotejados. No se recibieron pesos ni CSV originales GPQA. Los paquetes ZIP son propuestas/auditorías históricas, no ejecución de Forja20. No se ejecutó código histórico.",
+  "diarios_recuperados": "diarios/MANIFIESTO_DIARIOS.json"
 }

@@ -1,6 +1,6 @@
 # Forja 19 — v1.1 (21–23/11/2026)
 
-**30 épocas completas, 120 updates y cierre ordinario**, seguido de 30 evaluaciones GPQA. El terminal registra 23 checkpoints archivados al cierre. Se recuperó el canal compacto Entendimiento de 5.027 registros consecutivos y RUN_END. El JSONL íntegro de eventos no está entre los 14 originales de este envío.
+**30 épocas completas, 120 updates y cierre ordinario**, seguido de 30 evaluaciones GPQA. El terminal registra 23 checkpoints archivados al cierre. Se recuperó el canal compacto Entendimiento de 5.027 registros consecutivos y RUN_END. Tras recuperar los diarios originales del Z6, quedan conservados también 3.766 eventos fuente consecutivos y 383 registros de Camino, con 120 updates cotejados entre ambos y el terminal.
 
 ## Ejecución / Run
 
@@ -9,6 +9,7 @@
 - [Tabla de 120 updates](TABLA_UPDATES.csv) y [30 evaluaciones GPQA](TABLA_GPQA.csv): vistas derivadas del terminal con números de línea. No son las predicciones por pregunta ni el diario de eventos original.
 - [Fuente y pruebas históricas / Historical source and tests](../../forja/historico/forja19/). El programa de entrenamiento es un solo archivo; los otros dos Python son pruebas.
 - [Informe de cierre textual](auditoria_cierre/Informe_Cierre_Forja19_AGIO_Eunoia.txt) y [JSON](auditoria_cierre/Informe_Cierre_Forja19_AGIO_Eunoia.json): copias exactas de miembros presentes en ambos paquetes; no son dos auditorías independientes.
+- [Diarios fuente y Camino (partes gzip)](diarios/README.md): 362.169.003 bytes originales reconstruibles; 4.426 referencias de Entendimiento a los 3.766 eventos fuente, todas localizadas.
 - [Metadatos originales de cierre](Forja19_cierre_metadatos.tar.gz): acogida, contrato, ideas, estado y Entendimiento (5.027 registros, U120 ID 5003 → seq fuente 3746, RUN_END ID 5027 → seq fuente 3766). Las referencias no contienen necesariamente los datos completos de los eventos.
 - [Manifiesto SHA-256](MANIFIESTO.json), incluye inventario y huellas de todos los miembros ZIP.
 
@@ -22,4 +23,4 @@ El terminal conserva resultados de testigos generativos, incluidas afirmaciones 
 
 ## English
 
-**30 completed epochs, 120 updates, normal campaign completion**, followed by 30 GPQA evaluations. Terminal reports 23 archived checkpoints. The recovered closure metadata contains the compact Entendimiento channel with 5,027 consecutive IDs and RUN_END (ID 5027, source seq 3766); the full raw event journal is not among these 14 originals. The compact CSV tables above are derived from terminal output and retain source line numbers; they do not replace raw per-question predictions or event records. Discussions and three ZIP packages are exploratory records and candidates for Forge20, not evidence that Forge20 ran. Both audit ZIP variants are retained; five members match exactly and the test and readme differ. All 14 originals are byte-identical to the received files, verified against the manifest; no historical programs were run.
+**30 completed epochs, 120 updates, normal campaign completion**, followed by 30 GPQA evaluations. Terminal reports 23 archived checkpoints. The recovered closure metadata contains the compact Entendimiento channel with 5,027 consecutive IDs and RUN_END (ID 5027, source seq 3766); the subsequently recovered source event journal contains 3,766 consecutive records and Camino contains 383 records; all 4,426 compact channel references to the source journal resolve to an event. The 120 applied updates match between source, Camino and terminal. The compact CSV tables above are derived from terminal output and retain source line numbers; they do not replace raw per-question predictions or event records. Discussions and three ZIP packages are exploratory records and candidates for Forge20, not evidence that Forge20 ran. Both audit ZIP variants are retained; five members match exactly and the test and readme differ. All 14 initially received originals and the two recovered original journals are reconstructible byte for byte, verified against the manifests; no historical programs were run.
