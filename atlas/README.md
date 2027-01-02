@@ -211,6 +211,10 @@ Contraste de 214 updates (95 de Forja 16-7C2 y 119 de Forja 17): la proyección 
 
 **Transferible:** distinguir estimación, referencia y ejecución real; no repetir una medición si las magnitudes disponibles bastan para la pregunta, y no confundir sus límites. Sin nueva inferencia, sin prueba causal ni afirmación de que toda reducción FP32 subestime. No se midió el ahorro de sustituir observaciones.
 
+### 19. ¿Menos memoria al terminar un paso significa menos presión de memoria durante el entrenamiento?
+
+Las pruebas 6 y 7AB de Forja 16 empezaron con los mismos hashes registrados de modelo y Cimiento. P6 mantenía un residuo FP64 de 64,24 GB lógicos; P7AB no creaba ese fichero y observaba 4.074 posiciones sombra. En 20 updates emparejados, la diferencia máxima de loss previo fue 0,00004697; el tiempo registrado del actualizador bajó de 6.223,74 a 1.542,48 s y la mediana de RSS de 91,495 a 31,447 GiB. Sin embargo, el pico acumulado observado subió de 181,294 a 182,975 GiB, y el mínimo de MemAvailable de P7AB fue unos 3,55 MiB. Difieren rutas de cálculo y LR posteriores; no es una ablación causal controlada ni prueba de igualdad de conocimiento. [Comparación reproducible y CSV](estudios/memoria_16_6_7ab/README.md).
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
@@ -426,6 +430,10 @@ Comparison of 214 updates (95 from Forge 16-7C2, 119 from Forge 17): pre-step pr
 **Where:** [study, reader and CSVs of the three measurements](estudios/alertas_16_17/PROYECCION.md).
 
 **Transferable:** distinguish estimate, reference and actual execution; avoid repeating measurements when the available quantities answer the question, while keeping their limits distinct. No new inference, causal proof or universal FP32 underestimation claim. Savings from substituting observations were not measured.
+
+### 19. Does less memory at the end of a step mean less memory pressure throughout training?
+
+Forge 16 trials 6 and 7AB started with identical recorded model and Cimiento hashes. P6 retained 64.24 GB of logical FP64 residual state; P7AB created no such file and observed 4,074 shadow positions. Across 20 paired updates the maximum pre-update loss difference was 0.00004697; recorded optimizer time fell from 6,223.74 to 1,542.48 s and median RSS from 91.495 to 31.447 GiB. Yet the observed lifetime peak rose from 181.294 to 182.975 GiB, and P7AB's minimum MemAvailable was about 3.55 MiB. Calculation routes and later LR differ; this is neither a controlled causal ablation nor evidence of equivalent knowledge. [Reproducible comparison and CSV](estudios/memoria_16_6_7ab/README.md).
 
 ### Other paths
 
