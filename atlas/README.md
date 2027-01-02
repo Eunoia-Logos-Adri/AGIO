@@ -203,13 +203,21 @@ Relectura cronológica de las Forjas 16-7C2 y 17: comparar las medidas con la me
 
 **Límite:** relectura retrospectiva (el resultado E22 ya era conocido al plantearla), no validación ciega, ni prueba de cuándo empezó el perjuicio, ni de que el umbral funcione en otras campañas. Los testigos se midieron al final de época, no por update. No se repitió entrenamiento. Es una posibilidad de preguntar, no una orden de detener o corregir.
 
+### 18. ¿Aparece toda la diferencia entre movimiento previsto y real al escribir los pesos?
+
+Contraste de 214 updates (95 de Forja 16-7C2 y 119 de Forja 17): la proyección previa P, la norma teórica calculada por el actualizador en FP64 por fragmentos T y la norma efectivamente desplazada A. En todas las parejas P < A y P < T. El máximo error relativo P/A fue 0,35036% y 0,36968% respectivamente; las medianas de error absoluto P/T fueron 0,25342% y 0,25467%, mientras los máximos A/T fueron 0,0034999% y 0,0750616%. De 60.528 observaciones de normas de componentes emparejadas, 54.387 (89,85%) eran menores en la medición previa. La discrepancia ya aparece entre dos maneras de medir la norma, no exclusivamente al escribir pesos FP32.
+
+**Dónde:** [estudio, lector y CSV de las tres mediciones](estudios/alertas_16_17/PROYECCION.md).
+
+**Transferible:** distinguir estimación, referencia y ejecución real; no repetir una medición si las magnitudes disponibles bastan para la pregunta, y no confundir sus límites. Sin nueva inferencia, sin prueba causal ni afirmación de que toda reducción FP32 subestime. No se midió el ahorro de sustituir observaciones.
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
 - [Registros auxiliares de 7C2](../experimentos/experimento_16/prueba_07c2/README.md): Entendimiento, Camino, contexto físico, propuestas, observaciones y actuaciones.
 - [Cimiento](../cimiento/) y [espacio compartido](../compartido/): procedencia documental, ideas, rectificaciones y aportaciones diversas.
 
-Los ejemplos 1–12 se apoyan en el [estado del repositorio contrastado](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Los ejemplos 13–17 se apoyan en los [registros recuperados de Forja 17](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Se revisaron fuentes y registros archivados; no se repitieron entrenamientos ni se estableció prioridad científica. Las campañas posteriores podrán añadir caminos cuando sus evidencias se publiquen. Las correcciones son bienvenidas.
+Los ejemplos 1–12 se apoyan en el [estado del repositorio contrastado](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Los ejemplos 13–18 se apoyan en los [registros recuperados de Forja 17](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Se revisaron fuentes y registros archivados; no se repitieron entrenamientos ni se estableció prioridad científica. Las campañas posteriores podrán añadir caminos cuando sus evidencias se publiquen. Las correcciones son bienvenidas.
 
 ## English
 
@@ -411,12 +419,20 @@ Chronological replay of Forges 16-7C2 and 17: compare measurements against the m
 
 **Limit:** retrospective replay (the E22 outcome was known when the question was selected), not blinded validation, proof of when deterioration began, or of efficacy of the threshold in other runs. Witnesses were measured at epoch ends, not each update. No training rerun. An opportunity to ask a question, not an instruction to stop or correct.
 
+### 18. Does the entire difference between projected and actual motion arise when writing weights?
+
+Comparison of 214 updates (95 from Forge 16-7C2, 119 from Forge 17): pre-step projection P, theoretical norm T computed by the updater in FP64 chunks, and actual displacement norm A. In every pair P < A and P < T. Maximum relative P/A errors were 0.35036% and 0.36968%; median absolute P/T errors 0.25342% and 0.25467%, while maximum absolute A/T errors were 0.0034999% and 0.0750616%. Of 60,528 paired component norm observations, 54,387 (89.85%) were smaller in the pre-step measurement. The discrepancy is already present between two ways of measuring the norm, not exclusively when writing FP32 weights.
+
+**Where:** [study, reader and CSVs of the three measurements](estudios/alertas_16_17/PROYECCION.md).
+
+**Transferable:** distinguish estimate, reference and actual execution; avoid repeating measurements when the available quantities answer the question, while keeping their limits distinct. No new inference, causal proof or universal FP32 underestimation claim. Savings from substituting observations were not measured.
+
 ### Other paths
 
 - [Historical Forges](../forja/historico/README.md): code, version differences, runs and unperformed trials.
 - [7C2 auxiliary records](../experimentos/experimento_16/prueba_07c2/README.md): Understanding, Path, physical context, proposals, observations and actions.
 - [Foundation](../cimiento/) and [shared space](../compartido/): documentary provenance, ideas, corrections and diverse contributions.
 
-Examples 1–12 draw on the [checked repository snapshot](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Examples 13–17 draw on [recovered Forge 17 records](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Archived sources and records were reviewed; training was not reproduced and scientific priority was not established. Later campaigns may add paths when their evidence is published. Corrections are welcome.
+Examples 1–12 draw on the [checked repository snapshot](https://github.com/Eunoia-Logos-Adri/AGIO/tree/16a0235ec81d0de445d285a731fbdb26f515a8bc). Examples 13–18 draw on [recovered Forge 17 records](https://github.com/Eunoia-Logos-Adri/AGIO/tree/135a6e6c607e6117e012e9c8c701161e23048162/experimentos/experimento_17). Archived sources and records were reviewed; training was not reproduced and scientific priority was not established. Later campaigns may add paths when their evidence is published. Corrections are welcome.
 
 *Que descubrir una parte no requiera conocer el todo. / May discovering a part not require knowing the whole.*
