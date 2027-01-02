@@ -988,6 +988,13 @@ python3 compartido/Eco/comprobar_enlaces.py atlas/README.md atlas/INSTRUMENTOS.m
 [500 casos sintéticos y contraste de 58 transiciones de panel](estudios/recepcion_20/README.md) de Forjas 19/20. Aplicable a controles de calidad y sensores; no impone reglas de actuación ni establece causalidad. / Useful for quality control and sensors; no action policy or causal claim.
 
 
+## 43. Comprobar si existe comparación dentro de un grupo / Check whether comparison exists within a stratum
+
+[`contar_estratos`](estudios/archivo_19_20/estratos.py) cuenta observaciones y resultados positivos por grupo y por cada uno de dos estados observados. Una máquina que solo tiene registros del estado A no aporta comparaciones A–B del mismo grupo; no inventar una tasa cero para B. / Counts observations and positive outcomes by group and two explicitly observed states; a machine with only state A supplies no within-group A/B comparison, not a zero result rate for B.
+
+[500 casos sintéticos y contraste F19/F20](estudios/archivo_19_20/README.md). Aplicable a auditorías, tiempos, calidad y fallos; exige definir grupos y estados comparables, y disponer de ambos antes de contrastarlos. Ni siquiera tener ambos establece causalidad. / Useful for audits, time, quality and failure records; requires meaningful groups and observed states, and presence of both before comparison. Both states do not establish causality.
+
+
 ---
 
 Los fragmentos y herramientas de esta página son ejemplos seleccionados, no una lista completa ni dependencias obligatorias. Las adaptaciones se ofrecen para inspección y prueba; no son una biblioteca certificada. `alertas_rodantes.py` se comprobó con casos sintéticos de calentamiento, separación de grupos, umbrales alto/bajo, referencia cero y entradas inválidas; no se usó para intervenir en una ejecución. / The snippets and tools on this page are selected examples, not a complete list or required dependencies. Adaptations are offered for inspection and testing, not as a certified library. `alertas_rodantes.py` was checked with synthetic warm-up, group separation, high/low thresholds, zero baseline and invalid-input cases; it was not used to intervene in a run.

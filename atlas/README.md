@@ -247,6 +247,10 @@ En Forja 19, 1.020 publicaciones compartidas generaron 8.820 pares publicación/
 
 En 29 transiciones de panel fijo, F19 tiene 11 donde los cuatro testigos internos bajan su loss y los cuatro externos suben. F20 tiene seis (E21,23,25,26,28,30), que coinciden exactamente con seis nuevos registros de divergencia y seis preguntas con respuesta enlazada. La media externa E30 es menor que E1 en ambas. No es causalidad demostrada ni prueba de generalización: la instrumentación hace visible un patrón que ya existía. [Contraste reproducible y herramienta por grupos](estudios/recepcion_20/README.md).
 
+### 28. ¿Reservar núcleos para archivar elimina la competencia por otros recursos?
+
+F19 archiva por turnos; F20 usa trabajador con afinidad registrada a CPU 46,47. Ambas verifican 23 archivos (~739 GB lógicos). HF registra 101.231,89 → 86.087,01 s; solo 4.279,36 de los 15.144,89 s de diferencia corresponden a la resta de sumas ATMA. En F20, 22 confirmaciones dentro del diario aparecen entre loss previo y reevaluación; los 22 perfiles de esos updates registran fallos mayores de página (81.634). Otros 27/98 también los registran. Al estratificar por bloque, ruta y periodo no hay un estrato con ambos tipos de vecindario. No sabemos el tiempo de solapamiento real ni su causa: afinidad CPU no aísla disco/RAM. [Contraste e instrumento de estratos](estudios/archivo_19_20/README.md).
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
@@ -498,6 +502,10 @@ Forge 19 logs 1,020 shared publications giving 8,820 publication/recipient pairs
 ### 27. An earlier pattern, a later question
 
 Across 29 adjacent fixed-panel transitions, F19 has 11 where all four internal witness losses decrease while all four external losses increase. F20 has six (E21,23,25,26,28,30), exactly matching six new divergence records and linked questions/answers. E30 external mean is lower than E1 in both. This is not established causality or generalization; instrumentation makes a previously occurring pattern explicit. [Reproducible contrast and group helper](estudios/recepcion_20/README.md).
+
+### 28. Does reserving CPU cores for archiving isolate the other resources?
+
+F19 archives in exclusive turns; F20 uses a worker with recorded affinity to CPUs 46,47. Both confirm 23 archives (~739 GB logical). HF runtime drops from 101,231.89 to 86,087.01 s; only 4,279.36 s of the 15,144.89 s difference comes from the arithmetic difference in summed ATMA clocks. In F20, 22 archive completion records occur between pre-update loss and LR reevaluation; all 22 corresponding update profiles record major page faults (81,634). Another 27/98 do too. Stratified by block, route and period, no stratum contains both neighborhood states. Actual copy overlap and cause are unestablished; CPU affinity does not isolate storage/RAM. [Contrast and stratum helper](estudios/archivo_19_20/README.md).
 
 ### Other paths
 
