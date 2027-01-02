@@ -968,6 +968,13 @@ python3 compartido/Eco/comprobar_enlaces.py atlas/README.md atlas/INSTRUMENTOS.m
 [Pruebas y turnos reales](estudios/tiempos_17_19/README.md): 500 contrastes sintéticos y 23 turnos F19 sin solapamiento registrado. Requiere intervalos completos, reloj/unidad comparables. Útil en registros de producción, mantenimiento y servicios concurrentes. / 500 synthetic contrasts, 23 archived F19 turns with no recorded overlap. Requires complete same-clock, same-unit intervals; useful in production and service logs.
 
 
+## 40. Conservar la dispersión de las propuestas junto a la media / Retain proposal dispersion alongside the mean
+
+[`resumen_propuestas`](estudios/propuestas_19/resumen.py), inspirado en la conciliación geométrica registrada de la Forja 19: media geométrica, mínimo/máximo, amplitud logarítmica y recuentos de direcciones respecto a una referencia. 50 y 200 frente a 100 producen la misma media geométrica que 100 y 100, pero no la misma dispersión. Devuelve None si no hay propuestas, no impone decisión. / Geometric mean, min/max, logarithmic spread and directional counts relative to a reference. 50 and 200 vs reference 100 give the same geometric mean as 100 and 100 but different dispersion. None for no proposals, no imposed action.
+
+[500 casos sintéticos y contraste de 32.301 decisiones con propuestas](estudios/propuestas_19/README.md). Para cantidades positivas de una misma escala de razón (no temperaturas Celsius, valores negativos ni unidades mezcladas). No identifica una política óptima ni prueba acuerdo o independencia. / For positive quantities on the same ratio scale, not Celsius, negative values or mixed units; no optimal policy, agreement or independence claim.
+
+
 ---
 
 Los fragmentos y herramientas de esta página son ejemplos seleccionados, no una lista completa ni dependencias obligatorias. Las adaptaciones se ofrecen para inspección y prueba; no son una biblioteca certificada. `alertas_rodantes.py` se comprobó con casos sintéticos de calentamiento, separación de grupos, umbrales alto/bajo, referencia cero y entradas inválidas; no se usó para intervenir en una ejecución. / The snippets and tools on this page are selected examples, not a complete list or required dependencies. Adaptations are offered for inspection and testing, not as a certified library. `alertas_rodantes.py` was checked with synthetic warm-up, group separation, high/low thresholds, zero baseline and invalid-input cases; it was not used to intervene in a run.

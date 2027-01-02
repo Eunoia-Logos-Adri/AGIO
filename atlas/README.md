@@ -235,6 +235,10 @@ En F17/F18, la fuente comprobaba finitud con isfinite().all(); F19 emplea aminma
 
 F17/F18 archivaban en un trabajador concurrente. F19 reutiliza la copia verificada y registra turnos exclusivos: 23, con 739,19 GB lógicos archivados y 9.775,26 s de turno acumulado (2 h 42 min 55 s), sin solapamiento entre turnos registrado. Para los 120 updates de F17/F19, la suma cronómetro ATMA baja de 76.532,46 a 74.848,98 s, mientras el intervalo de registro aumenta de 92.541,69 a 101.232,50 s. No se puede atribuir causalidad a un solo cambio; separar suma de duraciones y tiempo cubierto es útil para cualquier sistema concurrente. [Contraste e instrumento](estudios/tiempos_17_19/README.md).
 
+### 25. ¿Una cifra que apenas cambia puede ocultar distintas propuestas?
+
+En Forja 19, 30.891 de 32.301 decisiones con propuestas (95,63%) tienen valores propuestos a ambos lados del LR anterior. En 2.837 casos una propuesta está al menos 10% por debajo, otra al menos 10% por encima y el resultado cambia como máximo 1%. Ejemplo seq 2683 E22/B3: mayor propuesta 5,464 veces la menor, resultado −0,001678%. Los umbrales son descriptivos, no una política óptima; la media no es acuerdo ni prueba de ejecución. [Contraste e instrumento reutilizable](estudios/propuestas_19/README.md).
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
@@ -474,6 +478,10 @@ F17/F18 source checked finiteness via isfinite().all(); F19 uses aminmax, checks
 ### 24. Can total elapsed time rise while calculation time falls?
 
 F17/F18 used a concurrent archive worker. F19 reuses verified copy logic in explicitly timed turns: 23, 739.19 GB logical bytes archived, 9,775.26 s total (2 h 42 min 55 s), no recorded turn overlap. Across 120 F17/F19 updates, summed ATMA clock falls from 76,532.46 to 74,848.98 s while first-to-last journal interval rises from 92,541.69 to 101,232.50 s. No single-change causal attribution; distinguishing duration sum and covered time transfers to other concurrent systems. [Contrast and helper](estudios/tiempos_17_19/README.md).
+
+### 25. Can a nearly unchanged number hide very different proposals?
+
+In Forge 19, 30,891 of 32,301 decisions with proposals (95.63%) have proposals on both sides of the previous LR. In 2,837 cases, one proposal is at least 10% lower, another at least 10% higher, while the result moves at most 1%. E22/B3 seq 2683: largest proposal 5.464 times smallest, resulting change −0.001678%. Descriptive thresholds, not an optimal policy; mean is not agreement or evidence of execution. [Contrast and reusable helper](estudios/propuestas_19/README.md).
 
 ### Other paths
 

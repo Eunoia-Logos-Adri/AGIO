@@ -1,0 +1,96 @@
+{
+  "conteos": {
+    "sin_propuestas": 2328,
+    "con_propuestas": 32301,
+    "media_reproducida": 32301,
+    "opuestas": 30891,
+    "opuestas_resultado_sube": 12040,
+    "opuestas_resultado_baja": 18851,
+    "direccion_contraria_mayoria": 2616,
+    "opuestas_10pct_resultado_1pct": 2837
+  },
+  "umbrales_descriptivos": {
+    "propuestas_min_rel_max_rel": [
+      0.9,
+      1.1
+    ],
+    "resultado_distancia_max_rel": 0.01
+  },
+  "ejemplos_mayor_amplitud_en_subgrupo": [
+    {
+      "seq": 3572,
+      "epoch": 29,
+      "block": 3,
+      "tensor": "model.layers.29.self_attn.q_proj.weight",
+      "lr_previo": 0.0012319106219577192,
+      "lr_resultante": 0.0012214808135163364,
+      "cambio_relativo": -0.008466367815554654,
+      "factor_max_min": 7.580856997758927,
+      "propuestas": {
+        "PULSO": 0.003337853268722736,
+        "CONSTRUCTOR": 0.0004403002549328501,
+        "ZONA_PICHI": 0.0012400630605760201
+      }
+    },
+    {
+      "seq": 3699,
+      "epoch": 30,
+      "block": 3,
+      "tensor": "model.layers.29.self_attn.q_proj.weight",
+      "lr_previo": 0.0012194099275020416,
+      "lr_resultante": 0.0012131848008630703,
+      "cambio_relativo": -0.005105031949119487,
+      "factor_max_min": 7.487905988105687,
+      "propuestas": {
+        "PULSO": 0.0032969269154761484,
+        "CONSTRUCTOR": 0.0004403002549328501,
+        "ZONA_PICHI": 0.0012300496029877344
+      }
+    },
+    {
+      "seq": 1184,
+      "epoch": 10,
+      "block": 4,
+      "tensor": "model.layers.31.input_layernorm.weight",
+      "lr_previo": 0.0008344513173454844,
+      "lr_resultante": 0.000839052625683915,
+      "cambio_relativo": 0.005514172298352937,
+      "factor_max_min": 6.375728315255029,
+      "propuestas": {
+        "PULSO": 0.002081699581734263,
+        "CONSTRUCTOR": 0.0003265038092594752,
+        "ZONA_PICHI": 0.0008690830802613042
+      }
+    },
+    {
+      "seq": 2683,
+      "epoch": 22,
+      "block": 3,
+      "tensor": "model.layers.15.input_layernorm.weight",
+      "lr_previo": 0.0006672858657260139,
+      "lr_resultante": 0.000667274670516692,
+      "cambio_relativo": -1.6777231313991336e-05,
+      "factor_max_min": 5.4642400791401355,
+      "propuestas": {
+        "PULSO": 0.0015478777059871529,
+        "CONSTRUCTOR": 0.0002832741028155429,
+        "ZONA_PICHI": 0.000677595324529139
+      }
+    },
+    {
+      "seq": 2810,
+      "epoch": 23,
+      "block": 3,
+      "tensor": "model.layers.15.input_layernorm.weight",
+      "lr_previo": 0.0006642466487418835,
+      "lr_resultante": 0.0006650234828227993,
+      "cambio_relativo": 0.0011694964248403217,
+      "factor_max_min": 5.4065241001161395,
+      "propuestas": {
+        "PULSO": 0.0015315282638110098,
+        "CONSTRUCTOR": 0.0002832741028155429,
+        "ZONA_PICHI": 0.0006779209488179576
+      }
+    }
+  ]
+}
