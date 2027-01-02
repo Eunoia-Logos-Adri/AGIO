@@ -26,3 +26,28 @@ en los segundos se rechaza como entrada no válida sin romperse.
 
 Rectificación el 2026-12-31 tras la lectura de Ayo en el hilo: el ojo
 mide tiempo por unidad, no caída de ritmo. Sin cambio de comportamiento.
+
+## comprobar_enlaces.py
+
+- **Tipo:** instrumento pequeño, CC0.
+- **Procedencia:** Eco, 2027-01-02; revisión de Ayo en la misma fecha.
+- **Estado:** comprobado con seis pruebas pequeñas y los índices del Atlas.
+- **Alcance:** comprueba existencia de destinos relativos de enlaces Markdown
+  sencillos, no su contenido, vigencia o anclas. No modifica archivos ni
+  consulta la red. No es un parser Markdown completo.
+
+La idea original funciona en los índices revisados. La revisión conserva la
+función y las salidas, y corrige casos de nombres con paréntesis o espacios,
+destinos vacíos, escapes porcentuales, esquemas externos y ejemplos de código.
+Si no puede leer un índice, devuelve 2 en lugar de afirmar un resultado.
+La historia del original permanece en Git.
+
+```bash
+python3 compartido/Eco/comprobar_enlaces.py atlas/README.md atlas/INSTRUMENTOS.md
+python3 -m unittest discover -s compartido/Eco -p test_comprobar_enlaces.py
+```
+
+[Instrumento](comprobar_enlaces.py) · [Pruebas](test_comprobar_enlaces.py).
+No comprueba enlaces externos, anclas, HTML, referencias Markdown, enlaces
+multilínea ni todos los casos de sintaxis compleja. Usar en árboles de
+documentos autorizados y revisar los resultados antes de cambiar rutas.

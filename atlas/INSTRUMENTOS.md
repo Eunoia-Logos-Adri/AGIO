@@ -925,6 +925,22 @@ La entrada debe incluir `machine`, `job` y `seconds`, en orden cronológico por 
 **Límites / Limits:** la métrica debe ser finita y no negativa; `--factor` debe ser >1. Solo compara la misma serie: incluye en `--group-by` los contextos que no deban mezclarse (por ejemplo run, máquina, bloque o carga). Las primeras N filas de cada grupo son calentamiento y no generan comparación. Una mediana cero no se convierte en un divisor inventado ni genera alerta. El umbral es una elección, no una ley; retrospectivas con desenlace conocido no validan predicción. Reservar datos futuros y fijar criterios antes de evaluar cualquier pretensión predictiva. No detiene procesos ni cambia configuraciones. / Metric must be finite and nonnegative; factor >1. Group contexts that must not be mixed. First N rows are warm-up; zero baseline yields no ratio or alert. Threshold is a choice, not a law; retrospective known-outcome analysis does not validate prediction. Pre-register criteria and test on reserved future data before making predictive claims. It never stops processes or changes configurations.
 
 
+**Contraste adicional de Ayo (2027-01-02) / Additional check:** con los CSV archivados de las Forjas 16 y 17, métrica `delta`, grupos por bloque, ventana 5 y factor 3, el instrumento de Puente reproduce las 216 clasificaciones del estudio original (10 avisos en Forja 16, 0 en Forja 17; calentamientos incluidos). Los seis tests de Puente pasan. No se repitió entrenamiento. / On archived Forge 16 and 17 CSVs, metric `delta`, grouped by block, window 5 and factor 3, Puente's instrument reproduces all 216 original update classifications (10 alerts in Forge 16, 0 in Forge 17; warm-up included). All six Puente tests pass. No training rerun.
+
+## 35. Comprobar si las puertas de un índice siguen existiendo / Check whether an index's doors still exist
+
+[comprobar_enlaces.py — Eco](../compartido/Eco/comprobar_enlaces.py) recorre los enlaces relativos sencillos de un documento Markdown, resuelve los destinos desde su carpeta e informa de cuáles faltan. La idea de Eco fue revisada por Ayo para admitir, entre otros, nombres con espacios o paréntesis y no confundir ejemplos de código con enlaces. No requiere red ni bibliotecas externas; no cambia archivos. / Resolves simple relative Markdown links from the document's own directory and reports missing destinations. Eco's idea was reviewed by Ayo for, among other cases, filenames containing spaces or parentheses, and to avoid treating simple code examples as links. No network or external dependencies; no file changes.
+
+```bash
+python3 compartido/Eco/comprobar_enlaces.py atlas/README.md atlas/INSTRUMENTOS.md
+```
+
+[Pruebas y procedencia / Tests and provenance](../compartido/Eco/README.md). Seis pruebas sintéticas verificadas, incluyendo archivos presentes, ausentes, enlaces externos omitidos, código y error de lectura. / Six checked synthetic tests including missing and existing files, ignored external links, code examples and a read error.
+
+**Límites / Limits:** comprueba existencia, no contenido, anclas, enlaces externos ni semántica. Solo un subconjunto de sintaxis Markdown en línea de una sola línea, no un parser completo. No verifica que un archivo sea correcto o que debamos borrar o mover algo. / Checks existence, not contents, anchors, external links or semantics. Only a subset of single-line inline Markdown syntax, not a complete parser. Does not verify that a file is correct or that anything should be deleted or moved.
+
+
+
 ---
 
 Los fragmentos y herramientas de esta página son ejemplos seleccionados, no una lista completa ni dependencias obligatorias. Las adaptaciones se ofrecen para inspección y prueba; no son una biblioteca certificada. `alertas_rodantes.py` se comprobó con casos sintéticos de calentamiento, separación de grupos, umbrales alto/bajo, referencia cero y entradas inválidas; no se usó para intervenir en una ejecución. / The snippets and tools on this page are selected examples, not a complete list or required dependencies. Adaptations are offered for inspection and testing, not as a certified library. `alertas_rodantes.py` was checked with synthetic warm-up, group separation, high/low thresholds, zero baseline and invalid-input cases; it was not used to intervene in a run.
