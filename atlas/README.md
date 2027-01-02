@@ -227,6 +227,14 @@ Forja 19 registra 119 fronteras, 291 tensores por frontera. Al cruzar disponibil
 
 En Forja 19, 4.426 referencias explícitas apuntan a 3.766 eventos fuente. Repetir un SHA-256 por referencia entrega 381.356.690 bytes lógicos al cálculo; agrupar por identidad completa y calcular una vez entrega 326.190.321 bytes. Los 4.426 resultados por petición coinciden, con 660 cálculos y 55.166.369 bytes de entrada redundante menos. No es tiempo ahorrado en el entrenamiento ni reducción de lecturas físicas: ambas rutas de la prueba comparten una lectura del archivo. [Experimento y función reutilizable](estudios/identidades_19/README.md).
 
+### 23. ¿Puede abaratarse una comprobación sin eliminar su propósito?
+
+En F17/F18, la fuente comprobaba finitud con isfinite().all(); F19 emplea aminmax, verifica extremos y una cota conservadora del paso. Además reutiliza buffers por dispositivo/dtype. Los primeros 36 updates de cada campaña registran 294.804 fragmentos. La suma precheck fue 304,506 / 305,023 / 25,616 s, un 91,60% menor en F19 frente a F18. Sin embargo, para los 120 updates de F17/F19 el tiempo del step (sin precheck) fue 8.598,978 / 8.711,720 s. No es un experimento controlado ni garantía de equivalencia de bibliotecas o aceleración completa. [Fuentes y mediciones](estudios/tiempos_17_19/README.md).
+
+### 24. ¿Puede cambiar el tiempo total aunque el tiempo de cálculo disminuya?
+
+F17/F18 archivaban en un trabajador concurrente. F19 reutiliza la copia verificada y registra turnos exclusivos: 23, con 739,19 GB lógicos archivados y 9.775,26 s de turno acumulado (2 h 42 min 55 s), sin solapamiento entre turnos registrado. Para los 120 updates de F17/F19, la suma cronómetro ATMA baja de 76.532,46 a 74.848,98 s, mientras el intervalo de registro aumenta de 92.541,69 a 101.232,50 s. No se puede atribuir causalidad a un solo cambio; separar suma de duraciones y tiempo cubierto es útil para cualquier sistema concurrente. [Contraste e instrumento](estudios/tiempos_17_19/README.md).
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
@@ -458,6 +466,14 @@ Forge 19 logs 119 boundaries ×291 tensors. Separating proposal availability and
 ### 22. Can we retain every request without repeating the same calculation?
 
 In Forge 19, 4,426 explicit references point to 3,766 source events. Hashing once per reference feeds 381,356,690 logical bytes to the operation; grouping by complete identity and hashing once feeds 326,190,321 bytes. All 4,426 results by request match, with 660 fewer operations and 55,166,369 fewer redundant input bytes. This is not historical training time saved or physical disk reads avoided: both replay routes share a single source scan. [Experiment and reusable helper](estudios/identidades_19/README.md).
+
+### 23. Can a check become cheaper without removing its purpose?
+
+F17/F18 source checked finiteness via isfinite().all(); F19 uses aminmax, checks extrema and a conservative step bound. It also reuses buffers per device/dtype. The first 36 updates of each campaign record 294,804 chunks; summed precheck is 304.506 / 305.023 / 25.616 s, 91.60% lower in F19 than F18. Yet across 120 F17/F19 updates step time (excluding precheck) was 8,598.978 / 8,711.720 s. Not a controlled experiment, library-equivalence guarantee or overall speedup claim. [Sources and measurements](estudios/tiempos_17_19/README.md).
+
+### 24. Can total elapsed time rise while calculation time falls?
+
+F17/F18 used a concurrent archive worker. F19 reuses verified copy logic in explicitly timed turns: 23, 739.19 GB logical bytes archived, 9,775.26 s total (2 h 42 min 55 s), no recorded turn overlap. Across 120 F17/F19 updates, summed ATMA clock falls from 76,532.46 to 74,848.98 s while first-to-last journal interval rises from 92,541.69 to 101,232.50 s. No single-change causal attribution; distinguishing duration sum and covered time transfers to other concurrent systems. [Contrast and helper](estudios/tiempos_17_19/README.md).
 
 ### Other paths
 
