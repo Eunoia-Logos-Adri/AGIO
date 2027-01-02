@@ -941,6 +941,19 @@ python3 compartido/Eco/comprobar_enlaces.py atlas/README.md atlas/INSTRUMENTOS.m
 
 
 
+## 36. Cuántas unidades caben sin consumir la reserva / How many units fit while preserving a reserve
+
+[`caben_unidades`](estudios/decisiones_18_19/instrumentos.py), adaptado de la guardia incremental de la Forja 18: presupuesto máximo fraccional y reserva estricta son restricciones diferentes. Por ejemplo, 100 unidades disponibles, coste 10, reserva >10 y fracción 0,9 permiten 8 unidades, no 9. `None` distingue una reserva ya insuficiente de cero nuevas unidades admisibles. Aritmética racional; requiere coste positivo conocido. / A fractional spending limit and strict reserve differ: 100 available, unit cost 10, reserve >10 and fraction 0.9 permit 8, not 9. `None` distinguishes already insufficient reserve from zero permitted additions. Requires known positive cost, exact rational accounting.
+
+[Pruebas y 13 casos históricos](estudios/decisiones_18_19/README.md). 500 casos frente a enumeración. No predice costes reales, no acredita seguridad, no obliga a gastar ni a aumentar una configuración. / 500 cases versus brute force; no real cost prediction, safety guarantee, or obligation to spend.
+
+## 37. Distinguir resultado de oportunidades disponibles / Separate outcome from available options
+
+[`clasificar_decision`](estudios/decisiones_18_19/instrumentos.py), adaptado del registro de decisiones comunes de la Forja 19: una cifra puede permanecer igual con o sin propuestas. Devuelve dirección numérica y disponibilidad de propuestas como dos ejes independientes: `(MANTENER, SIN_PROPUESTAS)` no es igual a `(MANTENER, CON_PROPUESTAS)`. No afirma deliberación o ejecución; exactitud numérica no es relevancia. / A value can stay unchanged with or without proposals. Return direction and proposal availability separately; no inference of deliberation or execution, exact equality is not practical relevance.
+
+[Pruebas y 34.629 decisiones archivadas](estudios/decisiones_18_19/README.md). Útil para auditar opciones, presupuestos, mantenimiento y otras decisiones sin confundir ausencia de una propuesta con una elección activa. / Useful for decisions, maintenance and procurement without confusing absence of a proposal with an active choice.
+
+
 ---
 
 Los fragmentos y herramientas de esta página son ejemplos seleccionados, no una lista completa ni dependencias obligatorias. Las adaptaciones se ofrecen para inspección y prueba; no son una biblioteca certificada. `alertas_rodantes.py` se comprobó con casos sintéticos de calentamiento, separación de grupos, umbrales alto/bajo, referencia cero y entradas inválidas; no se usó para intervenir en una ejecución. / The snippets and tools on this page are selected examples, not a complete list or required dependencies. Adaptations are offered for inspection and testing, not as a certified library. `alertas_rodantes.py` was checked with synthetic warm-up, group separation, high/low thresholds, zero baseline and invalid-input cases; it was not used to intervene in a run.

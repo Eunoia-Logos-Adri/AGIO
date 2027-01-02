@@ -215,6 +215,14 @@ Contraste de 214 updates (95 de Forja 16-7C2 y 119 de Forja 17): la proyección 
 
 Las pruebas 6 y 7AB de Forja 16 empezaron con los mismos hashes registrados de modelo y Cimiento. P6 mantenía un residuo FP64 de 64,24 GB lógicos; P7AB no creaba ese fichero y observaba 4.074 posiciones sombra. En 20 updates emparejados, la diferencia máxima de loss previo fue 0,00004697; el tiempo registrado del actualizador bajó de 6.223,74 a 1.542,48 s y la mediana de RSS de 91,495 a 31,447 GiB. Sin embargo, el pico acumulado observado subió de 181,294 a 182,975 GiB, y el mínimo de MemAvailable de P7AB fue unos 3,55 MiB. Difieren rutas de cálculo y LR posteriores; no es una ablación causal controlada ni prueba de igualdad de conocimiento. [Comparación reproducible y CSV](estudios/memoria_16_6_7ab/README.md).
 
+### 20. Si una propuesta supera el presupuesto, ¿cuántas unidades cabrían según la misma estimación?
+
+Forja 18 registró 13 rechazos de ampliaciones de 15–18 regiones directas. En U12 (seq 271), con 39,526 GiB comparables y coste marginal supuesto de 5,482 GiB, se proyectaban 82,236 GiB. Las dos restricciones documentadas (hasta 90% y reserva estrictamente mayor de 8 GiB) dan un máximo aritmético de cinco altas; en los 13 casos el máximo es 2–5. No son configuraciones ejecutadas ni una garantía de RAM. [Contraste e instrumento reutilizable](estudios/decisiones_18_19/README.md).
+
+### 21. ¿Conservar un valor significa que existían alternativas?
+
+Forja 19 registra 119 fronteras, 291 tensores por frontera. Al cruzar disponibilidad de propuestas con dirección exacta, las 2.328 decisiones MANTENER de las ocho primeras fronteras carecen de propuestas. En las otras 111, 32.301 casos sí tienen propuestas: 12.416 SUBIR, 19.885 BAJAR y cero MANTENER exacto. No se demuestra utilidad, aplicación o deliberación por ese resultado. [Contraste reproducible y CSV](estudios/decisiones_18_19/README.md).
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
@@ -434,6 +442,14 @@ Comparison of 214 updates (95 from Forge 16-7C2, 119 from Forge 17): pre-step pr
 ### 19. Does less memory at the end of a step mean less memory pressure throughout training?
 
 Forge 16 trials 6 and 7AB started with identical recorded model and Cimiento hashes. P6 retained 64.24 GB of logical FP64 residual state; P7AB created no such file and observed 4,074 shadow positions. Across 20 paired updates the maximum pre-update loss difference was 0.00004697; recorded optimizer time fell from 6,223.74 to 1,542.48 s and median RSS from 91.495 to 31.447 GiB. Yet the observed lifetime peak rose from 181.294 to 182.975 GiB, and P7AB's minimum MemAvailable was about 3.55 MiB. Calculation routes and later LR differ; this is neither a controlled causal ablation nor evidence of equivalent knowledge. [Reproducible comparison and CSV](estudios/memoria_16_6_7ab/README.md).
+
+### 20. If a candidate exceeds the budget, how many units would fit under the same estimate?
+
+Forge 18 logged thirteen rejected expansions of 15–18 direct regions. U12 seq 271: 39.526 GiB comparable availability and assumed 5.482 GiB marginal cost projected 82.236 GiB for fifteen additions. With the two recorded constraints (up to 90%, strict reserve above 8 GiB), the arithmetic ceiling is five added regions; across thirteen rejections the ceilings are 2–5. These are not executed configurations or a safety guarantee. [Reproducible contrast and reusable helper](estudios/decisiones_18_19/README.md).
+
+### 21. Does retaining a value mean alternatives were available?
+
+Forge 19 logs 119 boundaries ×291 tensors. Separating proposal availability and exact direction reveals 2,328 holds without proposals in the first eight boundaries. The remaining 111 have 32,301 rows with proposals: 12,416 increases, 19,885 decreases, zero exact holds. This does not establish usefulness, application or deliberation. [Reproducible contrast and CSV](estudios/decisiones_18_19/README.md).
 
 ### Other paths
 
