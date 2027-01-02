@@ -1,7 +1,7 @@
 {
   "forja": "19 v1.1",
   "recuperado": "2027-01-02",
-  "procedencia": "13 archivos aportados por Adri; inventario y verificación por Ayo.",
+  "procedencia": "14 archivos aportados por Adri en dos mensajes; inventario y verificación por Ayo.",
   "run_id": "20261121T090628260710Z-7bb49c89",
   "originales": [
     {
@@ -177,8 +177,41 @@
       "bytes": 702746,
       "sha256": "b7d30f326012bd60720dc2f59340013e085ae86fe26ac612fb04ba2077c1b724",
       "ruta_publica": "experimentos/experimento_19/logsenygpqaparaAyoepochsforja19.txt"
+    },
+    {
+      "original": "Forja19_cierre_metadatos.tar.gz",
+      "bytes": 215416,
+      "sha256": "195800cf4eaf505c1e8097eea512e24f46662839de156a53b9da2f203f003345",
+      "ruta_publica": "experimentos/experimento_19/Forja19_cierre_metadatos.tar.gz",
+      "miembros": [
+        {
+          "nombre": "acogida.json",
+          "bytes": 1591,
+          "sha256": "f8d9c8851ad631ea631627b92876233993b17b1dff6815b8453c09d0e588610e"
+        },
+        {
+          "nombre": "contrato_capacidades.json",
+          "bytes": 8840,
+          "sha256": "c8da033f0f2a0f8310a97f922a609080d2693d48e4d86eedcb337d4daf48ded8"
+        },
+        {
+          "nombre": "ideas_estado.json",
+          "bytes": 4610,
+          "sha256": "819fff93da1bb3cd35a240e3abb73d7355cfb0113d5c54d9d8c9fa2ebaa5efc2"
+        },
+        {
+          "nombre": "estado_controlador_ultimo.json",
+          "bytes": 526728,
+          "sha256": "1d89a6e9ca7cece0ae9749e3837e9901b9462843c9732158a55d60ce8c94e1ea"
+        },
+        {
+          "nombre": "entendimiento_agio.jsonl",
+          "bytes": 1977615,
+          "sha256": "f3258492bc296c38f4358e396575734b040c428ae0bc29a2427a7cdab1fdeceb"
+        }
+      ]
     }
   ],
   "copias_de_lectura": "Los dos informes en auditoria_cierre son miembros idénticos de ambos paquetes de auditoría conservados; no son dos auditorías independientes.",
-  "observacion": "No se recibieron diarios completos de eventos/Camino, pesos ni CSV originales GPQA. Los paquetes ZIP son propuestas/auditorías históricas, no ejecución de Forja20. No se ejecutó código histórico."
+  "observacion": "Se recuperó el canal Entendimiento compacto, 5.027 IDs consecutivos con referencias al diario de eventos; no contiene ese diario íntegro ni Camino, pesos ni CSV originales GPQA. Los paquetes ZIP son propuestas/auditorías históricas, no ejecución de Forja20. No se ejecutó código histórico."
 }
