@@ -1,0 +1,45 @@
+{
+  "forja": "18 v1.2",
+  "recuperado": "2027-01-02",
+  "procedencia": "Cuatro archivos conservados y aportados por Adri; revisión, inventario y empaquetado por Ayo.",
+  "run_id": "20261120T230108853907Z-fdd0db30",
+  "originales": [
+    {
+      "original": "Forja18_AGIO_EUNOIA_UNICA_v1_2.py",
+      "bytes_original": 483433,
+      "sha256_original": "62b52765a61f146704f58319edb47cf53bc3a3b59dd5f2ed5e8d1369c69844a0",
+      "ruta_publica": "forja/historico/forja18/Forja18_AGIO_EUNOIA_UNICA_v1_2.py",
+      "bytes_publicados": 483433,
+      "sha256_publicado": "62b52765a61f146704f58319edb47cf53bc3a3b59dd5f2ed5e8d1369c69844a0",
+      "transformacion": "ninguna; identidad byte a byte"
+    },
+    {
+      "original": "Forja18_AGIO_EUNOIA_v1_2_NOTAS.md",
+      "bytes_original": 5311,
+      "sha256_original": "447935e1de26fbe31642e49631ce84322f250577fbd875d1f208831949db8452",
+      "ruta_publica": "forja/historico/forja18/Forja18_AGIO_EUNOIA_v1_2_NOTAS.md",
+      "bytes_publicados": 5311,
+      "sha256_publicado": "447935e1de26fbe31642e49631ce84322f250577fbd875d1f208831949db8452",
+      "transformacion": "ninguna; identidad byte a byte"
+    },
+    {
+      "original": "diagnostico_forja18_v1_2.jsonl",
+      "bytes_original": 19181953,
+      "sha256_original": "3b68c3cffe6bd4f1fcdd730fd92bf992906ade7db4dd8d2c636c93e0973cc239",
+      "ruta_publica": "experimentos/experimento_18/diagnostico_forja18_v1_2.jsonl.gz",
+      "bytes_publicados": 4001407,
+      "sha256_publicado": "06c5b9d360ca0d030943af8b7ca890c0485636d261a199fb072c279de3441d9e",
+      "transformacion": "gzip mtime=0; reconstrucción exacta verificada"
+    },
+    {
+      "original": "logs(5)",
+      "bytes_original": 138202,
+      "sha256_original": "501084ff1cbb1e78c140b37e33cb05a9663c0a4451e368858a1e3b639148bc84",
+      "ruta_publica": "experimentos/experimento_18/logs(5)",
+      "bytes_publicados": 138202,
+      "sha256_publicado": "501084ff1cbb1e78c140b37e33cb05a9663c0a4451e368858a1e3b639148bc84",
+      "transformacion": "ninguna; identidad byte a byte"
+    }
+  ],
+  "observacion": "Diagnóstico filtrado de 256 registros, seq 1..952 no consecutivos; no equivale al historial completo. No se ejecutó código histórico."
+}

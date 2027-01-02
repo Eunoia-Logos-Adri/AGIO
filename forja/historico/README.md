@@ -179,3 +179,9 @@ Procedencia / Provenance: seis archivos recuperados por Adri y contrastados con 
 - [Índice y registros / Index and records](../../experimentos/experimento_17/) (18–20/11/2026): 30 épocas completas, 120 updates, 2.969 eventos, diagnóstico de propuestas LR y exploración ATMA; evaluaciones GPQA hasta checkpoint 120. / 30 completed epochs, 120 updates, 2,969 events, LR proposal and ATMA exploration diagnostics, GPQA evaluations through checkpoint 120.
 - [Ficha de ejecución / Run sheet](../../experimentos/experimento_17/FICHA_EJECUCION.md) y [planes de Forja18 / Forge18 plans](../../experimentos/experimento_17/planes_forja18/). Los cuatro documentos de planes son propuestas, no ejecución de Forja18. / Four planning documents are proposals, not a Forge18 run.
 - Procedencia / Provenance: materiales recuperados por Adri y contrastados por Ayo, 01/01/2027; manifiesto de 17 originales, reconstrucción exacta verificada, estado de ideas ya existente enlazado.
+
+## Forja 18 — v1.2
+
+- [Código único / Single-file source](forja18/Forja18_AGIO_EUNOIA_UNICA_v1_2.py) — SHA-256 `62b52765a61f146704f58319edb47cf53bc3a3b59dd5f2ed5e8d1369c69844a0`; [notas originales / original notes](forja18/Forja18_AGIO_EUNOIA_v1_2_NOTAS.md).
+- [Índice y registros / Index and records](../../experimentos/experimento_18/) (20–21/11/2026): nueve épocas completas, 36 updates aplicados, 256 registros diagnósticos (subconjunto, secuencias no consecutivas), interrupción manual al comenzar E10. / Nine completed epochs, 36 applied updates, 256 diagnostic records (subset with nonconsecutive sequences), manual interruption at start of E10.
+- [Ficha de ejecución / Run sheet](../../experimentos/experimento_18/FICHA_EJECUCION.md). Cuatro originales recuperados por Adri y contrastados por Ayo, 02/01/2027; reconstrucción exacta verificada, sin nueva ejecución. / Four recovered originals, exact reconstruction verified, no new run.
