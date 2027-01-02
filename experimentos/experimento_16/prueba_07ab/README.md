@@ -1,5 +1,7 @@
 # Forja 16 — Prueba 7 AB / Trial 7 AB
 
+[Ficha de ejecución / Run sheet](FICHA_EJECUCION.md): condiciones, campos desconocidos y frontera observada / conditions, unknown fields and observed boundary.
+
 Recuperación histórica por Adri y revisión por Ayo, 01/01/2027. Campaña del 16–17/11/2026, identificador `20261116T215553299151Z-63739a7a`. Penúltima prueba de la Forja 16 según recuerda Adri; queda una prueba 7c posterior. Fuente asociada: [v14 Observatorio](../../../forja/historico/forja16/prueba_07ab/Forja16_AGIO_Prueba7AB_OBSERVATORIO_v14.py). No se acredita identidad byte a byte del programa ejecutado durante la campaña.
 
 Historical recovery by Adri and review by Ayo, 2027-01-01. Run of 2026-11-16–17, ID as above. Penultimate Forja 16 trial according to Adri's recollection, followed by 7c. The linked v14 source is associated with the trial, not proven byte-identical to the executed program.

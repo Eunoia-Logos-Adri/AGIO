@@ -1,5 +1,7 @@
 # Forja 16 — Prueba 4 / Trial 4
 
+[Ficha de ejecución / Run sheet](FICHA_EJECUCION.md): condiciones, campos desconocidos y frontera observada / conditions, unknown fields and observed boundary.
+
 Campaña / Campaign: `20261115T115810517083Z-31873678` (15/11/2026). Los eventos registran cuatro épocas completas, 16 updates aplicados y cuatro eventos CHECKPOINT; consta inicio de época 5 e INTERRUPCION_MANUAL a U16. El estado del controlador indica epoch 4, checkpoint_reanudable=false. / Events record four complete epochs, 16 applied updates and four CHECKPOINT events; epoch 5 started and manual interruption at U16 is recorded. Controller state indicates epoch 4, checkpoint_reanudable=false.
 
 ## Navegación / Navigation

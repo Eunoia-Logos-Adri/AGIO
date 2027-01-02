@@ -1,5 +1,7 @@
 # Forja 16 — Prueba 6 / Trial 6
 
+[Ficha de ejecución / Run sheet](FICHA_EJECUCION.md): condiciones, campos desconocidos y frontera observada / conditions, unknown fields and observed boundary.
+
 Campaña / Campaign: `20261115T203006097077Z-d68ed2f4` (15–16/11/2026). Los eventos registran quince épocas completas, 60 updates aplicados y 15 eventos CHECKPOINT; consta INTERRUPCION_MANUAL a U60. El estado del controlador indica epoch 15, checkpoint_reanudable=false. Siete eventos CHECKPOINT_ARCHIVADO y un CHECKPOINT_ARCHIVO_FALLO relativo a checkpoint-32 con original_conservado=true; no equivalen a reanudación exacta ni a verificar los pesos. / Events record 15 complete epochs, 60 applied updates and 15 CHECKPOINT events; manual interruption at U60. Controller state indicates epoch 15, checkpoint_reanudable=false. Seven archive events and one archive failure for checkpoint-32 with original retained; not proof of exact resumption or weight verification.
 
 ## Navegación / Navigation
