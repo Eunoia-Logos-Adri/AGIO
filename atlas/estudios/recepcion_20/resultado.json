@@ -1,0 +1,151 @@
+{
+  "19": {
+    "publicaciones": 1020,
+    "pares_destinatarios": 8820,
+    "estados": {
+      "SIN_LECTURA_REGISTRADA": 8820
+    },
+    "distintas_publicaciones_leidas": 0,
+    "lecturas_explicitas": 0,
+    "consideraciones_explicitas": 0,
+    "lecturas_identificadas_no_historicas": 0,
+    "actores_con_lectura": {},
+    "juicios": {},
+    "por_tema": {
+      "OBSERVATORIO_COSTE_ACTUALIZADOR_7AB": {
+        "SIN_LECTURA_REGISTRADA": 600
+      },
+      "COSTE_CONFIGURACION": {
+        "SIN_LECTURA_REGISTRADA": 1080
+      },
+      "COSTE_ACTUALIZADOR_OBSERVADO": {
+        "SIN_LECTURA_REGISTRADA": 720
+      },
+      "ESTADO_RESIDUO_FP64": {
+        "SIN_LECTURA_REGISTRADA": 480
+      },
+      "OBSERVATORIO_PIEZAS_7AB": {
+        "SIN_LECTURA_REGISTRADA": 1680
+      },
+      "EUNOIA_7C_ELECCIONES_PIEZAS": {
+        "SIN_LECTURA_REGISTRADA": 1680
+      },
+      "UPDATE_APLICADO": {
+        "SIN_LECTURA_REGISTRADA": 600
+      },
+      "MONITOR_AGIO_C2_UPDATE": {
+        "SIN_LECTURA_REGISTRADA": 1680
+      },
+      "EPOCH_END": {
+        "SIN_LECTURA_REGISTRADA": 150
+      },
+      "OBSERVATORIO_TESTIGOS_7AB": {
+        "SIN_LECTURA_REGISTRADA": 150
+      }
+    },
+    "preguntas_y_respuestas_vinculadas": []
+  },
+  "20": {
+    "publicaciones": 1110,
+    "pares_destinatarios": 10260,
+    "estados": {
+      "SIN_LECTURA_REGISTRADA": 10134,
+      "CONSIDERACION_REGISTRADA": 126
+    },
+    "distintas_publicaciones_leidas": 36,
+    "lecturas_explicitas": 126,
+    "consideraciones_explicitas": 126,
+    "lecturas_identificadas_no_historicas": 126,
+    "actores_con_lectura": {
+      "ELECTOR": 30,
+      "CONSTRUCTOR": 30,
+      "PULSO": 30,
+      "CAMINO": 30,
+      "DESCUBRIDOR": 6
+    },
+    "juicios": {
+      "INCONCLUSO": 126
+    },
+    "por_tema": {
+      "OBSERVATORIO_COSTE_ACTUALIZADOR_7AB": {
+        "SIN_LECTURA_REGISTRADA": 600
+      },
+      "COSTE_CONFIGURACION": {
+        "SIN_LECTURA_REGISTRADA": 1080
+      },
+      "COSTE_ACTUALIZADOR_OBSERVADO": {
+        "SIN_LECTURA_REGISTRADA": 720
+      },
+      "ESTADO_RESIDUO_FP64": {
+        "SIN_LECTURA_REGISTRADA": 480
+      },
+      "OBSERVATORIO_PIEZAS_7AB": {
+        "SIN_LECTURA_REGISTRADA": 1680
+      },
+      "EUNOIA_7C_ELECCIONES_PIEZAS": {
+        "SIN_LECTURA_REGISTRADA": 1680
+      },
+      "UPDATE_APLICADO": {
+        "SIN_LECTURA_REGISTRADA": 600
+      },
+      "MONITOR_AGIO_C2_UPDATE": {
+        "SIN_LECTURA_REGISTRADA": 1680
+      },
+      "EPOCH_END": {
+        "SIN_LECTURA_REGISTRADA": 150
+      },
+      "OBSERVATORIO_TESTIGOS_7AB": {
+        "SIN_LECTURA_REGISTRADA": 150
+      },
+      "OBSERVACION_PICHI_AGIO20": {
+        "SIN_LECTURA_REGISTRADA": 480
+      },
+      "EPISODIO_CON_RESULTADO_AGIO20": {
+        "SIN_LECTURA_REGISTRADA": 474,
+        "CONSIDERACION_REGISTRADA": 6
+      },
+      "RESULTADO_LR_FISICO_CONTRASTADO20": {
+        "SIN_LECTURA_REGISTRADA": 360,
+        "CONSIDERACION_REGISTRADA": 120
+      }
+    },
+    "preguntas_y_respuestas_vinculadas": [
+      {
+        "epoch": 21,
+        "question_id": 3721,
+        "answer_id": 3724,
+        "actor": "DESCUBRIDOR"
+      },
+      {
+        "epoch": 23,
+        "question_id": 4084,
+        "answer_id": 4087,
+        "actor": "DESCUBRIDOR"
+      },
+      {
+        "epoch": 25,
+        "question_id": 4447,
+        "answer_id": 4450,
+        "actor": "DESCUBRIDOR"
+      },
+      {
+        "epoch": 26,
+        "question_id": 4631,
+        "answer_id": 4634,
+        "actor": "DESCUBRIDOR"
+      },
+      {
+        "epoch": 28,
+        "question_id": 4994,
+        "answer_id": 4997,
+        "actor": "DESCUBRIDOR"
+      },
+      {
+        "epoch": 30,
+        "question_id": 5342,
+        "answer_id": 5345,
+        "actor": "DESCUBRIDOR"
+      }
+    ]
+  }
+}

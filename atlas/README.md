@@ -239,6 +239,14 @@ F17/F18 archivaban en un trabajador concurrente. F19 reutiliza la copia verifica
 
 En Forja 19, 30.891 de 32.301 decisiones con propuestas (95,63%) tienen valores propuestos a ambos lados del LR anterior. En 2.837 casos una propuesta está al menos 10% por debajo, otra al menos 10% por encima y el resultado cambia como máximo 1%. Ejemplo seq 2683 E22/B3: mayor propuesta 5,464 veces la menor, resultado −0,001678%. Los umbrales son descriptivos, no una política óptima; la media no es acuerdo ni prueba de ejecución. [Contraste e instrumento reutilizable](estudios/propuestas_19/README.md).
 
+### 26. ¿Puede registrarse la diferencia entre ofrecer una evidencia y consultarla?
+
+En Forja 19, 1.020 publicaciones compartidas generaron 8.820 pares publicación/destinatario sin los registros de lectura explícita de la interfaz posterior. Forja 20 conserva 1.110 publicaciones, 10.260 pares; 126 tienen lectura y consideración registradas, enlazadas al destinatario y en orden cronológico. Todos los juicios fueron INCONCLUSO; 36 publicaciones distintas, cinco capacidades con lecturas. La ausencia de constancia no demuestra ausencia de acceso por otras rutas; no es una cuota ni una medida de comprensión. [Contraste e instrumento reutilizable](estudios/recepcion_20/README.md).
+
+### 27. Un patrón anterior, una pregunta posterior
+
+En 29 transiciones de panel fijo, F19 tiene 11 donde los cuatro testigos internos bajan su loss y los cuatro externos suben. F20 tiene seis (E21,23,25,26,28,30), que coinciden exactamente con seis nuevos registros de divergencia y seis preguntas con respuesta enlazada. La media externa E30 es menor que E1 en ambas. No es causalidad demostrada ni prueba de generalización: la instrumentación hace visible un patrón que ya existía. [Contraste reproducible y herramienta por grupos](estudios/recepcion_20/README.md).
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
@@ -482,6 +490,14 @@ F17/F18 used a concurrent archive worker. F19 reuses verified copy logic in expl
 ### 25. Can a nearly unchanged number hide very different proposals?
 
 In Forge 19, 30,891 of 32,301 decisions with proposals (95.63%) have proposals on both sides of the previous LR. In 2,837 cases, one proposal is at least 10% lower, another at least 10% higher, while the result moves at most 1%. E22/B3 seq 2683: largest proposal 5.464 times smallest, resulting change −0.001678%. Descriptive thresholds, not an optimal policy; mean is not agreement or evidence of execution. [Contrast and reusable helper](estudios/propuestas_19/README.md).
+
+### 26. Can we record the difference between making evidence available and consulting it?
+
+Forge 19 logs 1,020 shared publications giving 8,820 publication/recipient pairs without the later explicit-read event types. Forge 20 logs 1,110 publications and 10,260 pairs; 126 have a recorded read and consideration, linked to the recipient in chronological order. All labels INCONCLUSO; 36 distinct publications, five actors with read records. Absence of a record is not proof of no access through other routes, not a quota or comprehension measure. [Contrast and reusable helper](estudios/recepcion_20/README.md).
+
+### 27. An earlier pattern, a later question
+
+Across 29 adjacent fixed-panel transitions, F19 has 11 where all four internal witness losses decrease while all four external losses increase. F20 has six (E21,23,25,26,28,30), exactly matching six new divergence records and linked questions/answers. E30 external mean is lower than E1 in both. This is not established causality or generalization; instrumentation makes a previously occurring pattern explicit. [Reproducible contrast and group helper](estudios/recepcion_20/README.md).
 
 ### Other paths
 

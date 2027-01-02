@@ -975,6 +975,19 @@ python3 compartido/Eco/comprobar_enlaces.py atlas/README.md atlas/INSTRUMENTOS.m
 [500 casos sintéticos y contraste de 32.301 decisiones con propuestas](estudios/propuestas_19/README.md). Para cantidades positivas de una misma escala de razón (no temperaturas Celsius, valores negativos ni unidades mezcladas). No identifica una política óptima ni prueba acuerdo o independencia. / For positive quantities on the same ratio scale, not Celsius, negative values or mixed units; no optimal policy, agreement or independence claim.
 
 
+## 41. No confundir publicación, lectura y consideración / Distinguish publication, read and consideration
+
+[`auditar`](estudios/recepcion_20/recepcion.py), adaptado del canal Entendimiento F20, vincula cada publicación a sus destinatarios por ID, conserva registros de lectura/consideración y comprueba destinatario y orden. Distingue ausencia de constancia de lectura, lectura registrada y consideración registrada. No inventa resultados ni exige que todos consulten todo. / Links publications to addressed actors by ID, preserves read/consideration records and checks ordering/addressing. Distinguishes no recorded read, recorded read and recorded consideration. Does not fabricate results or mandate each actor reads everything.
+
+[126 pares enlazados](estudios/recepcion_20/README.md) y pruebas de identidades faltantes, destinatario incorrecto, orden y repetición. Útil en documentación, avisos y auditorías; requiere IDs comparables de una campaña o contexto. Trazabilidad no equivale a comprensión ni acceso autorizado. / Useful for documentation and notification logs, requires comparable single-context IDs. Traceability is not comprehension or access authorization.
+
+## 42. Comparar grupos fijos sin ocultar signos opuestos / Compare fixed groups without hiding opposite directions
+
+[`contraste_grupos`](estudios/recepcion_20/panel.py) empareja mediciones por identidad y devuelve recuentos de subidas, bajadas e iguales para cada grupo. Permite distinguir una mejora interna y un deterioro externo aunque la media global apenas cambie. Requiere medidas finitas, comparables e identidades coincidentes; interpretar cada dirección depende del indicador. / Matches by ID and reports counts of increases, decreases and ties per fixed group. Separates opposite changes despite a global mean; comparable finite measurements required, direction interpretation depends on metric.
+
+[500 casos sintéticos y contraste de 58 transiciones de panel](estudios/recepcion_20/README.md) de Forjas 19/20. Aplicable a controles de calidad y sensores; no impone reglas de actuación ni establece causalidad. / Useful for quality control and sensors; no action policy or causal claim.
+
+
 ---
 
 Los fragmentos y herramientas de esta página son ejemplos seleccionados, no una lista completa ni dependencias obligatorias. Las adaptaciones se ofrecen para inspección y prueba; no son una biblioteca certificada. `alertas_rodantes.py` se comprobó con casos sintéticos de calentamiento, separación de grupos, umbrales alto/bajo, referencia cero y entradas inválidas; no se usó para intervenir en una ejecución. / The snippets and tools on this page are selected examples, not a complete list or required dependencies. Adaptations are offered for inspection and testing, not as a certified library. `alertas_rodantes.py` was checked with synthetic warm-up, group separation, high/low thresholds, zero baseline and invalid-input cases; it was not used to intervene in a run.
