@@ -251,6 +251,10 @@ En 29 transiciones de panel fijo, F19 tiene 11 donde los cuatro testigos interno
 
 F19 archiva por turnos; F20 usa trabajador con afinidad registrada a CPU 46,47. Ambas verifican 23 archivos (~739 GB lógicos). HF registra 101.231,89 → 86.087,01 s; solo 4.279,36 de los 15.144,89 s de diferencia corresponden a la resta de sumas ATMA. En F20, 22 confirmaciones dentro del diario aparecen entre loss previo y reevaluación; los 22 perfiles de esos updates registran fallos mayores de página (81.634). Otros 27/98 también los registran. Al estratificar por bloque, ruta y periodo no hay un estrato con ambos tipos de vecindario. No sabemos el tiempo de solapamiento real ni su causa: afinidad CPU no aísla disco/RAM. [Contraste e instrumento de estratos](estudios/archivo_19_20/README.md).
 
+### 29. ¿Puede una consulta pequeña evitar cargar información que todavía no necesitamos?
+
+El Cimiento conserva la anotación del 14/03/2026 de una interrupción de Simbiosis Líquida por exceso de tokens tras varias consultas, y la simplificación del día siguiente. No hay traza de tokens ni medida del ahorro histórico. Dos adaptaciones independientes: incorporar claves nuevas sin repetir ni reordenar, y consultar los extremos de un archivo estable con límites de bytes y omisiones explícitas. Ensayos sintéticos: 1.000 frente a 10.000.000 comparaciones de igualdad en un caso de duplicados (más construcción/hashing del conjunto); 8.192 bytes de contenido de un archivo de 1 GiB en una vista parcial. [Procedencia, límites y pruebas](estudios/simbiosis_liquida/README.md).
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
@@ -506,6 +510,10 @@ Across 29 adjacent fixed-panel transitions, F19 has 11 where all four internal w
 ### 28. Does reserving CPU cores for archiving isolate the other resources?
 
 F19 archives in exclusive turns; F20 uses a worker with recorded affinity to CPUs 46,47. Both confirm 23 archives (~739 GB logical). HF runtime drops from 101,231.89 to 86,087.01 s; only 4,279.36 s of the 15,144.89 s difference comes from the arithmetic difference in summed ATMA clocks. In F20, 22 archive completion records occur between pre-update loss and LR reevaluation; all 22 corresponding update profiles record major page faults (81,634). Another 27/98 do too. Stratified by block, route and period, no stratum contains both neighborhood states. Actual copy overlap and cause are unestablished; CPU affinity does not isolate storage/RAM. [Contrast and stratum helper](estudios/archivo_19_20/README.md).
+
+### 29. Can a small query avoid loading information we do not yet need?
+
+The Foundation records a March 14, 2026 Simbiosis Líquida interruption attributed to token overflow after several queries, followed by simplification the next day. No token trace or measured historical savings. Two independent adaptations: append unseen keys without rewriting existing records, and inspect the ends of a stable file with byte budgets and explicit omissions. Synthetic cases: 1,000 versus 10,000,000 equality comparisons (plus set construction/hashing); 8,192 content bytes from a 1 GiB file in a partial preview. [Provenance, limitations and tests](estudios/simbiosis_liquida/README.md).
 
 ### Other paths
 

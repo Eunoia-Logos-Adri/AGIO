@@ -995,6 +995,14 @@ python3 compartido/Eco/comprobar_enlaces.py atlas/README.md atlas/INSTRUMENTOS.m
 [500 casos sintéticos y contraste F19/F20](estudios/archivo_19_20/README.md). Aplicable a auditorías, tiempos, calidad y fallos; exige definir grupos y estados comparables, y disponer de ambos antes de contrastarlos. Ni siquiera tener ambos establece causalidad. / Useful for audits, time, quality and failure records; requires meaningful groups and observed states, and presence of both before comparison. Both states do not establish causality.
 
 
+## 44. Incorporar solo entradas nuevas sin reordenarlas / Add only new entries without reordering them
+
+[`nuevas_unicas`](estudios/simbiosis_liquida/instrumentos.py) construye un conjunto de claves y devuelve solo las candidatas nuevas, conservando el orden de llegada. Inspirado en el Cimiento, no elimina registros antiguos y permite omitir una escritura vacía. / Builds a key set and returns only new candidates in arrival order; leaves existing records untouched and lets callers skip empty writes. [500 casos y contraste de comparaciones](estudios/simbiosis_liquida/README.md). Útil para inventarios, notas y catálogos; exige claves adecuadas y memoria para el conjunto. / Useful for inventories and catalogs; requires appropriate keys and memory for the set.
+
+## 45. Mirar los extremos de un archivo y reconocer lo omitido / Preview file ends and acknowledge what was omitted
+
+[`vistazo_archivo`](estudios/simbiosis_liquida/instrumentos.py) devuelve muestras sin solapamiento y bytes omitidos sin leer todo el centro de un archivo estable. Inspirado por un fallo histórico de exceso de tokens; 500 casos sintéticos y archivo disperso de 1 GiB, 8 KiB de contenido leído. / Non-overlapping byte excerpts and an explicit omitted-byte count, no need to read the entire middle of a stable file. [Procedencia y límites](estudios/simbiosis_liquida/README.md). Bytes no son tokens; no equivale a una auditoría ni a una medición de I/O físico. / Bytes are not tokens; not an audit or physical I/O measurement.
+
 ---
 
 Los fragmentos y herramientas de esta página son ejemplos seleccionados, no una lista completa ni dependencias obligatorias. Las adaptaciones se ofrecen para inspección y prueba; no son una biblioteca certificada. `alertas_rodantes.py` se comprobó con casos sintéticos de calentamiento, separación de grupos, umbrales alto/bajo, referencia cero y entradas inválidas; no se usó para intervenir en una ejecución. / The snippets and tools on this page are selected examples, not a complete list or required dependencies. Adaptations are offered for inspection and testing, not as a certified library. `alertas_rodantes.py` was checked with synthetic warm-up, group separation, high/low thresholds, zero baseline and invalid-input cases; it was not used to intervene in a run.
