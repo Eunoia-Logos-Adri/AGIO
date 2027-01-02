@@ -954,6 +954,13 @@ python3 compartido/Eco/comprobar_enlaces.py atlas/README.md atlas/INSTRUMENTOS.m
 [Pruebas y 34.629 decisiones archivadas](estudios/decisiones_18_19/README.md). Útil para auditar opciones, presupuestos, mantenimiento y otras decisiones sin confundir ausencia de una propuesta con una elección activa. / Useful for decisions, maintenance and procurement without confusing absence of a proposal with an active choice.
 
 
+## 38. Calcular una vez, conservar todas las peticiones / Compute once, retain all requests
+
+[`proyectar_una_vez`](estudios/identidades_19/una_vez.py) agrupa un lote finito por identidad completa de la operación y la versión; recorre registros una vez, conserva los IDs de las peticiones y calcula solo una proyección pequeña, pura e inmutable para cada identidad pedida. No retiene registros grandes, falla explícitamente ante identidad solicitada duplicada o ausente. / Groups a finite batch by complete operation and source version identity, scans source records once, retains request IDs and computes one small pure immutable projection per requested identity. No full-record cache; explicit failure for ambiguous or missing sources.
+
+[Contraste de 4.426 referencias reales](estudios/identidades_19/README.md): 660 llamadas de hash y 55,17 MB de entrada redundante menos, resultado por petición idéntico. No mide duración ni energía. Los permisos, contexto, versión, parámetros y semántica de la operación forman parte de la identidad; no reutilizar operaciones con efectos secundarios ni datos mutables. / 660 fewer line-hash calls and 55.17 MB less redundant input, identical per-request results, not measured duration or energy. Permissions, context, version, parameters and operation semantics matter; no memoizing side-effecting calls or mutable data.
+
+
 ---
 
 Los fragmentos y herramientas de esta página son ejemplos seleccionados, no una lista completa ni dependencias obligatorias. Las adaptaciones se ofrecen para inspección y prueba; no son una biblioteca certificada. `alertas_rodantes.py` se comprobó con casos sintéticos de calentamiento, separación de grupos, umbrales alto/bajo, referencia cero y entradas inválidas; no se usó para intervenir en una ejecución. / The snippets and tools on this page are selected examples, not a complete list or required dependencies. Adaptations are offered for inspection and testing, not as a certified library. `alertas_rodantes.py` was checked with synthetic warm-up, group separation, high/low thresholds, zero baseline and invalid-input cases; it was not used to intervene in a run.

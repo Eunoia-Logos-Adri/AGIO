@@ -223,6 +223,10 @@ Forja 18 registró 13 rechazos de ampliaciones de 15–18 regiones directas. En 
 
 Forja 19 registra 119 fronteras, 291 tensores por frontera. Al cruzar disponibilidad de propuestas con dirección exacta, las 2.328 decisiones MANTENER de las ocho primeras fronteras carecen de propuestas. En las otras 111, 32.301 casos sí tienen propuestas: 12.416 SUBIR, 19.885 BAJAR y cero MANTENER exacto. No se demuestra utilidad, aplicación o deliberación por ese resultado. [Contraste reproducible y CSV](estudios/decisiones_18_19/README.md).
 
+### 22. ¿Podemos conservar todas las peticiones sin repetir el mismo cálculo?
+
+En Forja 19, 4.426 referencias explícitas apuntan a 3.766 eventos fuente. Repetir un SHA-256 por referencia entrega 381.356.690 bytes lógicos al cálculo; agrupar por identidad completa y calcular una vez entrega 326.190.321 bytes. Los 4.426 resultados por petición coinciden, con 660 cálculos y 55.166.369 bytes de entrada redundante menos. No es tiempo ahorrado en el entrenamiento ni reducción de lecturas físicas: ambas rutas de la prueba comparten una lectura del archivo. [Experimento y función reutilizable](estudios/identidades_19/README.md).
+
 ### Otros caminos
 
 - [Historia de las Forjas](../forja/historico/README.md): código, diferencias entre versiones, ejecuciones y pruebas no realizadas.
@@ -450,6 +454,10 @@ Forge 18 logged thirteen rejected expansions of 15–18 direct regions. U12 seq 
 ### 21. Does retaining a value mean alternatives were available?
 
 Forge 19 logs 119 boundaries ×291 tensors. Separating proposal availability and exact direction reveals 2,328 holds without proposals in the first eight boundaries. The remaining 111 have 32,301 rows with proposals: 12,416 increases, 19,885 decreases, zero exact holds. This does not establish usefulness, application or deliberation. [Reproducible contrast and CSV](estudios/decisiones_18_19/README.md).
+
+### 22. Can we retain every request without repeating the same calculation?
+
+In Forge 19, 4,426 explicit references point to 3,766 source events. Hashing once per reference feeds 381,356,690 logical bytes to the operation; grouping by complete identity and hashing once feeds 326,190,321 bytes. All 4,426 results by request match, with 660 fewer operations and 55,166,369 fewer redundant input bytes. This is not historical training time saved or physical disk reads avoided: both replay routes share a single source scan. [Experiment and reusable helper](estudios/identidades_19/README.md).
 
 ### Other paths
 
